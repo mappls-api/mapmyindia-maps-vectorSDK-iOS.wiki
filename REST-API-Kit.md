@@ -44,7 +44,7 @@ The Autosuggest helps users to complete queries faster by adding intelligent sea
 
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Autosuggest).
 
-### [Geocoding API](https://www.mapmyindia.com/api/advanced-maps/doc/geocoding-api)
+### [Geocoding API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Geocode-API)
 
 Get most accurate lat long combination for a given address
 
@@ -55,7 +55,7 @@ All mapping APIs that are used in mobile or web apps need some geo-position coor
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Geocoding-Forward).
 
 
-### [Reverse Geocoding API](https://www.mapmyindia.com/api/advanced-maps/doc/reverse-geocoding-api)
+### [Reverse Geocoding API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Reverse-Geocode-API)
 
 Get the nearest address for a given lat long combination
 
@@ -65,7 +65,7 @@ Reverse Geocoding is a process to give the closest matching address to a provide
 
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Reverse-Geocoding).
 
-### [Nearby API](https://www.mapmyindia.com/api/advanced-maps/doc/nearby-api)
+### [Nearby API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Nearby-API)
 
 Search for nearby places in a category near a given location
 
@@ -75,7 +75,7 @@ Nearby Places API, enables you to add discovery and search of nearby POIs by sea
 
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#nearby-search).
 
-### [Place Details / eLoc API](https://www.mapmyindia.com/api/advanced-maps/doc/eloc-api)
+### [Place Details / eLoc API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/eLoc---Place-Details-API)
 
 The MapmyIndia eLoc is a simple, standardised and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The Place Detail can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code.
 
@@ -83,7 +83,7 @@ The MapmyIndia eLoc is a simple, standardised and precise pan-India digital addr
 
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Place-eLoc).
 
-### [Routing API](https://www.mapmyindia.com/api/advanced-maps/doc/route-api)
+### [Routing API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Routing-API)
 
 Get optimal & alternate routes between various locations with or without considering live traffic
 
@@ -93,7 +93,7 @@ Routing and displaying driving directions on map, including instructions for nav
 
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Route).
 
-### [Driving Distance Matrix API](https://www.mapmyindia.com/api/advanced-maps/doc/distance-api)
+### [Driving Distance Matrix API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Driving-Distance-Time-Matrix-API)
 
 Get driving distance & time from a point to multiple destination
 
