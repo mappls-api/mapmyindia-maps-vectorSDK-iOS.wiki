@@ -32,7 +32,7 @@ shared between platforms, so the API hits you make from a web application, Andro
 ## REST APIs
 
 
-### [Autosuggest API](https://www.mapmyindia.com/api/advanced-maps/doc/autosuggest-api)
+### [Autosuggest API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Autosuggest-API)
 
 Get "type as you go" suggestion while searching for a location.
 
