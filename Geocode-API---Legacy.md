@@ -15,7 +15,9 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Last Updated | Author |
 | ---- | ---- | ---- |
-| 4.1.1 | 17 December 2018 | MapmyIndia API Team (RK) |
+| 4.9.0 | 11 April 2019 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
+| 4.1.1 | 17 December 2018 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
+
 
 ## Getting Started
 
@@ -81,8 +83,7 @@ MapmyIndiaAccountManager.setAtlasAPIVersion(.1.3.11") // Optional; deprecated
 ## Introduction
 All mapping APIs that are used in mobile or web apps need some geo-position coordinates to refer to any given point on the map. Our Geocoding API converts real addresses into these geographic coordinates (latitude/longitude) to be placed on a map, be it for any street, area, postal code, POI or a house number etc.
 
-### Geocode
-
+### Geocoding API - Legacy
 
 Class used for geocode is `MapmyIndiaGeocodeManager`. Create a `MapmyIndiaGeocodeManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaGeocodeManager` class.
 
@@ -198,6 +199,6 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2018. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
-> mapbox-gl-native copyright (c) 2014-2018 Mapbox.
+> © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
+> mapbox-gl-native copyright (c) 2014-2019 Mapbox.
 >  Written with [StackEdit](https://stackedit.io/) by MapmyIndia.
