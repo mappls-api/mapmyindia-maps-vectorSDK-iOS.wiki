@@ -15,7 +15,9 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Last Updated | Author |
 | ---- | ---- | ---- |
-| 4.1.1 | 17 December 2018 | MapmyIndia API Team (RK) |
+| 4.9.0 | 11 April 2019 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
+| 4.1.1 | 17 December 2018 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
+
 
 ## Getting Started
 
@@ -126,19 +128,20 @@ In response of auto suggest search either you will receive an error or an array 
 8.  **placeName:**  Name of the location.
 9.  **orderIndex:**  the order where this result should be placed
 10.  **addressTokens**:
-		- **houseNumber**: house number of the location.
-		- **houseName**: house name of the location.
-		- **poi**: name of the POI (if applicable)
-		- **street**: name of the street. (if applicable)
-		- **subSubLocality**: the sub-sub-locality to which the location belongs. (if applicable)
-		- **subLocality**: the sub-locality to which the location belongs. (if applicable)
-		- **locality**: the locality to which the location belongs. (if applicable)
-		- **village**: the village to which the location belongs. (if applicable)
-		- **subDistrict**: the sub-district to which the location belongs. (if applicable)
-		- **district**: the district to which the location belongs. (if applicable)
-		- **city**: the city to which the location belongs. (if applicable)
-		- **state**: the state to which the location belongs. (if applicable)
-		- **pincode**: the PIN code to which the location belongs. (if applicable)
+		-:
+    -   **houseNumber**: house number of the location.
+		-    -   **houseName**: house name of the location.
+		-    -   **poi**: name of the POI (if applicable)
+		-    -   **street**: name of the street. (if applicable)
+		-    -   **subSubLocality**: the sub-sub-locality to which the location belongs. (if applicable)
+		-    -   **subLocality**: the sub-locality to which the location belongs. (if applicable)
+		-    -   **locality**: the locality to which the location belongs. (if applicable)
+		-    -   **village**: the village to which the location belongs. (if applicable)
+		-    -   **subDistrict**: the sub-district to which the location belongs. (if applicable)
+		-    -   **district**: the district to which the location belongs. (if applicable)
+		-    -   **city**: the city to which the location belongs. (if applicable)
+		-    -   **state**: the state to which the location belongs. (if applicable)
+		-    -   **pincode**: the PIN code to which the location belongs. (if applicable)
   
 
 For more details visit our [web documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Autosuggest).
@@ -202,6 +205,11 @@ withRegion: .india)
 	}
 ```
 
+
+
+
+
+
 For any queries and support, please contact: 
 
 ![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
@@ -220,6 +228,6 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2018. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
-> mapbox-gl-native copyright (c) 2014-2018 Mapbox.
+> © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
+> mapbox-gl-native copyright (c) 2014-2019 Mapbox.
 >  Written with [StackEdit](https://stackedit.io/) by MapmyIndia.
