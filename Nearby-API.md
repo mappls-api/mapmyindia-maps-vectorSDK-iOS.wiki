@@ -15,7 +15,9 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Last Updated | Author |
 | ---- | ---- | ---- |
-| 4.1.1 | 17 December 2018 | MapmyIndia API Team (RK) |
+| 4.9.0 | 11 April 2019 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
+| 4.1.1 | 17 December 2018 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
+
 
 ## Getting Started
 
@@ -198,6 +200,6 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2018. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
-> mapbox-gl-native copyright (c) 2014-2018 Mapbox.
+> © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
+> mapbox-gl-native copyright (c) 2014-2019 Mapbox.
 >  Written with [StackEdit](https://stackedit.io/) by MapmyIndia.
