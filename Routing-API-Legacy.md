@@ -15,7 +15,9 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Last Updated | Author |
 | ---- | ---- | ---- |
-| 4.1.1 | 17 December 2018 | MapmyIndia API Team (RK) |
+| 4.9.0 | 11 April 2019 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
+| 4.1.1 | 17 December 2018 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
+
 
 ## Getting Started
 
@@ -81,7 +83,7 @@ MapmyIndiaAccountManager.setAtlasAPIVersion(.1.3.11") // Optional; deprecated
 ## Introduction
 Routing and displaying driving directions on map, including instructions for navigation, distance to destination, traffic etc. are few of the most important parts of developing a map based application. This REST API calculates driving routes between specified locations including via points based on route type(fastest or shortest), includes delays for traffic congestion , and is capable of handling additional route parameters like: type of roads to avoid, travelling vehicle type etc.
 
-### Routing
+### Routing - Legacy
 
 Class used for routing is `MapmyIndiaRouteTripManager`. Create a `MapmyIndiaRouteTripManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaRouteTripManager` class.
 
@@ -239,6 +241,6 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2018. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
-> mapbox-gl-native copyright (c) 2014-2018 Mapbox.
+> © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
+> mapbox-gl-native copyright (c) 2014-2019 Mapbox.
 >  Written with [StackEdit](https://stackedit.io/) by MapmyIndia.
