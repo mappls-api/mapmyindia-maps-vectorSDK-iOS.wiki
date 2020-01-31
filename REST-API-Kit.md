@@ -1,6 +1,6 @@
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
-# MapmyIndia Vector Maps SDK: REST API Kit for iOS
+# MapmyIndia Vector/Raster Maps SDK: REST API Kit for iOS
 
 **Easy To Integrate Maps & Location APIs & SDKs For Web & Mobile Applications**
 
