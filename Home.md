@@ -21,7 +21,7 @@ MapmyIndia Vector Maps SDK for IOS lets you easily add MapmyIndia Maps and web s
 Your MapmyIndia Vector Maps SDK usage needs a set of license keys ([get them here](http://www.mapmyindia.com/api/signup) ) and is governed by the API [terms and conditions](https://www.mapmyindia.com/api/terms-&-conditions). 
 As part of the terms and conditions, you cannot remove or hide the MapmyIndia logo and copyright information in your project. 
 Please see [branding guidelines](https://www.mapmyindia.com/api/advanced-maps/API-Branding-Guidelines.pdf) on MapmyIndia [website](https://www.mapmyindia.com/api) for more details.
-The allowed SDK hits are described on the [plans](https://www.mapmyindia.com/api/) page. Note that your usage is
+The allowed SDK hits are described on the [plans](https://www.mapmyindia.com/api) page. Note that your usage is
 shared between platforms, so the API hits you make from a web application, Android app or an iOS app all add up to your allowed daily limit.
 
 ## [Setup your Project](#Setup-your-Project)
@@ -58,22 +58,21 @@ Add the following to your `application:didFinishLaunchingWithOptions`: method, r
 
 #### Objective C
 ```objectivec
-[MapmyIndiaAccountManager setMapSDKKey:@.MAP SDK KEY.];
-[MapmyIndiaAccountManager setRestAPIKey:@"REST API KEY.];
-[MapmyIndiaAccountManager setAtlasClientId:@.ATLAS CLIENT ID"];
-[MapmyIndiaAccountManager setAtlasClientSecret:@.ATLAS CLIENT
-SECRET.];[MGLAccountManager setAtlasGrantType:@.GRANT TYPE.];
-//always put client_credentials
-[MapmyIndiaAccountManager setAtlasAPIVersion:@.1.3.11"]; // Optional; deprecated
+[MapmyIndiaAccountManager setMapSDKKey:@"MAP SDK_KEY"];
+[MapmyIndiaAccountManager setRestAPIKey:@"REST API_KEY"];
+[MapmyIndiaAccountManager setAtlasClientId:@"ATLAS CLIENT_ID"];
+[MapmyIndiaAccountManager setAtlasClientSecret:@"ATLAS CLIENT_SECRET"];
+[MGLAccountManager setAtlasGrantType:@"GRANT_TYPE"]; //always put client_credentials
+[MapmyIndiaAccountManager setAtlasAPIVersion:@"1.3.11"]; // Optional; deprecated
 ```
 #### Swift
 ```swift
-MapmyIndiaAccountManager.setMapSDKKey("MAP SDK KEY")
-MapmyIndiaAccountManager.setRestAPIKey(.REST API KEY")
-MapmyIndiaAccountManager.setAtlasClientId("ATLAS CLIENT ID")
-MapmyIndiaAccountManager.setAtlasClientSecret("ATLAS CLIENT SECRET")
-MapmyIndiaAccountManager.setAtlasGrantType("GRANT TYPE.) //always put client_credentials
-MapmyIndiaAccountManager.setAtlasAPIVersion(.1.3.11") // Optional; deprecated
+MapmyIndiaAccountManager.setMapSDKKey("MAP SDK_KEY")
+MapmyIndiaAccountManager.setRestAPIKey("REST API_KEY")
+MapmyIndiaAccountManager.setAtlasClientId("ATLAS CLIENT_ID")
+MapmyIndiaAccountManager.setAtlasClientSecret("ATLAS CLIENT_SECRET")
+MapmyIndiaAccountManager.setAtlasGrantType("GRANT_TYPE") //always put client_credentials
+MapmyIndiaAccountManager.setAtlasAPIVersion("1.3.11") // Optional; deprecated
 ```
 
 ## [Add a MapmyIndia Map](#Add-a-MapmyIndia-Map)
