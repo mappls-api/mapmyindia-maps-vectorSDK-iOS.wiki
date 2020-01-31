@@ -122,7 +122,7 @@ Set zoom to 4 for country level display and 18 for house number display.
 
 #### Objective C
 ```objectivec
-mapView.zoomLevel = 4;
+[mapView setZoom:4];
 ```
 #### Swift
 ```swift
@@ -139,7 +139,7 @@ mapView.showsUserLocation = YES;
 ```
 #### Swift
 ```swift
-self.mapView.showsUserLocation = true
+mapView.showsUserLocation = true
 ```
 
 ## [Map Features](#Map-Features)
