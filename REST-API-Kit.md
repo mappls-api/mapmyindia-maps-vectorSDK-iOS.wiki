@@ -33,7 +33,9 @@ shared between platforms, so the API hits you make from a web application, Andro
 ## REST APIs
 
 
-### [Autosuggest API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Autosuggest-API)
+## [Autosuggest API](#Autosuggest-API)
+
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-auto-suggest-api-example.php)
 
 Get "type as you go" suggestion while searching for a location.
 
@@ -41,156 +43,6 @@ The Autosuggest API helps users to complete queries faster by adding intelligent
 
 The Autosuggest helps users to complete queries faster by adding intelligent search capabilities to your iOS mobile app. It takes a human readable query such as place name, address or eLoc and returns a list of results.
 
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-auto-suggest-api-example.php)
-
-For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Autosuggest).
-
-### [Reverse Geocoding API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Reverse-Geocode-API)
-
-Get the nearest address for a given lat long combination
-
-Reverse Geocoding is a process to give the closest matching address to a provided geographical coordinates (latitude/longitude). MapmyIndia reverse geocoding API provides real addresses along with nearest popular landmark for any such geo-positions on the map.
-
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-reverse-geocoding-rest-api-example)
-
-For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Reverse-Geocoding).
-
-### [Nearby API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Nearby-API)
-
-Search for nearby places in a category near a given location
-
-Nearby Places API, enables you to add discovery and search of nearby POIs by searching for a generic keyword used to describe a category of places or via the unique code assigned to that category.
-
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-near-by-api-example)
-
-For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#nearby-search).
-
-### [Place Details / eLoc API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/eLoc---Place-Details-API)
-
-The MapmyIndia eLoc is a simple, standardised and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The Place Detail can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code.
-
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-place-details-api-example)
-
-For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Place-eLoc).
-
-### [Geocoding API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Geocoding-API)
-
-Get most accurate lat long combination for a given address
-
-All mapping APIs that are used in mobile or web apps need some geo-position coordinates to refer to any given point on the map. Our Geocoding API converts real addresses into these geographic coordinates (latitude/longitude) to be placed on a map, be it for any street, area, postal code, POI or a house number etc.
-
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-atlas-geocoding-rest-api-example)
-
-For more details visit our [online documentation]().
-
-### [Routing API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Routing-API)
-
-Get optimal & alternate routes between various locations with or without considering live traffic
-
-Routing and displaying driving directions on map, including instructions for navigation, distance to destination, traffic etc. are few of the most important parts of developing a map based application. This REST API calculates driving routes between specified locations including via points based on route type(optimal or shortest) and can include delays for traffic congestion.
-
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-route-adv-api-example)
-
-For more details visit our [online documentation]().
-
-### [Driving Distance Time Matrix API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Driving-Distance-Time-Matrix-API)
-
-Get driving distance & time from a point to multiple destination
-
-Adding driving distance matrix API would help to add predicted travel time & duration from a given origin point to a number of points. The Driving Distance Matrix API provides driving distance and estimated time to go from a start point to multiple destination points, based on recommended routes from MapmyIndia Maps and traffic flow conditions.
-
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-distance-matrix-api-example)
-
-For more details visit our [online documentation]().
-
-
-### [Geocoding API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Geocode-API-Legacy)
-
-Get most accurate lat long combination for a given address
-
-All mapping APIs that are used in mobile or web apps need some geo-position coordinates to refer to any given point on the map. Our Geocoding API converts real addresses into these geographic coordinates (latitude/longitude) to be placed on a map, be it for any street, area, postal code, POI or a house number etc.
-
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-geocoding-rest-api-example)
-
-For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Geocoding-Forward).
-
-### [Routing API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Routing-API-Legacy)
-
-Get optimal & alternate routes between various locations with or without considering live traffic
-
-Routing and displaying driving directions on map, including instructions for navigation, distance to destination, traffic etc. are few of the most important parts of developing a map based application. This REST API calculates driving routes between specified locations including via points based on route type(fastest or shortest), includes delays for traffic congestion , and is capable of handling additional route parameters like: type of roads to avoid, travelling vehicle type etc.
-
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-route-rest-api-example)
-
-For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Route).
-
-### [Driving Distance Matrix API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Driving-Distance-Matrix-API-Legacy)
-
-Get driving distance & time from a point to multiple destination
-
-Adding driving distance matrix API would help to add predicted travel time & duration from a given origin point to a number of points. The Driving Distance Matrix API provides driving distance and estimated time to go from a start point to multiple destination points, based on recommended routes from MapmyIndia Maps and traffic flow conditions.
-
-##### [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-distance-rest-api-example)
-
-For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#DrivingDistance).
-
-
-## Our many happy customers
-
-![](https://www.mapmyindia.com/api/landing-page/images/pey-phone.png)  ![](https://www.mapmyindia.com/api/landing-page/images/tvs.png)  ![](https://www.mapmyindia.com/api/landing-page/images/olx.png)  ![](https://www.mapmyindia.com/api/landing-page/images/axis-bank.png)  ![](https://www.mapmyindia.com/api/landing-page/images/hdfc.png)  ![](https://www.mapmyindia.com/api/landing-page/images/sbi.png)  ![](https://www.mapmyindia.com/api/landing-page/images/voda-fone.png)  ![](https://www.mapmyindia.com/api/landing-page/images/idea.png)
-## Setup your Project
-
-#### Create a new project in Xcode.
-
--   Drag and drop the MapmyIndia Map SDK Framework (Mapbox.framework) to your project. It must be added in embedded binaries.
--   Drag and drop the `MapmyIndiaAPIKit` Framework to your project. It must be added in embedded binaries. It is a dependent framework.
--   In the Build Phases tab of the project editor, click the + button at the top and select .New Run Script Phase.. Enter the following code into the script text field: bash `${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}/ Mapbox.framework/strip-frameworks.sh`
--   For iOS9 or later, make this change to your  
-    info.plist (Project target > info.plist > Add row and set key `NSLocationWhenInUseUsageDescription`,     `NSLocationAlwaysUsageDescription`)
-
-Add your MapmyIndia Map API keys to your `AppDelegate.m` as follows
-
-1. Add the following import statement.
-#### Objective C
-```objectivec
-#import <MapmyIndiaAPIKit/MapmyIndiaAPIKit.h>
-```
-#### Swift
-```swift
-import MapmyIndiaAPIKit
-```
-2. Add the following import statement:
-To initialize SDK you have to set required keys. You can achieve this using  
-two ways:  
-**First Way (Preferred)**  
-By adding following keys in `Info.plist` file of your project `MapmyIndiaSDKKey`, `MapmyIndiaRestKey`, `MapmyIndiaAtlasClientId`, `MapmyIndiaAtlasClientSecret`, `MapmyIndiaAtlasGrantType`.
-**Second Way**  
-You can also set these required keys programmatically. 
-Add the following to your `application:didFinishLaunchingWithOptions`: method, replacing `restAPIKey` and `mapSDKKey` with your own API keys:
-
-#### Objective C
-```objectivec
-[MapmyIndiaAccountManager setMapSDKKey:@.MAP SDK KEY.];
-[MapmyIndiaAccountManager setRestAPIKey:@"REST API KEY.];
-[MapmyIndiaAccountManager setAtlasClientId:@.ATLAS CLIENT ID"];
-[MapmyIndiaAccountManager setAtlasClientSecret:@.ATLAS CLIENT
-SECRET.];[MGLAccountManager setAtlasGrantType:@.GRANT TYPE.];
-//always put client_credentials
-[MapmyIndiaAccountManager setAtlasAPIVersion:@.1.3.11"]; // Optional; deprecated
-```
-#### Swift
-```swift
-MapmyIndiaAccountManager.setMapSDKKey("MAP SDK KEY")
-MapmyIndiaAccountManager.setRestAPIKey(.REST API KEY")
-MapmyIndiaAccountManager.setAtlasClientId("ATLAS CLIENT ID")
-MapmyIndiaAccountManager.setAtlasClientSecret("ATLAS CLIENT SECRET")
-MapmyIndiaAccountManager.setAtlasGrantType("GRANT TYPE.) //always put client_credentials
-MapmyIndiaAccountManager.setAtlasAPIVersion(.1.3.11") // Optional; deprecated
-```
-
-## REST APIs
-
-### Autosuggest
 
 Class used for Autosuggest search is `MapmyIndiaAutoSuggestManager`. Create a `MapmyIndiaAutoSuggestManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaAutoSuggestManager` class.
 
@@ -200,7 +52,69 @@ To perform auto suggest use `MapmyIndiaAutoSearchAtlasOptions` class to pass que
 
 Additionally you can also set location and restriction filters in object of `MapmyIndiaAutoSearchAtlasOptions`. 
 
-For more details visit our [web documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Autosuggest).
+### Request Parameters
+
+1.  **location:**  Location is required to get location bias autosuggest results.
+2.  **zoom:**  takes the zoom level of the current scope of the map (min: 4, max: 18).
+3.  **includeTokenizeAddress**: On setting value of this property to true it provides the different address attributes in a structured object in response.
+4.  **pod**: It takes place type which helps in restricting the results to certain chosen type  
+    Below mentioned are the codes for the pod -
+    -   Sublocality
+    -   Locality
+    -   City
+    -   Village
+    -   Subdistrict
+    -   District
+    -   State
+    -   Subsublocality
+5.  **filter**: this helps you restrict the result either by mentioning a bounded area or to certain eLoc. Below mentioned are the both types whose instance can be set to this parameter -
+    -   (a) `MapmyIndiaElocFilter`: to filter results on basis of eLoc
+    -   (b) `MapmyIndiaBoundsFilter`: to filter results on basis of geo bound.
+
+### Response Parameters
+
+In response of auto suggest search either you will receive an error or an array of `MapmyIndiaAtlasSuggestion`, Where `MapmyIndiaAtlasSuggestion` is derived from `MapmyIndiaSuggestion` class. Yo will find below useful properties in suggestion object :
+
+1.  **type:**  type of location POI or Country or City
+2.  **eLoc:**  Place Id of the location 6-char alphanumeric.
+3.  **placeAddress:**  Address of the location.
+4.  **latitude:**  Latitude of the location.
+5.  **longitude:**  longitude of the location.
+6.  **entranceLatitude:**  entry latitude of the location
+7.  **entrancelongitude:**  entry longitude of the location
+8.  **placeName:**  Name of the location.
+9.  **orderIndex:**  the order where this result should be placed
+10.  **addressTokens**:
+
+       **houseNumber**: house number of the location.
+
+	   **houseName**: house name of the location.
+
+	   **poi**: name of the POI (if applicable)
+
+	 **street**: name of the street. (if applicable)
+
+	 **subSubLocality**: the sub-sub-locality to which the location belongs. (if applicable)
+
+	 **subLocality**: the sub-locality to which the location belongs. (if applicable)
+
+	 **locality**: the locality to which the location belongs. (if applicable)
+
+	 **village**: the village to which the location belongs. (if applicable)
+
+	  **subDistrict**: the sub-district to which the location belongs. (if applicable)
+
+	  **district**: the district to which the location belongs. (if applicable)
+
+	 **city**: the city to which the location belongs. (if applicable)
+
+	 **state**: the state to which the location belongs. (if applicable)
+
+	  **pincode**: the PIN code to which the location belongs. (if applicable)
+  
+
+
+### Code Samples
 
 #### Objective C
 ```objectivec
@@ -259,67 +173,18 @@ withRegion: .india)
 	}
 ```
 
-### Geocoding
 
-The Geocoding API converts real addresses into these geographic coordinates (latitude/longitude) to be placed on a map, be it for any street, area, postal code, POI or a house number etc.
+For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Autosuggest).
 
-Class used for geocode is `MapmyIndiaGeocodeManager`. Create a `MapmyIndiaGeocodeManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaGeocodeManager` class.
 
-To perform search use `MapmyIndiaForwardGeocodeOptions` class to pass any address as query parameters to geocode with an option to pass region in parameter `withRegion`, which is an enum of type `MMIRegionTypeIdentifier`. If no value is passed for region, It will take default value which is India.
+## [Reverse Geocoding API](#Reverse-Geocoding-API)
 
-`MMIRegionTypeIdentifier` is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
-For more details visit our [web documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Geocoding-Forward).
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-reverse-geocoding-rest-api-example)
 
-#### Objective C
-```objectivec
-MapmyIndiaGeocodeManager * geocodeManager = [MapmyIndiaGeocodeManager
-sharedManager];
-//Or
-MapmyIndiaGeocodeManager * geocodeManager = [[MapmyIndiaGeocodeManager
-alloc] initWithRestKey:MapmyIndiaAccountManager.restAPIKey];
+Get the nearest address for a given lat long combination
 
-MapmyIndiaForwardGeocodeOptions *forOptions =
-[[MapmyIndiaForwardGeocodeOptions alloc] initWithQuery: @"237 mapmyindia"
-withRegion:MMIRegionTypeIdentifierDefault];
+Reverse Geocoding is a process to give the closest matching address to a provided geographical coordinates (latitude/longitude). MapmyIndia reverse geocoding API provides real addresses along with nearest popular landmark for any such geo-positions on the map.
 
-[geocodeManager geocodeWithOptions:forOptions
-completionHandler:^(NSArray<MapmyIndiaGeocodedPlacemark *> * _Nullable
-placemarks, NSString * _Nullable attribution, NSError * _Nullable error) {
-		if (error) {
-			NSLog(@"%@", error);
-		} else if (placemarks.count > 0) {
-			NSLog(@"Forward Geocode %@%@",
-			placemarks[0].latitude,placemarks[0].longitude);
-			self.resultsLabel.text = placemarks[0].formattedAddress;
-		} else {
-			self.resultsLabel.text = @"No results";
-		}
-	}];
-```
-#### Swift
-```swift
-let geocodeManager = MapmyIndiaGeocodeManager.shared
-//Or
-let geocodeManager = MapmyIndiaGeocodeManager(restKey:
-MapmyIndiaAccountManager.restAPIKey())
-
-let forOptions = MapmyIndiaForwardGeocodeOptions(query: "237 mapmyindia",
-withRegion: .india)
-	geocodeManager.geocode(forOptions) { (placemarks, attribution, error) in
-		if let error = error {
-			NSLog("%@", error)
-		} else if let placemarks = placemarks, !placemarks.isEmpty {
-			print("Forward Geocode: \(placemarks[0].latitude ?? ""),\
-			(placemarks[0].longitude ?? "")")
-			self.resultsLabel.text = placemarks[0].formattedAddress
-		} else {
-			self.resultsLabel.text = "No results"
-		}
-	}
-```
-### Reverse Geocoding
-
-The Reverse Geocoding API translates geographical coordinates (latitude/longitude) into the closest matching address. It provides real addresses along with nearest popular landmark for any such geo-positions on the map.
 
 Class used for geocode is `MapmyIndiaReverseGeocodeManager`. Create a `MapmyIndiaReverseGeocodeManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaReverseGeocodeManager` class.
 
@@ -327,8 +192,36 @@ To perform the translation use `MapmyIndiaReverseGeocodeOptions` class to pass c
 
 `MMIRegionTypeIdentifier` is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
 
-In response of reverse geocode search either you will receive an error or an array of `MapmyIndiaGeocodedPlacemark`.
-For more details visit our [web documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Reverse-Geocoding).
+### Response Parameters
+
+
+In response of geocode search either you will receive an error or an array of `MapmyIndiaGeocodedPlacemark`. Yo will find below useful properties in suggestion object:
+
+-   **houseNumber:**  The house number of the location.
+-   **houseName:**  The name of the location.
+-   **poi:**  The name of the POI if the location is a place of interest (POI).
+-   **poiDist:**  distance from nearest POI in metres.
+-   **street:**  The name of the street of the location.
+-   **streetDist:**  distance from nearest Street in metres.
+-   **subSubLocality:**  The name of the sub-sub-locality where the location exists.
+-   **subLocality:**  The name of the sub-locality where the location exists.
+-   **locality:**  The name of the locality where the location exists.
+-   **village:**  The name of the village if the location exists in a village.
+-   **district:**  The name of the district in which the location exists.
+-   **subDistrict:**  The name of the sub-district in which the location exists.
+-   **city:**  The name of the city in which the location exists.
+-   **state:**  The name of the state in which the location exists.
+-   **pincode:**  The pin code of the location area.
+-   **latitude:**  The latitude of the location.
+-   **longitude:**  The longitude of the location.
+-   **formattedAddress:**  The complete human readable address string that is usually the complete postal address of the result.
+-   **area:** in-case the co-ordinate lies in a country the name of the country would be returned or if the co-ordinate lies in an ocean, the name of the ocean will be returned.  
+
+
+
+### Code Samples
+
+
 
 #### Objective C
 ```objectivec
@@ -381,9 +274,18 @@ attribution, error) in
 	}
 ```
 
-### Nearby
+For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Reverse-Geocoding).
 
-Nearby search, enables you to add discovery and search of nearby POIs by searching for a generic keyword used to describe a category of places or via the unique code assigned to that category.
+
+## [Nearby API](#Nearby-API)
+
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-near-by-api-example)
+
+Search for nearby places in a category near a given location
+
+Nearby Places API, enables you to add discovery and search of nearby POIs by searching for a generic keyword used to describe a category of places or via the unique code assigned to that category.
+
+
 
 Class used for nearby search is `MapmyIndiaNearByManager`. Create a `MapmyIndiaNearByManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaNearByManager` class.
 
@@ -391,8 +293,38 @@ To perform nearby search use `MapmyIndiaNearbyAtlasOptions` class to pass keywor
 
 `MMIRegionTypeIdentifier` is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
 
-Additionally you can also set location and zoom in object of `MapmyIndiaAutoSearchAtlasOptions`.
-For more details visit our [web documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#nearby-search).
+Additionally you can also set location and zoom in object of `MapmyIndiaNearbyAtlasOptions`.
+
+### Request Parameters
+
+1.  **page:**  provides number of the page to provide results from.
+2.  **sort:**  provides configured sorting operations for the client on cloud. Below are the available sorts:
+		-  dist:asc & dist:desc - will sort data in order of distance from the passed location (default).
+		-  name:asc & name:desc - will sort the data on alphabetically bases.
+3.  **radius (integer):**  provides the range of distance to search over (default: 1000, min: 500, max: 10000).
+4.  **bounds (x1,y1;x2,y2):**  Allows the developer to send in map bounds to provide a nearby search of the geobounds. where x1,y1 are the latitude and langitude.
+
+### Response Parameters
+
+You will find below useful properties in suggestion object :
+
+-   **distance:**  provides the distance from the provided location bias in meters.
+-   **eLoc:**  Place Id of the location 6-char alphanumeric.
+-   **email:**  Email for contact.
+-   **entryLatitude:**  latitude of the entrance of the location.
+-   **entryLongitude:**  longitude of the entrance of the location.
+-   **keywords:**  provides an array of matched keywords or codes.
+-   **landlineNo:**  Email for contact.
+-   **latitude:**  Latitude of the location.
+-   **longitude:**  longitude of the location.
+-   **mobileNo :**  Phone number for contact.
+-   **orderIndex:**  the order where this result should be placed
+-   **placeAddress:**  Address of the location.
+-   **placeName:**  Name of the location.
+-   **type:**  Type of location POI or Country or City.
+  
+
+### Code Samples
 
 #### Objective C
 ```objectivec
@@ -450,7 +382,16 @@ error) in
 	}
 ```
 
-### eLoc / Place Details
+For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#nearby-search).
+
+## [Place Details / eLoc API](#Place-Details-/-eLoc-API)
+
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-place-details-api-example)
+
+The MapmyIndia eLoc is a simple, standardised and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The Place Detail can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code.
+
+
+
 
 The MapmyIndia eLoc is a simple, standardised and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The Place Detail can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code.
 
@@ -460,8 +401,29 @@ To perform eLoc search use `MapmyIndiaPlaceDetailGeocodeOptions` class to pass d
 
 `MMIRegionTypeIdentifier` is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
 
+### Response Parameters
+
 In response of eLoc search either you will receive an error or an array of `MapmyIndiaGeocodedPlacemark`.
-For more details visit our [web documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Place-eLoc).
+
+-   **houseNumber:**  The house number of the location.
+-   **houseName:**  The name of the location.
+-   **poi:**  The name of the POI if the location is a place of interest (POI).
+-   **street:**  The name of the street of the location.
+-   **subSubLocality:**  The name of the sub-sub-locality where the location exists.
+-   **subLocality:**  The name of the sub-locality where the location exists.
+-   **locality:**  The name of the locality where the location exists.
+-   **village:**  The name of the village if the location exists in a village.
+-   **district:**  The name of the district in which the location exists.
+-   **subDistrict:**  The name of the sub-district in which the location exists.
+-   **city:**  The name of the city in which the location exists.
+-   **state:**  The name of the state in which the location exists.
+-   **pincode:**  The pin code of the location area.
+-   **latitude:**  The latitude of the location.
+-   **longitude:**  The longitude of the location.
+-   **placeId:**  The eLoc or placeId assigned for a place in map database. An eLoc is the digital identity for an address or business to identify its unique location. For more information on eLoc, click here
+-   **type:**  defines the type of location matched (HOUSE_NUMBER, HOUSE_NAME, POI, STREET, SUB_LOCALITY, LOCALITY, VILLAGE, DISTRICT, SUB_DISTRICT, CITY, STATE, SUBSUBLOCALITY, PINCODE)
+
+### Code Samples
 
 #### Objective C
 ```objectivec
@@ -512,39 +474,350 @@ attribution, error) in
 	}
 ```
 
-### Driving Distance-Time Matrix
+For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Place-eLoc).
 
-The Driving Distance provides driving distance and estimated time to go from a start point to multiple destination points, based on recommended routes from MapmyIndia Maps and traffic flow conditions.
 
-Class used for driving distance is `MapmyIndiaDrivingDistanceManager`. Create a `MapmyIndiaDrivingDistanceManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaDrivingDistanceManager` class.
+## [Geocoding API](#Geocoding-API)
 
-To perform distance matrix calculation use `MapmyIndiaDrivingDistanceOptions` class to pass center location and points parameters. Where Driving distance will give distance for each point to center location.
-For more details visit our [web documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#DrivingDistance).
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-atlas-geocoding-rest-api-example)
+
+Get most accurate lat long combination for a given address
+
+All mapping APIs that are used in mobile or web apps need some geo-position coordinates to refer to any given point on the map. Our Geocoding API converts real addresses into these geographic coordinates (latitude/longitude) to be placed on a map, be it for any street, area, postal code, POI or a house number etc.
+
+
+
+Class used for geocode is `MapmyIndiaAtlasGeocodeManager`. To create instance of `MapmyIndiaAtlasGeocodeManager` initialize using your rest key, clientId, clientSecret , grantType **or** use shared instance of `MapmyIndiaAtlasGeocodeManager` after setting key values `MapmyIndiaRestKey`, `MapmyIndiaAtlasClientId`, `MapmyIndiaAtlasClientSecret`, `MapmyIndiaAtlasGrantType` in your application’s `Info.plist` file.
+
+To perform geocode use `getGeocodeResults` method of instance of `MapmyIndiaAtlasGeocodeManager` class which accepts an instance of  `MapmyIndiaAtlasGeocodeOptions` class. To create instance of `MapmyIndiaAtlasGeocodeOptions`, pass any address as query parameters to geocode.
+
+### Request Parameters
+
+1. **`query`**: The address of a location (e.g. 237 Okhla Phase-III).
+
+Additionally you can also set some other parameters in object of `MapmyIndiaAtlasGeocodeOptions` to get some specific results. Which are:  
+
+2. **`maximumResultCount`**: The number of results which needs to be return in response.
+
+### Response Parameters
+
+In response of `geocode` search either you will receive an error or an array of `MapmyIndiaGeocodedPlacemark`. Yo will find below useful properties in suggestion object :
+
+1. `houseNumber`: The house number of the location.
+2. `houseName`: The name of the location.
+3. `poi`: The name of the POI if the location is a place of interest (POI).
+4. `street`: The name of the street of the location.
+5. `subSubLocality`: The name of the sub-sub-locality where the location exists.
+6. `subLocality`: The name of the sub-locality where the location exists.
+7. `locality`: The name of the locality where the location exists.
+8. `village`: The name of the village if the location exists in a village.
+9. `district`: The name of the district in which the location exists.
+10. `subDistrict`: The name of the sub-district in which the location exists.
+11. `city`: The name of the city in which the location exists.
+12. `state`: The name of the state in which the location exists.
+13. `pincode`: The pin code of the location area.
+14. `latitude`: The latitude of the location.
+15. `longitude`: The longitude of the location.
+16. `formattedAddress`: The complete human readable address string that is usually the complete postal address of the result.
+17. `eLoc`: The eLoc or placeId assigned for a place in map database. An eLoc is the digital identity for an address or business to identify its unique location. For more information on eLoc, click here.
+18. `geocodeLevel`: It defines depth level of search for geocode.
+  
+
+### Code Samples
+
 
 #### Objective C
 ```objectivec
-MapmyIndiaDrivingDistanceManager * distanceManager =
-[MapmyIndiaDrivingDistanceManager sharedManager];
-//Or
-MapmyIndiaDrivingDistanceManager * distanceManager =
-[[MapmyIndiaDrivingDistanceManager alloc]
-initWithRestKey:MapmyIndiaAccountManager.restAPIKey];
+MapmyIndiaAtlasGeocodeManager * atlasGeocodeManager = [MapmyIndiaAtlasGeocodeManager sharedManager];
+// or
+MapmyIndiaAtlasGeocodeManager * atlasGeocodeManager = [[MapmyIndiaAtlasGeocodeManager alloc] initWithRestKey:MapmyIndiaAccountManager.restAPIKey clientId:MapmyIndiaAccountManager.atlasClientId clientSecret:MapmyIndiaAccountManager.atlasClientSecret grantType:MapmyIndiaAccountManager.atlasGrantType];
+    
+MapmyIndiaAtlasGeocodeOptions *atlasGeocodeOptions = [[MapmyIndiaAtlasGeocodeOptions alloc] initWithQuery: @"68 mapmyindia" withRegion:MMIRegionTypeIdentifierDefault];
+    
+[atlasGeocodeManager getGeocodeResultsWithOptions:atlasGeocodeOptions completionHandler:^(MapmyIndiaAtlasGeocodeAPIResponse * _Nullable response, NSError * _Nullable error) {
+        if (error) {
+            NSLog(@"%@", error);
+        } else if (response!= nil && response.placemarks.count > 0) {
+            NSLog(@"Forward Geocode %@%@", response.placemarks[0].latitude, response.placemarks[0].longitude);
+        } else {
+            NSLog(@"No results");
+        }
+    }];
+```
+#### Swift
+```swift
+let atlasGeocodeManager = MapmyIndiaAtlasGeocodeManager.shared
+// or
+let atlasGeocodeManager = MapmyIndiaAtlasGeocodeManager(restKey: MapmyIndiaAccountManager.restAPIKey(), clientId: MapmyIndiaAccountManager.atlasClientId(), clientSecret: MapmyIndiaAccountManager.atlasClientSecret(), grantType: MapmyIndiaAccountManager.atlasGrantType())
 
-MapmyIndiaDrivingDistanceOptions *distanceOptions =
-[[MapmyIndiaDrivingDistanceOptions alloc] initWithCenter:[[CLLocation
-alloc] initWithLatitude:28.543014 longitude:77.242342] points:[NSArray
-arrayWithObjects: [[CLLocation alloc] initWithLatitude:28.520638 longitude:
-77.201959], nil]];
-[distanceManager getResultWithOptions:distanceOptions
-completionHandler:^(NSArray<MapmyIndiaDrivingDistancePlacemark *> *
-_Nullable placemarks, NSString * _Nullable attribution, NSError * _Nullable
-error) {
+let atlasGeocodeOptions = MapmyIndiaAtlasGeocodeOptions(query: "mapmyindia", withRegion: .default)
+atlasGeocodeOptions.maximumResultCount = 10
+atlasGeocodeManager.getGeocodeResults(atlasGeocodeOptions) { (response, error) in
+            if let error = error {
+                NSLog("%@", error)
+            } else if let result = response, let placemarks = result.placemarks, placemarks.count > 0 {
+                print("Atlas Geocode: \(placemarks[0].latitude),\(placemarks[0].longitude)")
+            } else {
+                print("No results")
+            }
+        }
+```
+For more details visit our [online documentation]().
+
+
+## [Routing API](#Routing-API)
+
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-route-adv-api-example)
+
+Get optimal & alternate routes between various locations with or without considering live traffic
+
+Routing and displaying driving directions on map, including instructions for navigation, distance to destination, traffic etc. are few of the most important parts of developing a map based application. This REST API calculates driving routes between specified locations including via points based on route type(optimal or shortest) and includes delays for traffic congestion.
+
+
+
+Use `Directions` to get route between locations. You can use it either by creating object using your rest key **or** use shared instance of `Directions` class by setting rest key in the `MapmyIndiaRestKey` key of your application’s `Info.plist` file.
+
+To perform this operation use object of `RouteOptions` class as request to pass source location and destination locations and other parameters.
+
+To use **Route with traffic based ETA** feature, use `profileIdentifier` parameter of object of ‘**RouteOptions**’ and set its value to `automobileWithTraffic` to get route with durations(inclusive of traffic). Parameter `profileIdentifier` is described below:
+- `profileIdentifier`: It is instance of enum `DirectionsProfileIdentifier` which can accept values `automobile`, `automobileWithTraffic`. By default its value is `automobile`.
+
+### Request Parameters
+
+Additionally you can set some more parameters on instance of `RouteOptions` to get filtered/specific results. Which are as :
+
+1. `routeType`: It is type of enum  `MapmyIndiaRouteType` which can accept values `quickest`, `shortest`, `none`. By default its value is `none`.
+2. `region`: It is type of enum `MapmyIndiaRegionTypeIdentifier`. It is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
+
+**Note**: If you are using **Routing with traffic** `routeType` and `region` values are not considered. Traffic is only available in India and only optimal route calculation is allowed with traffic.
+
+### Steps to get directions
+
+- To get directions create an array of `Waypoint` class, add two objects of `Waypoint` class to this array to get route path. For origin position also set heading of instance of `Waypoint` class.
+- Next create an instance of `RouteOptions` class by passing waypoints created in previous step.
+```swift
+let options = RouteOptions(waypoints: [
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 28.551078, longitude: 77.268968), name: "MapmyIndia"),
+            Waypoint(coordinate: CLLocationCoordinate2D(latitude: 28.565065, longitude: 77.234193), name: "Moolchand"),
+        ])
+```
+- Use `Directions` singleton class from `Directions` framework to get available routes.
+- You can plot polylines on map for available routes by using Map framework. 
+
+
+
+### Code Samples
+
+#### Swift
+```swift
+Directions.shared.calculate(options) { (waypoints, routes, error) in
+            guard error == nil else {
+                print("Error calculating directions: \(error!)")
+                return
+            }
+            
+            if let route = routes?.first, let leg = route.legs.first {
+                self.currentRouteLeg = leg
+                print("Route via \(leg):")
+                
+                let distanceFormatter = LengthFormatter()
+                let formattedDistance = distanceFormatter.string(fromMeters: route.distance)
+                
+                let travelTimeFormatter = DateComponentsFormatter()
+                travelTimeFormatter.unitsStyle = .short
+                let formattedTravelTime = travelTimeFormatter.string(from: route.expectedTravelTime)
+                
+                print("Distance: \(formattedDistance); ETA: \(formattedTravelTime!)")
+                
+                for step in leg.steps {
+                    print("\(step.instructions)")
+                    if step.distance > 0 {
+                        let formattedDistance = distanceFormatter.string(fromMeters: step.distance)
+                        print("— \(formattedDistance) —")
+                    }
+                }
+                
+                if route.coordinateCount > 0 {
+                    // Convert the route’s coordinates into a polyline.
+                    var routeCoordinates = route.coordinates!
+                    let routeLine = MGLPolyline(coordinates: &routeCoordinates, count: route.coordinateCount)
+                    
+                    // Add the polyline to the map and fit the viewport to the polyline.
+                    self.mapView.addAnnotation(routeLine)
+                    self.mapView.setVisibleCoordinates(&routeCoordinates, count: route.coordinateCount, edgePadding: .zero, animated: true)
+                }
+            }
+        }
+```
+
+For more details visit our [online documentation]().
+
+
+## [Driving Distance Time Matrix API](#Driving-Distance-Time-Matrix-API)
+
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-distance-matrix-api-example)
+
+Get driving distance & time from a point to multiple destination
+
+Adding driving distance matrix API would help to add predicted travel time & duration from a given origin point to a number of points. The Driving Distance Matrix API provides driving distance and estimated time to go from a start point to multiple destination points, based on recommended routes from MapmyIndia Maps and traffic flow conditions.
+
+
+
+Class used for driving distance is `MapmyIndiaDrivingDistanceMatrixManager`. Create a `MapmyIndiaDrivingDistanceMatrixManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application’s `Info.plist` file, then use the shared instance of `MapmyIndiaDrivingDistanceMatrixManager` class.
+
+To perform this operation use `MapmyIndiaDrivingDistanceMatrixOptions` class to pass center location and points parameters.
+
+To use API **Distance Matrix with traffic** to get duration inclusive of traffic for a distance between locations use parameter `withTraffic` as described below:
+- `withTraffic`: To get distance with traffic pass its value to true, default value is false.
+
+### Request Parameters
+
+Additionally you can pass some other parameters to get filtered/specific results. Which are as :
+
+1.  **routeType:**  It is type of enum `DistanceRouteType`.
+2.  **region:**  It is type of enum `MMIRegionTypeIdentifier`. It is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
+
+**Note**: If you are using **Distance Matrix with traffic** `routeType` and `region` values are not considered. Traffic is only available in India and only optimal route calculation is allowed with traffic.
+
+### Response Parameters
+
+In response either you will receive an error or an object of  `MapmyIndiaDrivingDistanceMatrixResponse` where structure of object is as described below:
+
+1. `responseCode`: API status code.
+2. `version`: API’s version information
+3. `results`: Array of results, each consisting of the following parameters
+	- `code`: if the request was successful, code is “ok”.
+	- `durations`: duration in seconds for source to secondary locations in order as passed.
+	- `distances`: distance in meters for source to secondary locations in order as passed.
+
+
+
+### Code Samples
+
+#### Objective C
+```objectivec
+MapmyIndiaDrivingDistanceMatrixManager *distanceMatrixManager = [MapmyIndiaDrivingDistanceMatrixManager sharedManager];
+MapmyIndiaDrivingDistanceMatrixOptions *distanceMatrixOptionsETA = [[MapmyIndiaDrivingDistanceMatrixOptions alloc] initWithCenter:[[CLLocation alloc] initWithLatitude: 28.543014 longitude:77.242342] points:[NSArray arrayWithObjects: [[CLLocation alloc] initWithLatitude:28.520638 longitude:77.201959], [[CLLocation alloc] initWithLatitude:28.511810 longitude: 77.252773], nil]];
+    distanceMatrixOptionsETA.withTraffic = YES;
+    [distanceMatrixManager getResultWithOptions:distanceMatrixOptionsETA completionHandler:^(MapmyIndiaDrivingDistanceMatrixResponse * _Nullable result, NSError * _Nullable error) {
+        if (error) {
+            NSLog(@"%@", error);
+        } else if (result != nil  && result.results != nil) {
+            NSArray<NSNumber *> *durations = result.results.durations.firstObject;
+            NSArray<NSNumber *> *distances = result.results.distances.firstObject;
+            
+            NSUInteger pointCount = [distanceMatrixOptions points].count;
+            for (int i = 0; i < pointCount; i++) {
+                if (i < durations.count && i < distances.count) {
+                    NSLog(@"Driving Distance Matrix ETA %d duration: %@, distance: %@", i, durations[i], distances[i]);
+                }
+            }
+        } else {
+            NSLog(@"No results");
+        }
+    }];
+
+```
+#### Swift
+```swift
+let distanceMatrixManager = MapmyIndiaDrivingDistanceMatrixManager.shared
+let distanceMatrixOptionsETA = MapmyIndiaDrivingDistanceMatrixOptions(center: CLLocation(latitude: 28.543014, longitude: 77.242342), points: [CLLocation(latitude: 28.520638, longitude: 77.201959), CLLocation(latitude: 28.511810, longitude: 77.252773)])
+        distanceMatrixOptionsETA.withTraffic = true
+        distanceMatrixManager.getResult(distanceMatrixOptionsETA) { (result, error) in
+            if let error = error {
+                NSLog("%@", error)
+            } else if let result = result, let results = result.results, let durations = results.durations?[0], let distances = results.distances?[0] {
+                let pointCount = distanceMatrixOptionsETA.points?.count ?? -1
+                for i in 0..<pointCount {
+                    if i < durations.count && i < distances.count {
+                        print("Driving Distance Matrix ETA \(i): duration: \(durations[i]) distance: \(distances[i])")
+                    }
+                }
+            } else {
+                print("No results")
+            }
+        }
+```
+
+For more details visit our [online documentation]().
+
+
+## [Geocoding API - Legacy](#Geocoding-API---Legacy)
+
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-geocoding-rest-api-example)
+
+Get most accurate lat long combination for a given address
+
+All mapping APIs that are used in mobile or web apps need some geo-position coordinates to refer to any given point on the map. Our Geocoding API converts real addresses into these geographic coordinates (latitude/longitude) to be placed on a map, be it for any street, area, postal code, POI or a house number etc.
+
+
+Class used for geocode is `MapmyIndiaGeocodeManager`. Create a `MapmyIndiaGeocodeManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaGeocodeManager` class.
+
+To perform search use `MapmyIndiaForwardGeocodeOptions` class to pass any address as query parameters to geocode with an option to pass region in parameter `withRegion`, which is an enum of type `MMIRegionTypeIdentifier`. If no value is passed for region, It will take default value which is India.
+
+`MMIRegionTypeIdentifier` is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
+
+### Request Parameters
+
+1. **addr**: This parameter can take in the below are supported input queries:
+	-   **eLoc**: The 6-digit alphanumeric code for any location. (e.g. mmi000).
+	-   **address**: The address of a location (e.g. 237 Okhla Phase-III).
+	-   **POI**: The name of the location (e.g. MapmyIndia Head Office).
+	-   **House Number**: The house number of the location in case full address is unknown (e.g. P- 18/114).
+
+Additionally you can also set some other parameters in object of `MapmyIndiaForwardGeocodeOptions` to get some specific results:  
+
+2. **pincode**: The pin-code of area (e.g. 110020).
+This is used to **restrict** the 'addr' search to within this PIN code's area.
+
+### Response Parameters
+
+In response of geocode search either you will receive an error or an array of MapmyIndiaGeocodedPlacemark. Yo will find below useful properties in suggestion object :
+
+-   **houseNumber:**  The house number of the location.
+-   **houseName:**  The name of the location.
+-   **poi:**  The name of the POI if the location is a place of interest (POI).
+-   **street:**  The name of the street of the location.
+-   **subSubLocality:**  The name of the sub-sub-locality where the location exists.
+-   **subLocality:**  The name of the sub-locality where the location exists.
+-   **locality:**  The name of the locality where the location exists.
+-   **village:**  The name of the village if the location exists in a village.
+-   **district:**  The name of the district in which the location exists.
+-   **subDistrict:**  The name of the sub-district in which the location exists.
+-   **city:**  The name of the city in which the location exists.
+-   **state:**  The name of the state in which the location exists.
+-   **pincode:**  The pin code of the location area.
+-   **latitude:**  The latitude of the location.
+-   **longitude:**  The longitude of the location.
+-   **formattedAddress:**  The complete human readable address string that is usually the complete postal address of the result.
+-   **placeId:**  The eLoc or placeId assigned for a place in map database. An eLoc is the digital identity for an address or business to identify its unique location. For more information on eLoc, click here.
+-   **type:**  defines the type of location matched (HOUSE_NUMBER, HOUSE_NAME, POI, STREET, SUB_LOCALITY, LOCALITY, VILLAGE, DISTRICT, SUB_DISTRICT, CITY, STATE, SUBSUBLOCALITY, PINCODE).
+  
+
+### Code Samples
+
+
+#### Objective C
+```objectivec
+MapmyIndiaGeocodeManager * geocodeManager = [MapmyIndiaGeocodeManager
+sharedManager];
+//Or
+MapmyIndiaGeocodeManager * geocodeManager = [[MapmyIndiaGeocodeManager
+alloc] initWithRestKey:MapmyIndiaAccountManager.restAPIKey];
+
+MapmyIndiaForwardGeocodeOptions *forOptions =
+[[MapmyIndiaForwardGeocodeOptions alloc] initWithQuery: @"237 mapmyindia"
+withRegion:MMIRegionTypeIdentifierDefault];
+
+[geocodeManager geocodeWithOptions:forOptions
+completionHandler:^(NSArray<MapmyIndiaGeocodedPlacemark *> * _Nullable
+placemarks, NSString * _Nullable attribution, NSError * _Nullable error) {
 		if (error) {
 			NSLog(@"%@", error);
 		} else if (placemarks.count > 0) {
-			NSLog(@"Driving Distance %@,%@", placemarks[0].duration,
-			placemarks[0].length);
-			self.resultsLabel.text = [placemarks[0].status stringValue];
+			NSLog(@"Forward Geocode %@%@",
+			placemarks[0].latitude,placemarks[0].longitude);
+			self.resultsLabel.text = placemarks[0].formattedAddress;
 		} else {
 			self.resultsLabel.text = @"No results";
 		}
@@ -552,36 +825,89 @@ error) {
 ```
 #### Swift
 ```swift
-let distanceManager = MapmyIndiaDrivingDistanceManager.shared
+let geocodeManager = MapmyIndiaGeocodeManager.shared
 //Or
-let distanceManager = MapmyIndiaDrivingDistanceManager(restKey:
+let geocodeManager = MapmyIndiaGeocodeManager(restKey:
 MapmyIndiaAccountManager.restAPIKey())
 
-let distanceOptions = MapmyIndiaDrivingDistanceOptions(center:
-CLLocation(latitude: 28.543014, longitude: 77.242342), points:
-[CLLocation(latitude: 28.520638, longitude: 77.201959)])
-distanceManager.getResult(distanceOptions) { (placemarks,
-attribution, error) in
+let forOptions = MapmyIndiaForwardGeocodeOptions(query: "237 mapmyindia",
+withRegion: .india)
+	geocodeManager.geocode(forOptions) { (placemarks, attribution, error) in
 		if let error = error {
 			NSLog("%@", error)
 		} else if let placemarks = placemarks, !placemarks.isEmpty {
-			print("Driving Distance: \(placemarks[0].duration),\
-			(placemarks[0].length)")
-			self.resultsLabel.text = "\(placemarks[0].duration)"
+			print("Forward Geocode: \(placemarks[0].latitude ?? ""),\
+			(placemarks[0].longitude ?? "")")
+			self.resultsLabel.text = placemarks[0].formattedAddress
 		} else {
 			self.resultsLabel.text = "No results"
 		}
 	}
 ```
 
-### Routing
+For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Geocoding-Forward).
 
-This will help to calculates driving routes between specified locations including via points based on route type(fastest or shortest), includes delays for traffic congestion , and is capable of handling additional route parameters like: type of roads to avoid, travelling vehicle type etc.
+## [Routing API - Legacy](#Routing-API---Legacy)
+
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-route-rest-api-example)
+
+Get optimal & alternate routes between various locations with or without considering live traffic
+
+Routing and displaying driving directions on map, including instructions for navigation, distance to destination, traffic etc. are few of the most important parts of developing a map based application. This REST API calculates driving routes between specified locations including via points based on route type(fastest or shortest), includes delays for traffic congestion , and is capable of handling additional route parameters like: type of roads to avoid, travelling vehicle type etc.
+
+
 
 Class used for routing is `MapmyIndiaRouteTripManager`. Create a `MapmyIndiaRouteTripManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaRouteTripManager` class.
 
 To perform routing use `MapmyIndiaRouteTripOptions` class to pass start location and destination location parameters.
-For more details visit our [web documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Route).
+
+### Request Parameters
+
+
+Additionally you can pass some other parameters to get some filtered/specific results. Which are as:  
+All Parameters defined below are optional parameters and default values will be considered if not sent.
+
+1.  **viaPoints:**  the optional list of via-points. The complete route will therefore be start . via points in provided order . destination Note: "Maximum of 16 via points can be added." Also, look at the pricing section to know about the pricing and deductions for the use of via points in the API.
+2.  **routeType:**  It is type of enum `DistanceRouteType`.
+3.  **vehicleType:**  It is type of enum `DistanceVehicleType`.
+4.  **avoids:**  The parameter to avoid road types along the route with default value none. It is type of enum `DistanceAvoidsType`.
+5.  **withAlternatives:**  (true or false) : Parameter to toggle alternative routes. If .true. is sent, alternative routes will be provided else not. By default, the value is false. So, if the parameter is not sent, no alternative routes will be provided.
+6.  **withAdvices:**  Advices are turn by turn navigation guidance provided by MapmyIndia routing services (e.g. After 200m take the first exit from the roundabout). To get advices send value true else send false.
+
+### Response Parameters
+
+In response of Route search either you will receive an error or an object of MapmyIndiaTripResult. You will find below useful properties in placemarks object :
+
+1. **status**
+	- a. Success:
+		-   i) 0 for OK (All else means some failure in routing)
+	    -   b. Errors:
+	        -   i) 1 for too few waypoints provided]
+	        -   ii) 2 for system error, route calculation failed.
+2. **trips:**  A collection of routes that contain an object with the following properties:
+	- **duration**: Duration of the route in seconds.
+	- **status:**  Status set by routing engine: 6 means OK, any other number represents specific routing error. (Number)
+	- **length:** Length of the entire trip in meters.
+	- **pts:**  string of WGS-84 longitude-latitude pairs that indicates the path that needs to be drawn on the map to indicate the computed route. Please see notes below.
+	- **advices (object):**  An array of advice objects. An advice is the instruction for the end user that often appears at critical points along a route. Each advice object consists of:
+		- **text:**  Description of the advice.
+		- **iconId:**  The numeric id of the icon that represents current advice icon. For details refer to Appendix C.
+		- **meters:**  Distance to the advice location from the start point.
+		- **seconds:**  Time to reach to the advice location from the start point.
+		- **exitNR:**  The exit number on roundabout exit, 0 if advice is not on roundabout manoeuvre.
+		- **point:**  an object of latitude and longitude of the location of the advice.
+			- **longitude:**  longitude of the advice position.
+			- **latitude:**  latitude of the advice position
+3. **alternatives:**  A collection of alternative routes if the alternatives parameter is provided and is set to true else null is returned.
+
+**Note:**
+-   In case Via-Points are provided, no alternative routes will be returned.
+-   If Via Points are provided then each via point is considered as a single trip hence you.ll receive a collection of trips object with 1 item if no via point is added and more if via points are added.
+-   The Data type of `alternatives` is the same as that of the trip object
+-   pts string needs to decode and convert into array of coordinates to be used on application side. A library to achieve this can be found here. Where precision 1e6 should be passed to decode.
+
+
+### Code Samples
 
 #### Objective C
 ```objectivec
@@ -667,6 +993,106 @@ error) in
 		}
 	}
 ```
+
+For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Route).
+
+## [Driving Distance Matrix API - Legacy](#Driving-Distance-Matrix-API---Legacy)
+
+For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-distance-rest-api-example)
+
+Get driving distance & time from a point to multiple destination
+
+Adding driving distance matrix API would help to add predicted travel time & duration from a given origin point to a number of points. The Driving Distance Matrix API provides driving distance and estimated time to go from a start point to multiple destination points, based on recommended routes from MapmyIndia Maps and traffic flow conditions.
+
+
+
+Class used for driving distance is `MapmyIndiaDrivingDistanceManager`. Create a `MapmyIndiaDrivingDistanceManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaDrivingDistanceManager` class.
+
+To perform distance matrix calculation use `MapmyIndiaDrivingDistanceOptions` class to pass center location and points parameters. Where Driving distance will give distance for each point to center location.
+
+### Request Parameters
+
+Additionally you can pass some other parameters to get filtered/specific results. Which are as :
+
+1.  **routeType:**  It is type of enum `DistanceRouteType`.
+2.  **vehicleType:**  It is type of enum `DistanceVehicleType`.
+3.  **avoids:**  The parameter to avoid road types along the route with default value none. It is type of enum `DistanceAvoidsType`.
+4. **withTraffic:**  The parameter is to check distance along the traffic with default value false. To get distance with traffic pass true.
+
+### Response Parameters
+
+In response of Driving Distance either you will receive an error or an array of `MapmyIndiaDrivingDistancePlacemark` respectively result of each point passed in request. You will find below useful properties in placemarks object :
+
+-   **duration:**  Duration of route in seconds.
+-   **status:**  Status set by routing engine: 6 means OK, any other number represents specific routing error.
+-   **length:**  Length of route in meters.
+
+
+
+### Code Samples
+
+#### Objective C
+```objectivec
+MapmyIndiaDrivingDistanceManager * distanceManager =
+[MapmyIndiaDrivingDistanceManager sharedManager];
+//Or
+MapmyIndiaDrivingDistanceManager * distanceManager =
+[[MapmyIndiaDrivingDistanceManager alloc]
+initWithRestKey:MapmyIndiaAccountManager.restAPIKey];
+
+MapmyIndiaDrivingDistanceOptions *distanceOptions =
+[[MapmyIndiaDrivingDistanceOptions alloc] initWithCenter:[[CLLocation
+alloc] initWithLatitude:28.543014 longitude:77.242342] points:[NSArray
+arrayWithObjects: [[CLLocation alloc] initWithLatitude:28.520638 longitude:
+77.201959], nil]];
+[distanceManager getResultWithOptions:distanceOptions
+completionHandler:^(NSArray<MapmyIndiaDrivingDistancePlacemark *> *
+_Nullable placemarks, NSString * _Nullable attribution, NSError * _Nullable
+error) {
+		if (error) {
+			NSLog(@"%@", error);
+		} else if (placemarks.count > 0) {
+			NSLog(@"Driving Distance %@,%@", placemarks[0].duration,
+			placemarks[0].length);
+			self.resultsLabel.text = [placemarks[0].status stringValue];
+		} else {
+			self.resultsLabel.text = @"No results";
+		}
+	}];
+```
+#### Swift
+```swift
+let distanceManager = MapmyIndiaDrivingDistanceManager.shared
+//Or
+let distanceManager = MapmyIndiaDrivingDistanceManager(restKey:
+MapmyIndiaAccountManager.restAPIKey())
+
+let distanceOptions = MapmyIndiaDrivingDistanceOptions(center:
+CLLocation(latitude: 28.543014, longitude: 77.242342), points:
+[CLLocation(latitude: 28.520638, longitude: 77.201959)])
+distanceManager.getResult(distanceOptions) { (placemarks,
+attribution, error) in
+		if let error = error {
+			NSLog("%@", error)
+		} else if let placemarks = placemarks, !placemarks.isEmpty {
+			print("Driving Distance: \(placemarks[0].duration),\
+			(placemarks[0].length)")
+			self.resultsLabel.text = "\(placemarks[0].duration)"
+		} else {
+			self.resultsLabel.text = "No results"
+		}
+	}
+```
+For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#DrivingDistance).
+
+<br/>
+
+## Our many happy customers
+
+![](https://www.mapmyindia.com/api/landing-page/images/pey-phone.png)  ![](https://www.mapmyindia.com/api/landing-page/images/tvs.png)  ![](https://www.mapmyindia.com/api/landing-page/images/olx.png)  ![](https://www.mapmyindia.com/api/landing-page/images/axis-bank.png)  ![](https://www.mapmyindia.com/api/landing-page/images/hdfc.png)  ![](https://www.mapmyindia.com/api/landing-page/images/sbi.png)  ![](https://www.mapmyindia.com/api/landing-page/images/voda-fone.png)  ![](https://www.mapmyindia.com/api/landing-page/images/idea.png)
+
+
+<br/>
 
 For any queries and support, please contact: 
 
