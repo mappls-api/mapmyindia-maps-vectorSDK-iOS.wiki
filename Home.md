@@ -58,21 +58,25 @@ Add the following to your `application:didFinishLaunchingWithOptions`: method, r
 
 #### Objective C
 ```objectivec
+
 [MapmyIndiaAccountManager setMapSDKKey:@"MAP SDK_KEY"];
 [MapmyIndiaAccountManager setRestAPIKey:@"REST API_KEY"];
 [MapmyIndiaAccountManager setAtlasClientId:@"ATLAS CLIENT_ID"];
 [MapmyIndiaAccountManager setAtlasClientSecret:@"ATLAS CLIENT_SECRET"];
-[MGLAccountManager setAtlasGrantType:@"GRANT_TYPE"]; //always put client_credentials
+[MapmyIndiaAccountManager setAtlasGrantType:@"GRANT_TYPE"]; //always put client_credentials
 [MapmyIndiaAccountManager setAtlasAPIVersion:@"1.3.11"]; // Optional; deprecated
+
 ```
 #### Swift
 ```swift
+
 MapmyIndiaAccountManager.setMapSDKKey("MAP SDK_KEY")
 MapmyIndiaAccountManager.setRestAPIKey("REST API_KEY")
 MapmyIndiaAccountManager.setAtlasClientId("ATLAS CLIENT_ID")
 MapmyIndiaAccountManager.setAtlasClientSecret("ATLAS CLIENT_SECRET")
 MapmyIndiaAccountManager.setAtlasGrantType("GRANT_TYPE") //always put client_credentials
 MapmyIndiaAccountManager.setAtlasAPIVersion("1.3.11") // Optional; deprecated
+
 ```
 
 ## [Add a MapmyIndia Map](#Add-a-MapmyIndia-Map)
