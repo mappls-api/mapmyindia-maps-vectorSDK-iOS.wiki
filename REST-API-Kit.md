@@ -384,7 +384,7 @@ error) in
 
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#nearby-search).
 
-## [Place Details / eLoc API](#(Place-Details-/-eLoc-API))
+## [Place Details / eLoc API](#Place-Details-eLoc-API)
 
 For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-place-details-api-example)
 
