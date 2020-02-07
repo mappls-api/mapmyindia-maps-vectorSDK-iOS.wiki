@@ -24,3 +24,5 @@
 	* [Geocoding API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/REST-API-Kit#Geocoding-API---Legacy)
 	* [Routing API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/REST-API-Kit#Routing-API---Legacy)
 	* [Distance Matrix API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/REST-API-Kit#Driving-Distance-Matrix-API---Legacy)
+
+- [Troubleshooting](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Troubleshooting)
