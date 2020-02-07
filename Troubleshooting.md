@@ -2,7 +2,7 @@
 
 # Troubleshooting
 
-## [List of problems related to Map integration:-](#List-of-problems-related-to-Map-integration)
+## [List of problems related to Map integration:-](#List-of-problems-related-to-Map-integration:-)
 
 ### **Problem 1: `Mapbox.framework damaged`**
    Sometimes an error `Mapbox.framework damaged` shows on opening a **storyboard** file.
@@ -36,6 +36,7 @@ Facing the issue of `Reason:image not found` on launch of application after inte
 
 ![Solution 2](https://s3-ap-south-1.amazonaws.com/mmi-api-team/moveSDK/GithubDocs/VectorSDK/Wiki/TroubleshootingAssets/Solution2_ImageNotFound.png)
 
+<br/>
 
 ### **Problem 3: `App Store submission with the Maps SDK for iOS`**
 
@@ -50,6 +51,7 @@ To avoid this, you'll need to add the following script in the Build Phases tab o
 ```
 "${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}/Mapbox.framework/strip-frameworks.sh"
 ```
+<br/>
 
 ### **Problem 4: `PhaseScriptExecution failed`**
 
