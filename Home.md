@@ -28,13 +28,31 @@ shared between platforms, so the API hits you make from a web application, Andro
 
 #### Create a new project in Xcode.
 
--   Drag and drop the MapmyIndia Map SDK Framework (Mapbox.framework) to your project. It must be added in embedded binaries.
--   Drag and drop the `MapmyIndiaAPIKit` Framework to your project. It must be added in embedded binaries. It is a dependent framework.
--   In the Build Phases tab of the project editor, click the + button at the top and select .New Run Script Phase.. Enter the following code into the script text field: bash `${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}/Mapbox.framework/strip-frameworks.sh`
+- Install libraries to your project which can be done in two ways either Manual or using Cocoapods.
+
+  Manual Procedure:
+  -   Drag and drop the MapmyIndia Map SDK Framework (Mapbox.framework) to your project. It must be added in embedded binaries.
+  -   Drag and drop the `MapmyIndiaAPIKit` Framework to your project. It must be added in embedded binaries. It is a dependent framework.
+  -   In the Build Phases tab of the project editor, click the + button at the top and select .New Run Script Phase.. Enter the following code into the script text field: bash `${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}/Mapbox.framework/strip-frameworks.sh`
+
+  **Note:** History of frameworks can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta#Version-History)
+
+  Cocoapods:
+
+  - Add below lines in pod file of your project:
+    ```Cocoapods
+    pod 'MapmyIndiaAPIKit'
+    pod 'MapmyIndiaMaps'
+    pod 'MapmyIndiaDirections'
+    ```
+  - Run pod install or pod update (to update existing pods)
+
+  **Note:** History of Cocoapods can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta#Cocoapods-Version-History)
+
 -   For iOS9 or later, make this change to your  
     info.plist (Project target > info.plist > Add row and set key `NSLocationWhenInUseUsageDescription`,     `NSLocationAlwaysUsageDescription`)
 
-Add your MapmyIndia Map API keys to your `AppDelegate.m` as follows
+Add your MapmyIndia Map API keys to your `AppDelegate` as follows
 
 1. Add the following import statement.
 #### Objective C
