@@ -2,12 +2,12 @@
 
 # MapmyIndia Vector Maps Sample App (with SDK - Native) for iOS
 
-**Welcome to the mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta wiki!**
+**Welcome to the mapmyindia-maps-vectorSDK-iOS wiki!**
 
 In this section you will find documentation for :-
 # [REST API Kit](#REST-API-Kit)
 
-Rest API Kit is a iOS wrapper library on MapmyIndia's offered Rest APIs. For more detail go to [MapmyIndia's Rest APIs](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/REST-API-Kit).
+Rest API Kit is a iOS wrapper library on MapmyIndia's offered Rest APIs. For more detail go to [MapmyIndia's Rest APIs](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit).
 
 
 # [Vector iOS Map](#Vector-iOS-Map)
@@ -35,7 +35,7 @@ shared between platforms, so the API hits you make from a web application, Andro
   -   Drag and drop the `MapmyIndiaAPIKit` Framework to your project. It must be added in embedded binaries. It is a dependent framework.
   -   In the Build Phases tab of the project editor, click the + button at the top and select .New Run Script Phase.. Enter the following code into the script text field: bash `${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}/Mapbox.framework/strip-frameworks.sh`
 
-  **Note:** History of frameworks can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta#Version-History)
+  **Note:** History of frameworks can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS#Version-History)
 
   Cocoapods:
 
@@ -47,7 +47,7 @@ shared between platforms, so the API hits you make from a web application, Andro
     ```
   - Run pod install or pod update (to update existing pods)
 
-  **Note:** History of Cocoapods can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta#Cocoapods-Version-History)
+  **Note:** History of Cocoapods can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS#Cocoapods-Version-History)
 
 -   For iOS9 or later, make this change to your  
     info.plist (Project target > info.plist > Add row and set key `NSLocationWhenInUseUsageDescription`,     `NSLocationAlwaysUsageDescription`)
