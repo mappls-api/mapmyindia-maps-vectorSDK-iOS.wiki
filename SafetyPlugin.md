@@ -6,6 +6,8 @@
 
 iOS Documentation MapmyIndia Safety Plugin will alerts when a user in or near to a containment zone. If the app is running, a callback method will be called to get the containment zone information. Safety plugin will push a local notification when user goes near to the containment zone or in a containment zone, which can be seen from the notification panel.
 
+Library is already part of sample and can be found in `Dependencies` folder. Please go to [Sample](#Sample) section
+
 ## [Dependency](#Dependency)
 
 There is a library dependecny to use Safety Plugin library which is MapmyIndia's own MapmyIndiaAPIKit. This library is available through CocoaPods and below is command for that:
