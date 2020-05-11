@@ -25,4 +25,19 @@
 	* [Routing API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit#Routing-API---Legacy)
 	* [Distance Matrix API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit#Driving-Distance-Matrix-API---Legacy)
 
+- [SafetyPlugin](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin)
+
+    - [Introduction](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Introduction)
+	- [Dependency](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Dependency)
+	- [Sample](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Sample)
+	- [Setup Your Project](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Setup-Your-Project)
+	- [Implimentation](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Implimentation)
+		- [Initializion](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Initializion)
+		- [Continous Tracking](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Continous-Tracking)
+			- [Start Continous Tracking](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Start-Continous-Tracking)
+			- [Stop Continous Tracking](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Stop-Continous-Tracking)
+		- [One Time Tracking](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#One-Time-Tracking)
+		- [Enable or Disable Local Notification](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#Enable-or-Disable-Local-Notification)
+		- [MapmyIndiaSafetyPluginDelegate Protocol](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/SafeteyPlugin#MapmyIndiaSafetyPluginDelegate-Protocol)
+
 - [Troubleshooting](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/Troubleshooting)
