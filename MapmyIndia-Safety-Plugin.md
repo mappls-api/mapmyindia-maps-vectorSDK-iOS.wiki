@@ -57,9 +57,9 @@ A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](h
 
     ![Project Settings Capabilities Required](https://s3-ap-south-1.amazonaws.com/mmi-api-team/moveSDK/GithubDocs/SafetyPlugin/ProjectSettingsCapabilitiesRequired.png)
 
-## [Implimentation](#Implimentation)
+## [Implementation](#Implementation)
 
-### [Initializion](#Initializion)
+### [Initialization](#Initialization)
 
 To use features of SDK its initialization is required which can be achieved by injecting required MapmyIndia Keys. Keys can be obtained through MapmyIndia's API **Dashboard.**
 
