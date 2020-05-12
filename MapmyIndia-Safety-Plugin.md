@@ -59,9 +59,8 @@ A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](h
 
     ![Project Settings Capabilities Required](https://s3-ap-south-1.amazonaws.com/mmi-api-team/moveSDK/GithubDocs/SafetyPlugin/ProjectSettingsCapabilitiesRequired.png)
 
-## [2. Implementation](#Implementation)
 
-### [Initialization](#Initialization)
+## [2. Initialization](#Initialization)
 
 To use features of SDK its initialization is required which can be achieved by injecting required MapmyIndia Keys. Keys can be obtained through MapmyIndia's API **Dashboard.**
 
@@ -98,9 +97,23 @@ Below are lines of code to fetch location when an application is in background.
 func application(_ application: UIApplication, performFetchWithCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
     MapmyIndiaSafetyPlugin.shared.backgroundfetch(completionHandler: completionHandler)
 }
-```      
+``` 
+To initialize safety plugin call initilize method of  `MapmyIndiaSafetyPlugin` class
+```swift
+MapmyIndiaSafetyPlugin.shared.initilize() { (success, onfailError) in  
+if success  
+{  
+// initialization successful
 
-### [Start Plugin](#StartPlugin)
+// now you can start plugin  
+}  
+else{  
+// error if any  
+}  
+}  
+```
+
+## [3. Start Plugin](#StartPlugin)
 The plugin can start to get an alert when the user goes near or in a containment zone. We are providing some method and callbacks handler for getting a response.
 The plugin will run in the background as well as in foreground, in the foreground, you will get containment zone info in a delegate method.
 
@@ -111,7 +124,7 @@ MapmyIndiaSafetyPlugin.shared.startSafetyPlugin()
  ```
 
 
-### [Stop Safety Plugin](#Stop-Safety-plugin)
+## [4. Stop Safety Plugin](#Stop-Safety-plugin)
 
  
 Stop plugin by calling stopSafetyPlugin of `MapmyIndiaSafetyPlugin` class
@@ -120,7 +133,7 @@ Stop plugin by calling stopSafetyPlugin of `MapmyIndiaSafetyPlugin` class
 MapmyIndiaSafetyPlugin.shared.stopSafetyPlugin()
  ```
 
-### [Current Location Safety](#Current-Location-Safety)
+## [5. Current Location Safety](#Current-Location-Safety)
  
 Call `getCurrentLocationSafety` to check whether it is inside or near to the containment zone.
  
@@ -128,7 +141,7 @@ Call `getCurrentLocationSafety` to check whether it is inside or near to the con
 MapmyIndiaSafetyPlugin.shared.getCurrentLocationSafety()
  ```
 
-### [Enable or Disable Local Notification](#Enable-or-Disable-Local-Notification)
+## [6. Enable or Disable Local Notification](#Enable-or-Disable-Local-Notification)
  
 Enable/disable local notification by calling following lines of code, we are showing local notification when user is inside or near containment zone.
  
@@ -136,7 +149,7 @@ Enable/disable local notification by calling following lines of code, we are sho
 MapmyIndiaSafetyPlugin.shared.enableLocalNotification(notificationEnabled: true)
 ```
 
-### [MapmyIndiaSafetyPluginDelegate Protocol](#MapmyIndiaSafetyPluginDelegate-Protocol)
+## [7. MapmyIndiaSafetyPluginDelegate Protocol](#MapmyIndiaSafetyPluginDelegate-Protocol)
 
 `MapmyIndiaSafetyPluginDelegate` is a protocol class which have different methods which are called to indicated different states and provide data accordingly.
 
