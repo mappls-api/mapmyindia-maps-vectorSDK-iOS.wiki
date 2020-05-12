@@ -1,16 +1,14 @@
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
-# MapmyIndia Safety Plugin
-
 ## [Introduction](#Introduction)
 
-iOS Documentation MapmyIndia Safety Plugin will alerts when a user in or near to a containment zone. If the app is running, a callback method will be called to get the containment zone information. Safety plugin will push a local notification when user goes near to the containment zone or in a containment zone, which can be seen from the notification panel.
+MapmyIndia Safety Plugin will alerts when a user in or near to a containment zone. If the app is running, a callback method will be called to get the containment zone information. Safety plugin will push a local notification when the user goes near to the containment zone or in a containment zone, which can be seen from the notification panel.
 
-Library is already part of sample and can be found in `Dependencies` folder. Please go to [Sample](#Sample) section
+The library is already part of the sample and can be found in the `Dependencies` folder. Please go to [Sample](#Sample) section
 
 ## [Dependency](#Dependency)
 
-There is a library dependecny to use Safety Plugin library which is MapmyIndia's own MapmyIndiaAPIKit. This library is available through CocoaPods and below is command for that:
+There is a library dependency to use Safety Plugin library which is MapmyIndia's own MapmyIndiaAPIKit. This library is available through CocoaPods and below is a command for that:
 
 ```
 pod 'MapmyIndiaAPIKit'
@@ -65,10 +63,10 @@ A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](h
 
 To use features of SDK its initialization is required which can be achieved by injecting required MapmyIndia Keys. Keys can be obtained through MapmyIndia's API **Dashboard.**
 
-To initialize SDK code can be written in AppDelegate file which is first entry point for an application.
+To initialize SDK code can be written in AppDelegate file which is the first entry point for an application.
 So initialize it in `didFinishLaunchingWithOptions` function of AppDelegate file before using any feature of MapmyIndiaSafetyPlugin. 
 
-To use SDK functionalities you must write import statements as hown below:
+To use SDK functionalities you must write import statements as shown below:
 
 ```swift
 import MapmyIndiaSafetyPlugin
@@ -78,10 +76,10 @@ import mapmyindiaApikit
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 
-    // Below is line of code for requesting permissions for local notifications.
+    // Below is a line of code for requesting permissions for local notifications.
     MapmyIndiaSafetyPlugin.shared.localNotificationPermission()
 
-    // Below is line of code to inject MapmyIndia authorization keys.
+    // Below are lines of codes to inject MapmyIndia authorization keys.
     MapmyIndiaAccountManager.setMapSDKKey("")
     MapmyIndiaAccountManager.setRestAPIKey("")
     MapmyIndiaAccountManager.setAtlasClientId("")
@@ -91,7 +89,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
-Below is line of code to fetch location when application is in background.
+Below is lines of code to fetch location when an application is in background.
 
 ```swift
 func application(_ application: UIApplication, performFetchWithCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
@@ -101,12 +99,12 @@ func application(_ application: UIApplication, performFetchWithCompletionHandler
 
 ### [Continous Tracking](#Continous-Tracking)
 
-`MapmyIndiaSafetyPlugin` is class which is used to access different features of SDK. It is a singelton class whose shared instance can be accessed using property `shared`. It can subscibed for continous location tracking.
+`MapmyIndiaSafetyPlugin` is a class which is used to access different features of SDK. It is a singleton class whose shared instance can be accessed using property `shared`. It can be subscribed for continuous location tracking.
 
 #### [Start Continous Tracking](#Start Continous Tracking)
-Plugin can start to get an alert when the user goes near or in a containment zone. We are providing some method and callbacks handler for getting a response.
+The plugin can start to get an alert when the user goes near or in a containment zone. We are providing some method and callbacks handler for getting a response.
 
-On calling `startSafetyPlugin` method SDK subscribes to track device's location.
+On calling `startSafetyPlugin` method SDK subscribes to track the device's location.
 
 The plugin will run in the background as well as in foreground, in the foreground, you will get containment zone info in a delegate method
 
@@ -121,11 +119,11 @@ You can set Priority with Fast, Slow & Optimal.
 MapmyIndiaSafetyPlugin.shared.pollingConfigrationMode(priority: "")
 ```
 
-By default the frequency is set to Fast.
+By default, the frequency is set to Fast.
 
 #### [Stop Continous Tracking](#Stop-Continous-Tracking)
  
-`stopSafetyPlugin` is the method of singelton class `MapmyIndiaSafetyPlugin` which can be called to stop continous location tracking.
+`stopSafetyPlugin` is the method of singleton class `MapmyIndiaSafetyPlugin` which can be called to stop continuous location tracking.
  
  Below is code to show how it can be used
 
@@ -153,7 +151,7 @@ MapmyIndiaSafetyPlugin.shared.enableLocalNotification(notificationEnabled: true)
 
 ### [MapmyIndiaSafetyPluginDelegate Protocol](#MapmyIndiaSafetyPluginDelegate-Protocol)
 
-`MapmyIndiaSafetyPluginDelegate` is a protocol class which have different methods which care called to indicated different states and provide data accordingly.
+`MapmyIndiaSafetyPluginDelegate` is a protocol class which have different methods which are called to indicated different states and provide data accordingly.
 
 It has different methods for Success, Failure, Request Started etc.
 
@@ -181,7 +179,7 @@ In success callback which is `didUpdateContainmentInfo` delegate method an objec
 
 - containmentZoneName (String) - Name of the containment zone.
 
-- mapLink (String) - Maplink for containment zone.
+- mapLink (String) - Map link for containment zone.
 
 - distanceToNearestZone (Long) - Distance to the nearest containment zone.
 
@@ -204,7 +202,7 @@ In failure callback which is `didFail` delegate method error object is received 
 
 - Internet Not available
 
-- Keys are not set by developer Please contact with support team.
+- Keys are not set by developer Please contact with the support team.
 
 - Please add location permissions or coreMotion keys in plist.
 
