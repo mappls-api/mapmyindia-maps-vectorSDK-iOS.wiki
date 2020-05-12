@@ -1,3 +1,4 @@
+
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
 ## [Introduction](#Introduction)
@@ -18,10 +19,11 @@ pod 'MapmyIndiaAPIKit'
 
 A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS)
 
+## Steps to Integrate SDK in an application.
 
-## [Setup Your Project](#Setup-Your-Project)
+## [1. Setup Your Project](#Setup-Your-Project)
 
-**Below are steps to integrate SDK in an application.**
+**Below are additional steps you need to follow when you are integrating Mapmyindia Safety Plugin in your application.**
 
 1. Create a new project in Xcode.
 
@@ -57,7 +59,7 @@ A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](h
 
     ![Project Settings Capabilities Required](https://s3-ap-south-1.amazonaws.com/mmi-api-team/moveSDK/GithubDocs/SafetyPlugin/ProjectSettingsCapabilitiesRequired.png)
 
-## [Implementation](#Implementation)
+## [2. Implementation](#Implementation)
 
 ### [Initialization](#Initialization)
 
@@ -80,6 +82,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     MapmyIndiaSafetyPlugin.shared.localNotificationPermission()
 
     // Below are lines of codes to inject MapmyIndia authorization keys.
+    // ignore if you are already added these
     MapmyIndiaAccountManager.setMapSDKKey("")
     MapmyIndiaAccountManager.setRestAPIKey("")
     MapmyIndiaAccountManager.setAtlasClientId("")
@@ -89,7 +92,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
-Below is lines of code to fetch location when an application is in background.
+Below are lines of code to fetch location when an application is in background.
 
 ```swift
 func application(_ application: UIApplication, performFetchWithCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
@@ -97,53 +100,37 @@ func application(_ application: UIApplication, performFetchWithCompletionHandler
 }
 ```      
 
-### [Continous Tracking](#Continous-Tracking)
-
-`MapmyIndiaSafetyPlugin` is a class which is used to access different features of SDK. It is a singleton class whose shared instance can be accessed using property `shared`. It can be subscribed for continuous location tracking.
-
-#### [Start Continous Tracking](#Start Continous Tracking)
+### [Start Plugin](#StartPlugin)
 The plugin can start to get an alert when the user goes near or in a containment zone. We are providing some method and callbacks handler for getting a response.
+The plugin will run in the background as well as in foreground, in the foreground, you will get containment zone info in a delegate method.
 
-On calling `startSafetyPlugin` method SDK subscribes to track the device's location.
-
-The plugin will run in the background as well as in foreground, in the foreground, you will get containment zone info in a delegate method
+Start safety plugin by calling startSafetyPlugin function of `MapmyIndiaSafetyPlugin` class
 
  ```swift
 MapmyIndiaSafetyPlugin.shared.startSafetyPlugin()
  ```
 
-##### Location Frequency
-You can set Priority with Fast, Slow & Optimal.
 
-```
-MapmyIndiaSafetyPlugin.shared.pollingConfigrationMode(priority: "")
-```
+### [Stop Safety Plugin](#Stop-Safety-plugin)
 
-By default, the frequency is set to Fast.
-
-#### [Stop Continous Tracking](#Stop-Continous-Tracking)
  
-`stopSafetyPlugin` is the method of singleton class `MapmyIndiaSafetyPlugin` which can be called to stop continuous location tracking.
- 
- Below is code to show how it can be used
+Stop plugin by calling stopSafetyPlugin of `MapmyIndiaSafetyPlugin` class
 
  ``` swift
 MapmyIndiaSafetyPlugin.shared.stopSafetyPlugin()
  ```
 
-### [One Time Tracking](#One-Time-Tracking)
+### [Current Location Safety](#Current-Location-Safety)
  
-`getContainmentZone` is the method to get the current location and check whether it is inside or near to the containment zone.
-
-Below is code to show how it can be used
+Call `getCurrentLocationSafety` to check whether it is inside or near to the containment zone.
  
 ```swift
-MapmyIndiaSafetyPlugin.shared.getContainmentZone()
+MapmyIndiaSafetyPlugin.shared.getCurrentLocationSafety()
  ```
 
 ### [Enable or Disable Local Notification](#Enable-or-Disable-Local-Notification)
  
-Enable local notification use Flag True and for disable use Flag False
+Enable/disable local notification by calling following lines of code, we are showing local notification when user is inside or near containment zone.
  
 ```swift
 MapmyIndiaSafetyPlugin.shared.enableLocalNotification(notificationEnabled: true)
@@ -155,8 +142,6 @@ MapmyIndiaSafetyPlugin.shared.enableLocalNotification(notificationEnabled: true)
 
 It has different methods for Success, Failure, Request Started etc.
 
-
-Different callback methods as shown below:
 
 ```swift
 extension ViewController: MapmyIndiaSafetyPluginDelegate {
@@ -225,4 +210,3 @@ Read about the latest updates & customer stories
 
 
 > © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
-> mapbox-gl-native copyright (c) 2014-2019 Mapbox.
