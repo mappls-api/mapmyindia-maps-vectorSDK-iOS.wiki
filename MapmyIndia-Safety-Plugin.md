@@ -3,25 +3,24 @@
 
 ## [Introduction](#Introduction)
 
-MapmyIndia Safety Plugin will alerts when a user in or near to a containment zone. If the app is running, a callback method will be called to get the containment zone information. Safety plugin will push a local notification when the user goes near to the containment zone or in a containment zone, which can be seen from the notification panel.
+MapmyIndia Safety Plugin will alerts when a user in or near to a containment zone. If the app is running, a callback method will be called to get the containment zone information. Safety plugin will push a local notification when the user goes in or near to the containment zone, which can be seen from the notification panel.
 
-The library is already part of the sample and can be found in the `Dependencies` folder. Please go to [Sample](#Sample) section
+The library MapmyIndiaSafetyPlugin is part of MapmyIndiaMaps SDK from version 5.7.5. MapmyIndiaMaps can be installed through Cocoapods by adding below line in pod file of project:
 
-## [Dependency](#Dependency)
-
-There is a library dependency to use Safety Plugin library which is MapmyIndia's own MapmyIndiaAPIKit. This library is available through CocoaPods and below is a command for that:
-
-```
-pod 'MapmyIndiaAPIKit'
+```cocoapods
+pod 'MapmyIndiaMaps', '~> 5.7.5'
 ```
 
-## [Sample](#Sample)
+MapmyIndiaAPIKit is also a dependency to use MapmyIndiaSafetyPlugin which will be also installed by using above pod command.
 
-A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS)
+**Sample**
 
-## Steps to Integrate SDK in an application.
+A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS).
+Run pod install or pod update (to update existing pods) command from terminal after downloading this sample project.
 
-## [1. Setup Your Project](#Setup-Your-Project)
+## [Steps to Integrate SDK in an application](#Steps-to-Integrate-SDK-in-an-application)
+
+## [1. Setup Your Project](#1.-Setup-Your-Project)
 
 **Below are additional steps you need to follow when you are integrating Mapmyindia Safety Plugin in your application.**
 
@@ -60,7 +59,7 @@ A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](h
     ![Project Settings Capabilities Required](https://s3-ap-south-1.amazonaws.com/mmi-api-team/moveSDK/GithubDocs/SafetyPlugin/ProjectSettingsCapabilitiesRequired.png)
 
 
-## [2. Initialization](#Initialization)
+## [2. Initialization](#2.-Initialization)
 
 To use features of SDK its initialization is required which can be achieved by injecting required MapmyIndia Keys. Keys can be obtained through MapmyIndia's API **Dashboard.**
 
@@ -113,7 +112,7 @@ else{
 }  
 ```
 
-## [3. Start Plugin](#StartPlugin)
+## [3. Start Plugin](#3.-Start-Plugin)
 The plugin can start to get an alert when the user goes near or in a containment zone. We are providing some method and callbacks handler for getting a response.
 The plugin will run in the background as well as in foreground, in the foreground, you will get containment zone info in a delegate method.
 
@@ -124,7 +123,7 @@ MapmyIndiaSafetyPlugin.shared.startSafetyPlugin()
  ```
 
 
-## [4. Stop Safety Plugin](#Stop-Safety-plugin)
+## [4. Stop Safety Plugin](#4.-Stop-Safety-plugin)
 
  
 Stop plugin by calling stopSafetyPlugin of `MapmyIndiaSafetyPlugin` class
@@ -133,7 +132,7 @@ Stop plugin by calling stopSafetyPlugin of `MapmyIndiaSafetyPlugin` class
 MapmyIndiaSafetyPlugin.shared.stopSafetyPlugin()
  ```
 
-## [5. Current Location Safety](#Current-Location-Safety)
+## [5. Current Location Safety](#5.-Current-Location-Safety)
  
 Call `getCurrentLocationSafety` to check whether it is inside or near to the containment zone.
  
@@ -141,7 +140,7 @@ Call `getCurrentLocationSafety` to check whether it is inside or near to the con
 MapmyIndiaSafetyPlugin.shared.getCurrentLocationSafety()
  ```
 
-## [6. Enable or Disable Local Notification](#Enable-or-Disable-Local-Notification)
+## [6. Enable or Disable Local Notification](#6.-Enable-or-Disable-Local-Notification)
  
 Enable/disable local notification by calling following lines of code, we are showing local notification when user is inside or near containment zone.
  
@@ -149,7 +148,7 @@ Enable/disable local notification by calling following lines of code, we are sho
 MapmyIndiaSafetyPlugin.shared.enableLocalNotification(notificationEnabled: true)
 ```
 
-## [7. MapmyIndiaSafetyPluginDelegate Protocol](#MapmyIndiaSafetyPluginDelegate-Protocol)
+## [7. MapmyIndiaSafetyPluginDelegate Protocol](#7.-MapmyIndiaSafetyPluginDelegate-Protocol)
 
 `MapmyIndiaSafetyPluginDelegate` is a protocol class which have different methods which are called to indicated different states and provide data accordingly.
 
