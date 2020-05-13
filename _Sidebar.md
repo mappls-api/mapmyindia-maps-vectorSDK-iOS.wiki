@@ -25,4 +25,16 @@
 	* [Routing API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit#Routing-API---Legacy)
 	* [Distance Matrix API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit#Driving-Distance-Matrix-API---Legacy)
 
+- [MapmyIndia Safety Plugin](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin)
+
+	- [Introduction](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#Introduction)
+	- [Steps to Integrate](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#Steps-to-Integrate-SDK-in-an-application)
+		- [Setup Your Project](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#1.-Setup-Your-Project)
+		- [Initializion](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#2.-Initialization)
+		- [Start Plugin](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#3.-Start-Plugin)
+		- [Stop Safety Plugin](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#4.-Stop-Safety-plugin)
+		- [Current Location Safety](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#5.-Current-Location-Safety)
+		- [Enable or Disable Local Notification](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#6.-Enable-or-Disable-Local-Notification)
+		- [MapmyIndiaSafetyPluginDelegate Protocol](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#7.-MapmyIndiaSafetyPluginDelegate-Protocol)
+
 - [Troubleshooting](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/Troubleshooting)
