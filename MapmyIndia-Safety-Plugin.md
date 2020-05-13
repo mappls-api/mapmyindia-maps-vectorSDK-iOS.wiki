@@ -11,12 +11,10 @@ The library MapmyIndiaSafetyPlugin is part of MapmyIndiaMaps SDK from version 5.
 pod 'MapmyIndiaMaps', '~> 5.7.5'
 ```
 
-MapmyIndiaAPIKit is also a dependency to use MapmyIndiaSafetyPlugin which will be also installed by using above pod command.
-
 **Sample**
 
 A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS).
-Run pod install or pod update (to update existing pods) command from terminal after downloading this sample project.
+Run pod install or pod update (to update existing pods) command from the terminal after downloading this sample project.
 
 ## [Steps to Integrate SDK in an application](#Steps-to-Integrate-SDK-in-an-application)
 
