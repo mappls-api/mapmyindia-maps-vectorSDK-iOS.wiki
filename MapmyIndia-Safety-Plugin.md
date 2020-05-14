@@ -18,7 +18,7 @@ Run pod install or pod update (to update existing pods) command from the termina
 
 ## [Steps to Integrate SDK in an application](#Steps-to-Integrate-SDK-in-an-application)
 
-## [1. Setup Your Project](#1.-Setup-Your-Project)
+## [1 Setup Your Project](#1-Setup-Your-Project)
 
 **Below are additional steps you need to follow when you are integrating Mapmyindia Safety Plugin in your application.**
 
