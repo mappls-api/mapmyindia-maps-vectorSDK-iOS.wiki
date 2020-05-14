@@ -57,7 +57,7 @@ Run pod install or pod update (to update existing pods) command from the termina
     ![Project Settings Capabilities Required](https://s3-ap-south-1.amazonaws.com/mmi-api-team/moveSDK/GithubDocs/SafetyPlugin/ProjectSettingsCapabilitiesRequired.png)
 
 
-## [2. Initialization](#2.-Initialization)
+## [2. Initialization](#2-Initialization)
 
 To use features of SDK its initialization is required which can be achieved by injecting required MapmyIndia Keys. Keys can be obtained through MapmyIndia's API **Dashboard.**
 
@@ -110,7 +110,7 @@ else{
 }  
 ```
 
-## [3. Start Plugin](#3.-Start-Plugin)
+## [3. Start Plugin](#3-Start-Plugin)
 The plugin can start to get an alert when the user goes near or in a containment zone. We are providing some method and callbacks handler for getting a response.
 The plugin will run in the background as well as in foreground, in the foreground, you will get containment zone info in a delegate method.
 
@@ -121,7 +121,7 @@ MapmyIndiaSafetyPlugin.shared.startSafetyPlugin()
  ```
 
 
-## [4. Stop Safety Plugin](#4.-Stop-Safety-plugin)
+## [4. Stop Safety Plugin](#4-Stop-Safety-plugin)
 
  
 Stop plugin by calling stopSafetyPlugin of `MapmyIndiaSafetyPlugin` class
@@ -130,7 +130,7 @@ Stop plugin by calling stopSafetyPlugin of `MapmyIndiaSafetyPlugin` class
 MapmyIndiaSafetyPlugin.shared.stopSafetyPlugin()
  ```
 
-## [5. Current Location Safety](#5.-Current-Location-Safety)
+## [5. Current Location Safety](#5-Current-Location-Safety)
  
 Call `getCurrentLocationSafety` to check whether it is inside or near to the containment zone.
  
@@ -138,7 +138,7 @@ Call `getCurrentLocationSafety` to check whether it is inside or near to the con
 MapmyIndiaSafetyPlugin.shared.getCurrentLocationSafety()
  ```
 
-## [6. Enable or Disable Local Notification](#6.-Enable-or-Disable-Local-Notification)
+## [6. Enable or Disable Local Notification](#6-Enable-or-Disable-Local-Notification)
  
 Enable/disable local notification by calling following lines of code, we are showing local notification when user is inside or near containment zone.
  
@@ -146,7 +146,7 @@ Enable/disable local notification by calling following lines of code, we are sho
 MapmyIndiaSafetyPlugin.shared.enableLocalNotification(notificationEnabled: true)
 ```
 
-## [7. MapmyIndiaSafetyPluginDelegate Protocol](#7.-MapmyIndiaSafetyPluginDelegate-Protocol)
+## [7. MapmyIndiaSafetyPluginDelegate Protocol](#7-MapmyIndiaSafetyPluginDelegate-Protocol)
 
 `MapmyIndiaSafetyPluginDelegate` is a protocol class which have different methods which are called to indicated different states and provide data accordingly.
 
