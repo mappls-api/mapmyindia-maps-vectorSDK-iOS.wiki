@@ -106,19 +106,19 @@ In a storyboard, add a view to your View Controller. In the Identity inspector, 
 **Note :-** Map style url need to be set at the time of load map  
   
 #### By Programmatically 
-To add map on view Controller create an instance of `.MGLMapView`. and add this to view of `ViewController`.
+To add map on view Controller create an instance of `MapmyIndiaMapView`. and add this to view of `ViewController`.
 
 #### Objective C
 ```objectivec
 #import
-@interface ViewController () <MGLMapViewDelegate>
+@interface ViewController () <MapmyIndiaMapViewDelegate>
 @end
 @implementation ViewController
 ```
 #### Swift
 ```swift
 import Mapbox
-  class ViewController: UIViewController, MGLMapViewDelegate {
+  class ViewController: UIViewController, MapmyIndiaMapViewDelegate {
   override func viewDidLoad() {
   super.viewDidLoad()
   let mapView = MapmyIndiaMapView(frame: view.bounds)
@@ -131,52 +131,81 @@ import Mapbox
 **Note**  Also add app transport security exception in Info.plist of your project.
 Example:   `NSAppTransportSecurity  NSAllowsArbitraryLoads`
 
-
 ## [Map Interactions](#Map-Interactions)
 
-### Set Zoom Level
+### [Set Zoom Level](#Set-Zoom-Level)
 
 Set zoom to 4 for country level display and 18 for house number display.
 
 #### Objective C
+
 ```objectivec
 [mapView setZoom:4];
 ```
+
 #### Swift
+
 ```swift
 mapView.zoomLevel = 4
 ```
+
+### [Set Map Center](#Set-Map-Center)
+
+To set Center of map reference code is below:
+
+#### Objective C
+
+```objectivec
+[self.mapView setCenterCoordinate: CLLocationCoordinate2DMake(28.551438, 77.265119)];
+```
+
+#### Swift
+
+```swift
+mapView.centerCoordinate = CLLocationCoordinate2DMake(28.551438, 77.265119)
+```
+
+## [Map Features](#Map-Features)
 
 ### Current Location
 
 To show user's current location on map, use property `.showsUserLocation.` and set its value to true.
 
 #### Objective C
+
 ```objectivec
 mapView.showsUserLocation = YES;
 ```
+
 #### Swift
+
 ```swift
 mapView.showsUserLocation = true
 ```
 
-## [Map Features](#Map-Features)
-
 ### Tracking Mode
 
 To move map with user location change use property `userTrackingMode`. Its an enum property of type `.MGLUserTrackingMode.`. You can set any value from following:
-- `followWithCourse` 
-- `followWithHeading` 
+
+- `followWithCourse`
+- `followWithHeading`
 - `none`
 
-#### Code Snippet
+#### Objective C
+
+```objectivec
+self.mapView.userTrackingMode = MGLUserTrackingModeFollowWithCourse;
+```
+
+#### Swift
+
 ```swift
 mapView.userTrackingMode = .followWithCourse
 ```
 
 ## [Map Events](#Map-Events)
 
-The Map object should implement the methods of the `MGLMapViewDelegate` protocol corresponding to the events you wish it to receive. This delegate can also be used to detect map overlays selection. Delegate handles gesture events, tap on annotation (marker) and map center coordinates.
+The Map object should implement the methods of the `MapmyIndiaMapViewDelegate` protocol corresponding to the events you wish it to receive. This delegate can also be used to detect map overlays selection. Delegate handles gesture events, tap on annotation (marker) and map center coordinates.
 
 #### Map Position Changes Events
 ```
@@ -236,56 +265,104 @@ The Map object should implement the methods of the `MGLMapViewDelegate` protocol
 -(void)mapView:(MGLMapView *)mapView annotation:(id <MGLAnnotation>)annotation calloutAccessoryControlTapped:(UIControl *)control;
 -(void)mapView:(MGLMapView *)mapView tapOnCalloutForAnnotation:(id <MGLAnnotation>)annotation;
 ```
-### Map Tap
 
-To capture single tap on map events add a tap gesture to instance of `MGLMapView`.
+## [Map Tap Events](#Map-Tap-Events)
+
+### [Single Tap Gesture](#Single-Tap-Gesture)
+
+To capture single tap on map events add a tap gesture to instance of `MapmyIndiaMapView`. Tapped CGPoint on map can be converted to CLLocationCoordinate object. Also if there is any mareker in tapped area that can also be retrieved. Code for reference to explain above features is below:
 
 #### Objective C
+
 ```objectivec
 UITapGestureRecognizer *singleTap = [[UITapGestureRecognizer alloc]
 initWithTarget:self action:@selector(didTapPress:)];
 [self.mapView addGestureRecognizer:singleTap];
 
 -(void)didTapPress:(UILongPressGestureRecognizer *)gesture {
-if(UIGestureRecognizerStateEnded == gesture.state) {
-//Do Whatever You want on End of Gesture
-   }
+  if(UIGestureRecognizerStateEnded == gesture.state) {
+    CGPoint touchPoint = [sender locationInView:self.mapView];
+
+    // Convert tapped area point to a CLLocationCoordinate object
+    CLLocationCoordinate2D location = [self.mapView convertPoint:touchPoint toCoordinateFromView:self.mapView;
+
+    // Also existing annotation or features can be checked on tapped area point
+    NSArray<id <MGLFeature>> * visibleFeatures = [self.mapView visibleFeaturesAtPoint: touchPoint];
+    if (visibleFeatures.count > 0) {
+
+    }
   }
+}
 ```
+
 #### Swift
+
 ```swift
 let singleTap = UITapGestureRecognizer(target: self, action:
  #selector(didTapMap(tap:)))
  mapView.addGestureRecognizer(singleTap)
  @objc func didTapMap(tap: UITapGestureRecognizer) {
  if tap.state == .ended {
-   //Do Whatever You want on End of Gesture
+    let point = tap.location(in: mapView)
+
+    // Convert tapped area point to a CLLocationCoordinate object
+    let coordinate = mapView.convert(point, toCoordinateFrom: mapView)
+
+    // Also existing annotation or features can be checked on tapped area point
+    let visibleFeatures = mapView.visibleFeatures(at: point)
+    if visibleFeatures.count > 0 {
+
+    }
   }
 }
 ```
-### Long Press on Map
-To capture long press on map events add a long press gesture to instance of `MGLMapView`.
+
+### [Long Tap Gesture](#Long-Tap-Gesture)
+
+To capture long press on map events add a long press gesture to instance of `MapmyIndiaMapView`.
 
 #### Objective C
+
 ```objectivec
 UILongPressGestureRecognizer *longPress =  [[UILongPressGestureRecognizer
 alloc] initWithTarget:self action:@selector(didLongPress:)];
 [longPress setMinimumPressDuration:1.0];
+
 [self.mapView addGestureRecognizer:longPress];
 -(void)didLongPress:(UILongPressGestureRecognizer *)gesture {
-if(UIGestureRecognizerStateEnded == gesture.state) {
-//Do Whatever You want on End of Gesture
-   }
+  if(UIGestureRecognizerStateEnded == gesture.state) {
+    CGPoint touchPoint = [sender locationInView:self.mapView];
+
+    // Convert tapped area point to a CLLocationCoordinate object
+    CLLocationCoordinate2D location = [self.mapView convertPoint:touchPoint toCoordinateFromView:self.mapView;
+
+    // Also existing annotation or features can be checked on tapped area point
+    NSArray<id <MGLFeature>> * visibleFeatures = [self.mapView visibleFeaturesAtPoint: touchPoint];
+    if (visibleFeatures.count > 0) {
+
+    }
   }
+}
 ```
+
 #### Swift
+
 ```swift
 let longPress = UILongPressGestureRecognizer(target: self, action:
 #selector(didLongPress(tap:)))
 mapView.addGestureRecognizer(longPress)
 @objc func didLongPress(tap: UILongPressGestureRecognizer) {
-if tap.state == .began {
-//Do Whatever You want on End of Gesture
+if tap.state == .ended {
+    let point = tap.location(in: mapView)
+
+    // Convert tapped area point to a CLLocationCoordinate object
+    let coordinate = mapView.convert(point, toCoordinateFrom: mapView)
+
+    // Also existing annotation or features can be checked on tapped area point
+    let visibleFeatures = mapView.visibleFeatures(at: point)
+    if visibleFeatures.count > 0 {
+
+    }
   }
 }
 ```
@@ -293,7 +370,7 @@ if tap.state == .began {
 ## [Map Overlays](#Map-Overlays)
 
 ### Add marker
-To show an annotation on map create an instance of `MGLPointAnnotation` and add that object to instance of `MGLMapView` using method `.addAnnotation.`.
+To show an annotation on map create an instance of `MGLPointAnnotation` and add that object to instance of `MapmyIndiaMapView` using method `addAnnotation.`.
 
 After creating instance of `MGLPointAnnotation`, set coordinate and title property values.
 
@@ -326,7 +403,7 @@ mapView.removeAnnotation(point)
 ### Custom Marker (Change Default Marker Icon)
 
 To change image for default marker you can use delegate methods of protocol  
-`MGLMapViewDelegate`. 
+`MapmyIndiaMapViewDelegate`. 
 Either you can override whole view of marker by using below method of delegate:
 ```
 -(nullable MGLAnnotationView *)mapView:(MGLMapView *)mapView viewForAnnotation:(id <MGLAnnotation>)annotation;
@@ -340,13 +417,13 @@ or you can override image of marker by using below method of delegate:
 
 To enable info window on tap of marker return true from below delegate method:
 
-```
+```objectivec
 - (BOOL)mapView:(MGLMapView *)mapView annotationCanShowCallout:(id <MGLAnnotation>)annotation;
 ```
 
-### Custom Info Window (Changing Callout)
+### Custom Info Window(#Custom-Info-Window)
 
-To change default callout view of annotation use delegate function of `.MGLMapViewDelegate.` protocol and return custom view of callout from that function.
+To change default callout view of annotation use delegate function of `MapmyIndiaMapViewDelegate.` protocol and return custom view of callout from that function.
 
 ```swift
 func mapView(_ mapView: MGLMapView, calloutViewFor annotation:
@@ -354,8 +431,8 @@ MGLAnnotation) -> MGLCalloutView? {
 return CustomCalloutView(representedObject: annotation)
 }
 ```
-To create custom callout view create a class inherited from `.MGLCalloutView.` and `.UIView.`. Override draw function of `UIView` to design your own callout view.
 
+To create custom callout view create a class inherited from `.MGLCalloutView.` and `.UIView.`. Override draw function of `UIView` to design your own callout view.
 
 ## [Polylines](#Polylines)
 
@@ -366,6 +443,7 @@ To show a polyline on map create an instance of `MGLPolyline` and add that objec
 To create instance of `MGLPolyline` an array of `CLLocationCoordinate2D` will be required so first create an array of `CLLocationCoordinate2D`.
 
 #### Objective C
+
 ```objectivec
 CLLocationCoordinate2D coordinates[] = {
 CLLocationCoordinate2DMake(28.550834, 77.268918),
@@ -394,25 +472,53 @@ let polyline = MGLPolyline(coordinates: &coordinates, count: UInt(coordinates.co
 mapView.addAnnotation(polyline)
 ```
 
-### Remove a Polyline
+### [Remove a Polyline](#Remove-a-Polyline)
 
 #### Objective C
+
 ```objectivec
 [self.mapView removeAnnotation:polyline];
 ```
+
 #### Swift
+
 ```swift
 mapView.removeAnnotation(polyline)
 ```
 
+### [Polyline Width](#Polyline-Width)
+
+Line width in points can be set when rendering the outline of a polyline annotation. It cab be achieve by using delegate method `lineWidthForPolylineAnnotation`.
+
+By default, the polyline is outlined with a line 3.0 points wide.
+
+#### Objective C
+
+```objectivec
+- (CGFloat)mapView:(MGLMapView *)mapView lineWidthForPolylineAnnotation:(MGLPolyline *)annotation
+{
+  return 10.0;
+}
+```
+
+#### Swift
+
+```swift
+func mapView(_ mapView: MGLMapView, lineWidthForPolylineAnnotation annotation: MGLPolyline) -> CGFloat {
+  return 10.0
+}
+```
+
 ## [Polygons](#Polygons)
 
-### Add a Polygon
+### [Add a Polygon](#Add-a-Polygon)
+
 To show a polygon on map create an instance of `MGLPolygon` and add that object to instance of `MGLMapView` using method `.addAnnotation.`.
 
 To create instance of `MGLPolygon` an array of `CLLocationCoordinate2D` will be required so first create an array of `CLLocationCoordinate2D`.
 
 #### Objective C
+
 ```objectivec
 CLLocationCoordinate2D coordinates[] = {
 CLLocationCoordinate2DMake(28.550834, 77.268918),
@@ -426,7 +532,9 @@ NSUInteger numberOfCoordinates = sizeof(coordinates) / sizeof(CLLocationCoordina
 MGLPolygon *polygon = [MGLPolygon polygonWithCoordinates:coordinates count:numberOfCoordinates];//
 [self.mapView addAnnotation:polygon];
 ```
+
 #### Swift
+
 ```swift
 var coordinates = [
 CLLocationCoordinate2D(latitude: 28.550834, longitude: 77.268918),
@@ -441,21 +549,143 @@ mapView.addAnnotation(polygon)
 ```
 
 
-### Remove a Polygon
+### [Remove a Polygon](#Remove-a-Polygon)
 
 #### Objective C
+
 ```objectivec
 [self.mapView removeAnnotation:polygon];
 ```
+
 #### Swift
+
 ```swift
 mapView.removeAnnotation(polygon)
 ```
 
+## [Map Camera](#Map-Camera)
 
-For any queries and support, please contact: 
+### [Fit Map Camera](#Fit-Map-Camera)
 
+`showAnnotations` function sets the visible region so that the map displays the specified annotations.
 
+#### Swift
+
+```swift
+mapView.showAnnotations(annotations, animated: true)
+```
+
+### [Create Camera For Shape](#Create-Camera-For-Shape)
+
+A camera object that best fits the given shape with some additional padding on each side while looking in the specified direction can be retrieved using function `cameraThatFitsShape` of MapmyIndiaMapView.
+
+After creating a camera object using above function it can be set to fit map visible area.
+
+#### Objective C
+
+```objectivec
+CLLocationCoordinate2D coordinates[] = {
+  CLLocationCoordinate2DMake(28.550834, 77.268918),
+  CLLocationCoordinate2DMake(28.551059, 77.268890),
+  CLLocationCoordinate2DMake(28.550938, 77.267641),
+  CLLocationCoordinate2DMake(28.551764, 77.267575),
+  CLLocationCoordinate2DMake(28.552068, 77.267599),
+  CLLocationCoordinate2DMake(28.553836, 77.267450),
+};
+
+NSUInteger numberOfCoordinates = sizeof(coordinates) / sizeof(CLLocationCoordinate2D);
+MGLPolygon *polygon = [MGLPolygon polygonWithCoordinates:coordinates count:numberOfCoordinates];//
+[self.mapView addAnnotation:polygon];
+MGLMapCamera *shapeCam = [self.mapView cameraThatFitsShape:polygon direction:(0) edgePadding:UIEdgeInsetsMake(20, 20, 20, 20)];
+[self.mapView setCamera:shapeCam];
+```
+
+#### Swift
+
+```swift
+var coordinates = [
+  CLLocationCoordinate2D(latitude: 28.550834, longitude: 77.268918),
+  CLLocationCoordinate2D(latitude: 28.551059, longitude: 77.268890),
+  CLLocationCoordinate2D(latitude: 28.550938, longitude: 77.267641),
+  CLLocationCoordinate2D(latitude: 28.551764, longitude: 77.267575),
+  CLLocationCoordinate2D(latitude: 28.552068, longitude: 77.267599),
+  CLLocationCoordinate2D(latitude: 28.553836, longitude: 77.267450),
+]
+let polyline = MGLPolyline(coordinates: &coordinates, count: UInt(coordinates.count))
+let shapeCam = mapView.cameraThatFitsShape(polyline, direction: CLLocationDirection(0), edgePadding: UIEdgeInsets(top: 20, left: 20, bottom: 20, right: 20))
+mapView.setCamera(shapeCam, animated: false)
+```
+
+## [Miscellaneous](#Miscellaneous)
+
+### [Shape Stroke Color](#Shape-Stroke-Color)
+
+Color of `polyline` and stroke color of `polygon` can be changed by using delegate method `strokeColorForShapeAnnotation`.
+
+The default stroke color is the map view’s tint color.
+
+#### Objective C
+
+```objectivec
+- (UIColor *)mapView:(MGLMapView *)mapView strokeColorForShapeAnnotation:(MGLShape *)annotation {
+    return [UIColor redColor];
+}
+```
+
+#### Swift
+
+```swift
+func mapView(_ mapView: MGLMapView, strokeColorForShapeAnnotation annotation: MGLShape) -> UIColor {
+  return .red
+}
+```
+
+### [Shape Fill Color](#Shape-Fill-Color)
+
+Fill Color of `polygon` can be changed by using delegate method `fillColorForPolygonAnnotation`.
+
+The default fill color is the map view’s tint color. 
+
+#### Objective C
+
+```objectivec
+- (UIColor *)mapView:(MGLMapView *)mapView fillColorForPolygonAnnotation:(MGLPolygon *)annotation {
+    return [UIColor redColor];
+}
+```
+
+#### Swift
+
+```swift
+func mapView(_ mapView: MGLMapView, fillColorForPolygonAnnotation annotation: MGLPolygon) -> UIColor {
+  return UIColor.red
+}
+```
+
+### [Shape Opacity](#Shape-Opacity)
+
+To change opacity of a shape i.e polyline or polygon, delegate method `alphaForShapeAnnotation` can be used.
+
+It sets the opacity of an entire shape, inclusive of its stroke and fill.
+
+#### Objective C
+
+```objectivec
+- (CGFloat)mapView:(MGLMapView *)mapView alphaForShapeAnnotation:(MGLShape *)annotation
+{
+  return 0.5;
+}
+```
+
+#### Swift
+
+```swift
+func mapView(_ mapView: MGLMapView, alphaForShapeAnnotation annotation: MGLShape) -> CGFloat {
+  return 0.5
+}
+```
+
+For any queries and support, please contact:
 
 ![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
 Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
@@ -471,7 +701,6 @@ Need support? contact us!
 ![](https://www.mapmyindia.com/api/img/icons/blog.png)
 [Blog](http://www.mapmyindia.com/blog/)
 Read about the latest updates & customer stories
-
 
 > © Copyright 2019. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
 > mapbox-gl-native copyright (c) 2014-2019 Mapbox.
