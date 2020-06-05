@@ -37,4 +37,6 @@
 		- [Enable or Disable Local Notification](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#6-Enable-or-Disable-Local-Notification)
 		- [MapmyIndiaSafetyPluginDelegate Protocol](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Plugin#7-MapmyIndiaSafetyPluginDelegate-Protocol)
 
+- [MapmyIndia Feedback Kit](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Feedback-Kit)
+
 - [Troubleshooting](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/Troubleshooting)
