@@ -139,11 +139,11 @@ Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
 [Stack Overflow](https://stackoverflow.com/questions/tagged/mapmyindia-api)
 Ask a question under the mapmyindia-api
 
-![MapmyIndia Blog](https://www.mapmyindia.com/api/img/icons/support.png)
+![MapmyIndia Support](https://www.mapmyindia.com/api/img/icons/support.png)
 [Support](https://www.mapmyindia.com/api/index.php#f_cont)
 Need support? contact us!
 
-![](https://www.mapmyindia.com/api/img/icons/blog.png)
+![MapmyIndia Blog](https://www.mapmyindia.com/api/img/icons/blog.png)
 [Blog](http://www.mapmyindia.com/blog/)
 Read about the latest updates & customer stories
 
