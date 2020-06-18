@@ -9,7 +9,6 @@ In this section you will find documentation for :-
 
 Rest API Kit is a iOS wrapper library on MapmyIndia's offered Rest APIs. For more detail go to [MapmyIndia's Rest APIs](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit).
 
-
 # [Vector iOS Map](#Vector-iOS-Map)
 
 ## [Getting Started](#Getting-Started)
@@ -684,6 +683,10 @@ func mapView(_ mapView: MGLMapView, alphaForShapeAnnotation annotation: MGLShape
   return 0.5
 }
 ```
+
+### [Safety Status Strip](#Safety-Status-Strip)
+
+A safety status strip can be show on map based on user's location. COVID-19 status will be shown on map currently, It will show whether user's location lies in a containment zone or not and conaintment zone info like Containment Zone Name, District etc. For more info about how to use go to [Safety Strip](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Strip).
 
 For any queries and support, please contact:
 
