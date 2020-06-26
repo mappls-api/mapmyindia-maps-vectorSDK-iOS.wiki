@@ -688,6 +688,36 @@ func mapView(_ mapView: MGLMapView, alphaForShapeAnnotation annotation: MGLShape
 
 A safety status strip can be show on map based on user's location. COVID-19 status will be shown on map currently, It will show whether user's location lies in a containment zone or not and conaintment zone info like Containment Zone Name, District etc. For more info about how to use go to [Safety Strip](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndia-Safety-Strip).
 
+### [Cluster Based Authentication](#Cluster-Based-Authentication)
+
+Map SDK can be configured such that it can work only for specified unique identifier of a device and will show an error accordingly.
+
+#### [Set Cluster Device](#Set-Cluster-Device)
+
+Cluster Identifier can be set and retrieve using singelton class `MapmyIndiaAccountManager` which is part of Map SDK's dependency `MapmyIndiaAPIKit`.
+
+Below is code for reference to set and get cluster identifier.
+
+#### Objective C
+
+```objectivec
+// Set Cluster Identifier
+[MapmyIndiaAccountManager setClusterId:@"YOUR_CLUSTER_DEVICE_IDENTIFIER"];
+
+// Get Cluster Identifier
+NSString * clusterId = [MapmyIndiaAccountManager clusterId];
+```
+
+#### Swift
+
+```swift
+// Set Cluster Identifier
+MapmyIndiaAccountManager.setClusterId("YOUR_CLUSTER_DEVICE_IDENTIFIER")
+
+// Get Cluster Identifier
+let clusterId = MapmyIndiaAccountManager.clusterId()
+```
+
 For any queries and support, please contact:
 
 ![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
