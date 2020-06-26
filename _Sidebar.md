@@ -10,6 +10,9 @@
 	* [Map Overlays](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Map-Overlays)
 	* [Polylines](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Polylines)
 	* [Polygons](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Polygons)
+	* [Map Camera](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Map-Camera)
+	* [Miscellaneous](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Miscellaneous)
+		* [Cluster Based Authentication](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Cluster-Based-Authentication)
 
 	
 - [REST API Kit](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit)
