@@ -303,6 +303,9 @@ Additionally you can also set location and zoom in object of `MapmyIndiaNearbyAt
 		-  name:asc & name:desc - will sort the data on alphabetically bases.
 3.  **radius (integer):**  provides the range of distance to search over (default: 1000, min: 500, max: 10000).
 4.  **bounds (x1,y1;x2,y2):**  Allows the developer to send in map bounds to provide a nearby search of the geobounds. where x1,y1 are the latitude and langitude.
+5.	**isRichData:** It is of type `Bool`. It allows some additional information to receive in `richInfo` parameter of response.
+5.	**shouldExplain:** It is of type `Bool`.
+5.	**userName:** It is of type `String`. On basis of value of this some specific results bounded to a user.
 
 ### Response Parameters
 
@@ -322,7 +325,11 @@ You will find below useful properties in suggestion object :
 -   **placeAddress:**  Address of the location.
 -   **placeName:**  Name of the location.
 -   **type:**  Type of location POI or Country or City.
-  
+-   **city:**  Name of city.
+-   **state:**  Name of state
+-   **pincode:**  Pincode of area.
+-   **categoryCode:**  Code of category with that result belongs to.
+-   **richInfo:**  A dictionary object with dynamic information
 
 ### Code Samples
 
@@ -1082,6 +1089,96 @@ attribution, error) in
 	}
 ```
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#DrivingDistance).
+
+## [POI Along The Route API](#POI-Along-The-Route-API)
+
+With POI Along the Route API user will be able to get the details of POIs of a particular category along his set route. The main focus of this API is to provide convenience to the user and help him in locating the place of his interest on his set route.
+
+Class used to get list of POI along a route is `MapmyIndiaPOIAlongTheRouteManager`. Create an object of this class using MapmyIndia API Keys or alternatively use shared instance of `MapmyIndiaPOIAlongTheRouteManager` class.
+
+**Note:** To use shared SDK must be initilized by setting MapmyIndia API Acesss Keys using class `MapmyIndiaAccountManager` of framework `MapmyIndiaAPIKit`. For more information please see [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Setup-your-Project).
+
+### Request Parameters
+
+`MapmyIndiaPOIAlongTheRouteOptions` is request class which will be used to pass all required and optional parameters. So it will be require to create an instance of `MapmyIndiaPOIAlongTheRouteOptions` and pass that instance to `getPOIsAlongTheRoute` function of `MapmyIndiaPOIAlongTheRouteManager`.
+
+#### Mandatory Parameters:
+1.  **path:** This parameter takes the encoded route along which POIs to be searched. It is of type `String`.
+1.  **category:** The POI category code to be searched. Only one category input supported. It is of type `String`.
+
+#### Optional Parameters:
+Additionally you can pass some other parameters to get filtered/specific results. Which are as :-
+
+1.  **sort:**  It is of type `Bool`. Gets the sorted POIs along route.
+1.  **geometries:**  It is of enum type `MMIPolylineGeometryType`, default value is `polyline5`. Values of enum specifies type of geometry encoding.
+1.  **buffer:** It is of type `Int`. Buffer of the road.
+1. **page:**  It is of type `Int`. Used for pagination. By default, a request returns maximum 10 results and to get the next 10 or so on pass the page value accordingly. Default is 1.
+
+### Response Parameters:
+
+In callback of `getPOIsAlongTheRoute` function it will either return an error object of type 'NSError' or an array of type `MapmyIndiaPOISuggestion`. Below is list of parameters of `MapmyIndiaPOISuggestion`:
+
+- **distance**: distance of the POI.
+- **placeId:** eLoc of the POI
+- **poi:** Name of the POI
+- **subSubLocality:** Subsublocality of the POI
+- **subLocality:** Sublocality of the POI
+- **locality:** Locality of the POI
+- **city:** City of the POI
+- **subDistrict:** Sub district of the POI
+- **district:** District of the POI
+- **state:** State of the POI
+- **popularName:** Popular name of the POI
+- **address:** Address of the POI
+- **telephoneNumber:** Telephone number of the POI
+- **email:** Email of the POI
+- **website:** Website of the POI
+- **latitude:** Latitude of the POI
+- **latitudeObjC:** `latitude` only while coding in Objective-C.
+- **longitude:** Longitude of the POI
+- **longitudeObjC:** `longitude` only while coding in Objective-C.
+- **entryLatitude:** Entry latitude of the POI
+- **entryLatitudeObjC:** `entryLatitude` only while coding in 
+- **entryLongitude:** Entry longitude of the POI
+- **entryLongitudeObjC:** `entryLongitude` only while coding in Objective-C.
+- **brandCode:** Brand id of the POI
+
+**Swift**
+
+```swift
+let poiAlongTheRouteManager = MapmyIndiaPOIAlongTheRouteManager.shared
+let routePath = "mfvmDcalvMB?B?@EB}@lABzABrBDAaAFoDFuCFuC@{@@m@DoAFu@D_@VmAFWHSHKBCFCbA]n@S`@IX?^BdAL|ANtCV~ANXBfBDfBBl@Bp@BrA@Pa@FKHMf@@`CHXDLBJFHJHRbD@`D@Z?h@@f@@h@@bAB^@jDDlBB~@BT@N?dDDV?x@Bt@@dCFdCFzB@nD?N?|BEzBEzBE`@AJ?lCOxCMfAClCGnCIlCIlCIhDKfDIhDIzCK|AG|AEbBG`A@d@FVD^FjARlBVn@D`AD|@Fn@DnCZnCZtBTH@J?V@`A@lC@nC@lCB`AGNCTCPEl@SRI|@a@~BqAb@OZGt@E|BEl@AxA?|@?pA@T?V@bCB`AJNBn@L^NpAl@t@`@d@V~BlA`CnA~BnA`A`@VJd@NXF~@JN@xBBL?hA?x@Ar@?x@A@?vCAvCAvCAxCAj@F`@Fd@Nf@RrAn@|@b@dBz@fBz@nBfAJF~Ax@`CfAXLRHp@XtCpAtCrAf@V|@Rf@Px@TxAZF`BL`BLZEPERGNKPQR_@BaBPeEHeAXo@NcDLaDNaDNaDAkB?kAKqDIoD_@mAI{BI{BGgBIgBGiBCm@ASAi@Cu@Cc@Ag@Aa@GgBGgBGkBAu@IeCAUJARARA~@GB?f@C|AK`BIbBIt@IPCPCZO`@[FKLOR]Vk@Pi@DUL{@D[P}CP{C@i@@a@Ae@EiBCiBAyC?_ACaB?QAeBAgB?WB_@BSDSDOTu@dA{Cr@sBRi@JU^q@j@cATYZ_@TUbBsAHIhA}@jA_AlAaA`Ay@bAy@d@c@pAgAv@q@`AcA^_@tAoAVSVQLGdAg@f@Yz@e@W_@KSWIoAuCmAwCLMBCDCNE@AJ?H@F@v@fBGNGb@WYfAcALI@C@CBADCD@JBDBBBBD@D?DDLBFJNFDHDF@J@|CKbCItAEHCHA@EBEDCDABAF?D@DB@BDH@D?JADL@l@?j@BbAGGcAGiACc@Cm@C["
+let poiAlongTheRouteOptions = MapmyIndiaPOIAlongTheRouteOptions(path: routePath, category: "FODCOF")
+poiAlongTheRouteOptions.buffer = 300
+
+poiAlongTheRouteManager.getPOIsAlongTheRoute(poiAlongTheRouteOptions) { (suggestions, error) in
+	if let error = error {
+
+	} else if let suggestions = suggestions {
+		for suggestion in suggestions {
+            print("POI Along \(suggestion.latitude) \(suggestion.longitude)")
+        }
+	}            
+}
+```
+
+**Objective-C**
+
+```objectivec
+MapmyIndiaPOIAlongTheRouteManager * poiAlongTheRouteManager = [MapmyIndiaPOIAlongTheRouteManager sharedManager];
+NSString *routePath = @"mfvmDcalvMB?B?@EB}@lABzABrBDAaAFoDFuCFuC@{@@m@DoAFu@D_@VmAFWHSHKBCFCbA]n@S`@IX?^BdAL|ANtCV~ANXBfBDfBBl@Bp@BrA@Pa@FKHMf@@`CHXDLBJFHJHRbD@`D@Z?h@@f@@h@@bAB^@jDDlBB~@BT@N?dDDV?x@Bt@@dCFdCFzB@nD?N?|BEzBEzBE`@AJ?lCOxCMfAClCGnCIlCIlCIhDKfDIhDIzCK|AG|AEbBG`A@d@FVD^FjARlBVn@D`AD|@Fn@DnCZnCZtBTH@J?V@`A@lC@nC@lCB`AGNCTCPEl@SRI|@a@~BqAb@OZGt@E|BEl@AxA?|@?pA@T?V@bCB`AJNBn@L^NpAl@t@`@d@V~BlA`CnA~BnA`A`@VJd@NXF~@JN@xBBL?hA?x@Ar@?x@A@?vCAvCAvCAxCAj@F`@Fd@Nf@RrAn@|@b@dBz@fBz@nBfAJF~Ax@`CfAXLRHp@XtCpAtCrAf@V|@Rf@Px@TxAZF`BL`BLZEPERGNKPQR_@BaBPeEHeAXo@NcDLaDNaDNaDAkB?kAKqDIoD_@mAI{BI{BGgBIgBGiBCm@ASAi@Cu@Cc@Ag@Aa@GgBGgBGkBAu@IeCAUJARARA~@GB?f@C|AK`BIbBIt@IPCPCZO`@[FKLOR]Vk@Pi@DUL{@D[P}CP{C@i@@a@Ae@EiBCiBAyC?_ACaB?QAeBAgB?WB_@BSDSDOTu@dA{Cr@sBRi@JU^q@j@cATYZ_@TUbBsAHIhA}@jA_AlAaA`Ay@bAy@d@c@pAgAv@q@`AcA^_@tAoAVSVQLGdAg@f@Yz@e@W_@KSWIoAuCmAwCLMBCDCNE@AJ?H@F@v@fBGNGb@WYfAcALI@C@CBADCD@JBDBBBBD@D?DDLBFJNFDHDF@J@|CKbCItAEHCHA@EBEDCDABAF?D@DB@BDH@D?JADL@l@?j@BbAGGcAGiACc@Cm@C[";
+MapmyIndiaPOIAlongTheRouteOptions * poiAlongTheRouteOptions = [[MapmyIndiaPOIAlongTheRouteOptions alloc] initWithPath:routePath category:@"FODCOF"];
+poiAlongTheRouteOptions.buffer = 300;
+[poiAlongTheRouteManager getPOIsAlongTheRoutekWithOptions:poiAlongTheRouteOptions completionHandler:^(NSArray<MapmyIndiaPOISuggestion *> * _Nullable suggestions, NSError * _Nullable error) {
+    if (error) {
+            
+    } else if (suggestions) {
+        for (MapmyIndiaPOISuggestion *suggestion in suggestions) {
+            NSLog(@"POI Along %@%@ %@ %@", suggestion.latitudeObjC, suggestion.longitudeObjC, suggestion.placeId, suggestion.distanceObjC);
+        }
+    }
+}];
+```
 
 <br/>
 
