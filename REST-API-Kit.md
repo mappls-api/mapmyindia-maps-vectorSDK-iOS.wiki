@@ -1,8 +1,12 @@
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
-# MapmyIndia Vector/Raster Maps SDK: REST API Kit for iOS
+# MapmyIndiaAPIKit: REST API Kit for iOS
 
-**Easy To Integrate Maps & Location APIs & SDKs For Web & Mobile Applications**
+## [Introduction](#Introduction)
+
+This SDK includes different API wrapper available with MapmyIndia.
+
+These APIs are easy to integrate and use with different configurable parameters.
 
 Powered with India's most comprehensive and robust mapping functionalities.
 **Now Available**  for Srilanka, Nepal, Bhutan and Bangladesh
@@ -11,26 +15,51 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 2. The sample code is provided to help you understand the basic functionality of MapmyIndia REST APIs working on iOS native development platform. 
 
-## Version History
+## [Version History](#Version-History)
 
-| Version | Last Updated | Author |
-| ---- | ---- | ---- |
-| 4.9.0 | 11 April 2019 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
-| 4.1.1 | 17 December 2018 | MapmyIndia API Team ([RK](https://github.com/spacekingindia)) |
+| Version | Dated | Description |
+| :---- | :---- | :---- |
+| `1.4.8` | 01 Sep, 2020 | An API wrapper is added for API of POI (Places of Interest) Along The Route. |
+| `1.4.7` | 14 Aug, 2020 | In API wrapper of Nearby new Request and Response parameters are added. |
+| `1.4.6` | 12 Aug, 2020 | Changes for Map SDK version 5.7.12 |
+| `1.4.5` | 29 Jul, 2020 | Isssue resolved where style parameter was not passed in Covid Information API call. |
+| `1.4.4` | 23 Jun, 2020 | Support for global Map session added. (For Map SDK version - 5.7.9). |
+| `1.4.3` | 18 Jun, 2020 | Some classes are created which is to be used in Maps SDK (version - 5.7.8). |
+| `1.4.2` | 08 Jun, 2020 | Interactive layer support for Map SDK. |
+| `1.4.1` | 03 Jun, 2020 | Xcode 11.5 compatibility. |
+| `1.4.0` | 07 May, 2020 | In Nearby API's request sortBy, searchBy and filter parameters added and in response pageInfo object is added. For AutoSuggest API caller, a new class `MapmyIndiaPinFilter` created to set its object in filter request parameter. |
+| `1.3.12` | 28 Apr, 2020 | Fix issue of Map SDK was in Debug mode. |
+| `1.3.11` | 21 Apr, 2020 | Feedback API wrapper added which can be used using `MapmyIndiaFeedbackAPIManager`. |
+| `1.3.10` | 24 Mar, 2020 | Minor fixes for tile issue (For Map SDK). |
+| `1.3.9` | 24 Mar, 2020 | Promotional API wrapper added (For Map SDK to show Corona Link Button), Geocode API issue fixed for not getting eLco parameter. |
+| `1.3.8` | 11 Dec, 2019 | Configuration settings added to enable disable default Indoor UI. |
 
-## Getting Started
+## [Getting Started](#Getting-Started)
 
 MapmyIndia Maps SDK for IOS lets you easily add MapmyIndia Maps and web services to your own iOS app. MapmyIndia Maps SDK for iOS supports iOS SDK 9.0 and above and Xcode 10.1 or later. You can have a look at the map and features you will get in your own app by using the MapmyIndia Maps app for iOS. The SDK handles map tiles download and their display along with a bunch of controls and native gestures.
 
-## API Usage
+## [API Usage and Requirements](#API-Usage-and-Requirements)
 Your MapmyIndia Maps SDK usage needs a set of license keys ([get them here](http://www.mapmyindia.com/api/signup) ) and is governed by the API [terms and conditions](https://www.mapmyindia.com/api/terms-&-conditions). 
 As part of the terms and conditions, you cannot remove or hide the MapmyIndia logo and copyright information in your project. 
 Please see [branding guidelines](https://www.mapmyindia.com/api/advanced-maps/API-Branding-Guidelines.pdf) on MapmyIndia [website](https://www.mapmyindia.com/api) for more details.
 The allowed SDK hits are described on the plans page. Note that your usage is
 shared between platforms, so the API hits you make from a web application, Android app or an iOS app all add up to your allowed daily limit.
 
+MapmyIndia's keys must be set to initialize SDKs. Which can  be set in two ways.
 
-## REST APIs
+**First Way**
+You can also set these required keys programmatically. Add the following to your application:didFinishLaunchingWithOptions: method, replacing restAPIKey and mapSDKKey with your own API keys:
+
+```swift
+MapmyIndiaAccountManager.setMapSDKKey("MAP SDK_KEY")
+MapmyIndiaAccountManager.setRestAPIKey("REST API_KEY")
+MapmyIndiaAccountManager.setAtlasClientId("ATLAS CLIENT_ID")
+MapmyIndiaAccountManager.setAtlasClientSecret("ATLAS CLIENT_SECRET")
+MapmyIndiaAccountManager.setAtlasGrantType("GRANT_TYPE") //always put client_credentials
+```
+
+**Second Way**
+By adding following keys in Info.plist file of your project MapmyIndiaSDKKey, MapmyIndiaRestKey, MapmyIndiaAtlasClientId, MapmyIndiaAtlasClientSecret, MapmyIndiaAtlasGrantType.
 
 
 ## [Autosuggest API](#Autosuggest-API)
