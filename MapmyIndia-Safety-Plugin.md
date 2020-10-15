@@ -8,13 +8,22 @@ MapmyIndia Safety Plugin will alerts when a user in or near to a containment zon
 The library MapmyIndiaSafetyPlugin is part of MapmyIndiaMaps SDK from version 5.7.5. MapmyIndiaMaps can be installed through Cocoapods by adding below line in pod file of project:
 
 ```cocoapods
-pod 'MapmyIndiaMaps', '~> 5.7.5'
+pod 'MapmyIndiaMaps', '~> 5.7.13'
 ```
 
 **Sample**
 
 A sample to demonstrate features of MapmyIndiaSafetyPlugin can be found [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS).
 Run pod install or pod update (to update existing pods) command from the terminal after downloading this sample project.
+
+### [Version History](#Version-History)
+
+| Version | Dated | Description |
+| :---- | :---- | :---- |
+| `1.0.3` | 14 Oct, 2020 | Xcode 12 compatibility. |
+| `1.0.2` | 13 Aug, 2020 | Structural changes have been made to publish SDK trhough cocoapods. |
+| `1.0.1` | 03 June, 2020 | Xcode 11.5 to Xcode 11.7 compatibility. |
+| `1.0.0` | 12 May, 2020 | Initial Release: MapmyIndia Safety Plugin will alerts when a user in or near to a containment zone. |
 
 ## [Steps to Integrate SDK in an application](#Steps-to-Integrate-SDK-in-an-application)
 

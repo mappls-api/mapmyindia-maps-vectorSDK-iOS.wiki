@@ -19,6 +19,7 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.4.9` | 14 Oct, 2020 | Xcode 12 compatibility. |
 | `1.4.8` | 01 Sep, 2020 | An API wrapper is added for API of POI (Places of Interest) Along The Route. |
 | `1.4.7` | 14 Aug, 2020 | In API wrapper of Nearby new Request and Response parameters are added. |
 | `1.4.6` | 12 Aug, 2020 | Changes for Map SDK version 5.7.12 |

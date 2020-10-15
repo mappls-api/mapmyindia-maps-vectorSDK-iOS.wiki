@@ -47,6 +47,9 @@ On running `pod install` command it will automatically download and setup `Mapmy
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `0.3.3` | 14 Oct, 2020 | Xcode 12 compatibility. |
+| `0.3.2` | 24 Sep, 2020 | Fixed some minor bugs. |
+| `0.3.1` | 21 Sep, 2020 | Search bar will be automatically focused on launch of Autosuggest controller. |
 | `0.3.0` | 02 Sep, 2020 | A UI component PlacePickerView is added. |
 | `0.2.2` | 13 Aug, 2020 | Cocoapods specification's structure changed. |
 | `0.2.1` | 29 Jul, 2020 | Fixed an issue where MapmyIndiaUIWidgets was not packaging due to embeded MapmyIndiaAPIKit module. |

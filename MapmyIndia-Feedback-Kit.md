@@ -10,6 +10,13 @@ Feedback Kit for IOS is a wrapper SDK for MapmyIndia's feedback API. It allows d
 
 If you don’t want to implement own logic and use sample from MapmyIndia Jump to Sample UI Kit section.
 
+### [Version History](#Version-History)
+
+| Version | Dated | Description |
+| :---- | :---- | :---- |
+| `1.0.1` | 14 Oct, 2020 | Xcode 12 compatibility. |
+| `1.0.0` | 05 June, 2020 | Initial release through CocoaPods. |
+
 ## [Setup your Project](#Setup-your-Project)
 
 Steps to add feedback module into application project:
