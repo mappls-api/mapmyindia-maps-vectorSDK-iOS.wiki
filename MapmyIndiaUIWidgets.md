@@ -47,6 +47,7 @@ On running `pod install` command it will automatically download and setup `Mapmy
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `0.3.4` | 07 Nov, 2020 | Fixed an issue where search bar does not shows on presenting `MapmyIndiaAutocompleteViewController`. |
 | `0.3.3` | 14 Oct, 2020 | Xcode 12 compatibility. |
 | `0.3.2` | 24 Sep, 2020 | Fixed some minor bugs. |
 | `0.3.1` | 21 Sep, 2020 | Search bar will be automatically focused on launch of Autosuggest controller. |
