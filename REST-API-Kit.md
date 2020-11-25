@@ -19,6 +19,7 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.4.12` | 26 Nov, 2020 | Bug is fixed where app was crashing while using MapmyIndiaUIWidgets module, in caller of feedback API. Code improved for refreshing access token. |
 | `1.4.11` | 09 Nov, 2020 | Access token will be refreshed internally, On getting token expiry error while using any API wrapper. |
 | `1.4.10` | 20 Oct, 2020 | Fixed issue of Nearby API where on using feature of pagination it was throwing error. |
 | `1.4.9` | 14 Oct, 2020 | Xcode 12 compatibility. |
