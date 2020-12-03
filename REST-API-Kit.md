@@ -19,6 +19,7 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.4.13` | 03 Dec, 2020 | Xcode 12.2 compatibility. `MapmyIndiaPlaceDetailManager` is renamed to `MapmyIndiaPlaceDetailLegacyManager`. New `MapmyIndiaPlaceDetailManager` created. In request of Nearby `pod` parameter added and in response `hourOfOperation` is added. |
 | `1.4.12` | 26 Nov, 2020 | Bug is fixed where app was crashing while using MapmyIndiaUIWidgets module, in caller of feedback API. Code improved for refreshing access token. |
 | `1.4.11` | 09 Nov, 2020 | Access token will be refreshed internally, On getting token expiry error while using any API wrapper. |
 | `1.4.10` | 20 Oct, 2020 | Fixed issue of Nearby API where on using feature of pagination it was throwing error. |
@@ -337,8 +338,14 @@ Additionally you can also set location and zoom in object of `MapmyIndiaNearbyAt
 3.  **radius (integer):**  provides the range of distance to search over (default: 1000, min: 500, max: 10000).
 4.  **bounds (x1,y1;x2,y2):**  Allows the developer to send in map bounds to provide a nearby search of the geobounds. where x1,y1 are the latitude and langitude.
 5.	**isRichData:** It is of type `Bool`. It allows some additional information to receive in `richInfo` parameter of response.
-5.	**shouldExplain:** It is of type `Bool`.
-5.	**userName:** It is of type `String`. On basis of value of this some specific results bounded to a user.
+6.	**shouldExplain:** It is of type `Bool`.
+7.	**userName:** It is of type `String`. On basis of value of this some specific results bounded to a user.
+8.  **pod**: It takes place type which helps in restricting the results to certain chosen type  
+    Below mentioned are the codes for the pod -
+    -   Sublocality
+    -   Locality
+    -   City
+    -   Village    
 
 ### Response Parameters
 
@@ -363,6 +370,27 @@ You will find below useful properties in suggestion object :
 -   **pincode:**  Pincode of area.
 -   **categoryCode:**  Code of category with that result belongs to.
 -   **richInfo:**  A dictionary object with dynamic information
+-	**hourOfOperation:** A string value which describes hour of 
+-	**addressTokens**:
+	- **houseNumber**: house number of the location.
+	- **houseName**: house name of the location.
+	- **poi**: name of the POI (if applicable)
+	- **street**: name of the street. (if applicable)
+	- **subSubLocality**: the sub-sub-locality to which the location belongs. (if applicable)
+	- **subLocality**: the sub-locality to which the location belongs. (if applicable)
+	- **locality**: the locality to which the location belongs. (if applicable)
+	- **village**: the village to which the location belongs. (if applicable)
+	- **subDistrict**: the sub-district to which the location belongs. (if applicable)
+	- **district**: the district to which the location belongs. (if applicable)
+	- **city**: the city to which the location belongs. (if applicable)
+	- **state**: the state to which the location belongs. (if applicable)
+	- **pincode**: the PIN code to which the location belongs. (if applicable)
+  operation.
+-	**pageInfo**:
+	- **pageCount**
+	- **totalHits**
+	- **totalPages**
+	- **pageSize**
 
 ### Code Samples
 
@@ -424,18 +452,15 @@ error) in
 
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#nearby-search).
 
-## [Place Details/eLoc API](#Place-DetailseLoc-API)
+## [Place Details/eLoc Legacy API](#Place-DetailseLoc-Legacy-API)
 
 For live demo click [LIVE DEMO](https://www.mapmyindia.com/api/advanced-maps/doc/sample/mapmyindia-maps-place-details-api-example)
 
 The MapmyIndia eLoc is a simple, standardised and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The Place Detail can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code.
 
+Class used for eLoc search is `MapmyIndiaPlaceDetaiLegacylManager`. Create a `MapmyIndiaPlaceDetailLegacyManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaPlaceDetaiLegacylManager` class.
 
-The MapmyIndia eLoc is a simple, standardised and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The Place Detail can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code.
-
-Class used for eLoc search is `MapmyIndiaPlaceDetailManager`. Create a `MapmyIndiaPlaceDetailManager` object using your rest key or alternatively, you can place your rest key in the `MapmyIndiaRestKey` key of your application's Info.plist file, then use the shared instance of `MapmyIndiaPlaceDetailManager` class.
-
-To perform eLoc search use `MapmyIndiaPlaceDetailGeocodeOptions` class to pass digital address code (eLoc/PlaceId) as parameters to get eLoc Detail results with an option to pass region in parameter withRegion, which is an enum of type `MMIRegionTypeIdentifier`. If no value is passed for region, It will take default value which is India.
+To perform eLoc search use `MapmyIndiaPlaceDetailLegacyOptions` class to pass digital address code (eLoc/PlaceId) as parameters to get eLoc Detail results with an option to pass region in parameter withRegion, which is an enum of type `MMIRegionTypeIdentifier`. If no value is passed for region, It will take default value which is India.
 
 `MMIRegionTypeIdentifier` is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
 
@@ -514,6 +539,63 @@ attribution, error) in
 
 For more details visit our [online documentation](https://www.mapmyindia.com/api/advanced-maps/ios/vector-map-sdk#Place-eLoc).
 
+## [Place Detail](#Place-Detail)
+
+The MapmyIndia eLoc is a simple, standardised and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The Place Detail can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code.
+
+Class used for eLoc search is `MapmyIndiaPlaceDetailManager`. Create a `MapmyIndiaPlaceDetailManager` object using your authenticated MapmyIndia keys or alternatively, you can use the shared instance of `MapmyIndiaPlaceDetailManager` class.
+
+To perform Place Detail use `MapmyIndiaPlaceDetailOptions` class to pass digital address code (eLoc/PlaceId) as parameters to get Detail result with an option to pass region in parameter withRegion, which is an enum of type `MMIRegionTypeIdentifier`. If no value is passed for region, It will take default value which is India.
+
+### Response Parameters
+
+In response of eLoc search either you will receive an error or an object of `MapmyIndiaPlaceDetail`.
+
+-   **eLoc:**  The eLoc or placeId assigned for a place in map database. An eLoc is the digital identity for an address or business to identify its unique location.
+-   **latitude:**  The latitude of the location.
+-   **longitude:**  The longitude of the location.
+-   **placeName:**  The name of the location.
+-   **address:**  The formatted address of the location.
+-   **type:**  defines the type of location matched (HOUSE_NUMBER, HOUSE_NAME, POI, STREET, SUB_LOCALITY, LOCALITY, VILLAGE, DISTRICT, SUB_DISTRICT, CITY, STATE, SUBSUBLOCALITY, PINCODE)
+-   **houseNumber:**  The house number of the location.
+-   **houseName:**  The name of the location.
+-   **poi:**  The name of the POI if the location is a place of interest (POI).
+-   **street:**  The name of the street of the location.
+-   **subSubLocality:**  The name of the sub-sub-locality where the location exists.
+-   **subLocality:**  The name of the sub-locality where the location exists.
+-   **locality:**  The name of the locality where the location exists.
+-   **village:**  The name of the village if the location exists in a village.
+-   **district:**  The name of the district in which the location exists.
+-   **subDistrict:**  The name of the sub-district in which the location exists.
+-   **city:**  The name of the city in which the location exists.
+-   **state:**  The name of the state in which the location exists.
+-   **pincode:**  The pin code of the location area.
+-   **keyinfo:** An array of dynamic object with useful information.
+	-   **heading:** A string which will describe category of single object from array in `keyInfo`.
+	-   **values:** An array of dynamic values related to a category which is in `heading`.
+		-   **title:** The title of a particlular information.
+		-   **value:** The value of a particlular information.
+
+**Note: Not all response parameters are available by default. These parameters are restricted and available as per discussed use case. For details, please contact MapmyIndia API support.**
+
+### Code Samples
+
+#### Swift
+```swift
+let placeDetailManager = MapmyIndiaPlaceDetailManager.shared
+let placeOptions = MapmyIndiaPlaceDetailOptions(eLoc: "mmi000", withRegion: .india)
+placeDetailManager.getResults(placeOptions) { (placeDetail, error) in
+	DispatchQueue.main.async {
+		if let error = error {
+			print(error)
+		} else if let placeDetail = placeDetail, let latitude = placeDetail.latitude, let longitude = placeDetail.longitude {
+			print("Place Detail : \(latitude),\(longitude)")
+		} else {
+			print("No results")
+		}
+	}
+}
+```
 
 ## [Geocoding API](#Geocoding-API)
 

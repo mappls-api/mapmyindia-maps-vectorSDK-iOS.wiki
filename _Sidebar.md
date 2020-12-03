@@ -54,4 +54,6 @@
 	- [Autocomplete](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaUIWidgets#Autocomplete)
 	- [Place Picker View](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaUIWidgets#Place-Picker-View)
 
+- [ELocation Strategy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaMaps-E-Location-Strategy)
+
 - [Troubleshooting](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/Troubleshooting)
