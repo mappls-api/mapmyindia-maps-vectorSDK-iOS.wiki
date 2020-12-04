@@ -554,27 +554,7 @@ In response of eLoc search either you will receive an error or an object of `Map
 -   **eLoc:**  The eLoc or placeId assigned for a place in map database. An eLoc is the digital identity for an address or business to identify its unique location.
 -   **latitude:**  The latitude of the location.
 -   **longitude:**  The longitude of the location.
--   **placeName:**  The name of the location.
--   **address:**  The formatted address of the location.
--   **type:**  defines the type of location matched (HOUSE_NUMBER, HOUSE_NAME, POI, STREET, SUB_LOCALITY, LOCALITY, VILLAGE, DISTRICT, SUB_DISTRICT, CITY, STATE, SUBSUBLOCALITY, PINCODE)
--   **houseNumber:**  The house number of the location.
--   **houseName:**  The name of the location.
--   **poi:**  The name of the POI if the location is a place of interest (POI).
--   **street:**  The name of the street of the location.
--   **subSubLocality:**  The name of the sub-sub-locality where the location exists.
--   **subLocality:**  The name of the sub-locality where the location exists.
--   **locality:**  The name of the locality where the location exists.
--   **village:**  The name of the village if the location exists in a village.
--   **district:**  The name of the district in which the location exists.
--   **subDistrict:**  The name of the sub-district in which the location exists.
--   **city:**  The name of the city in which the location exists.
--   **state:**  The name of the state in which the location exists.
--   **pincode:**  The pin code of the location area.
--   **keyinfo:** An array of dynamic object with useful information.
-	-   **heading:** A string which will describe category of single object from array in `keyInfo`.
-	-   **values:** An array of dynamic values related to a category which is in `heading`.
-		-   **title:** The title of a particlular information.
-		-   **value:** The value of a particlular information.
+
 
 **Note: Not all response parameters are available by default. These parameters are restricted and available as per discussed use case. For details, please contact MapmyIndia API support.**
 
