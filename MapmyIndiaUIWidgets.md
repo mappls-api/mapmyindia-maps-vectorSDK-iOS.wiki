@@ -47,7 +47,7 @@ On running `pod install` command it will automatically download and setup `Mapmy
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
-| `0.3.5` | 03 Dec, 2020 | Xcode 12.2 compatibility. On searching a place, map will be centered on basis of eLoc based on updated version 5.7.15 of map SDK. |
+| `0.3.5` | 03 Dec, 2020 | Xcode 12.2 compatibility. In PlacePicker control on searching a place, map will be centered on basis of eLoc based on updated version 5.7.15 of map SDK. |
 | `0.3.4` | 07 Nov, 2020 | Fixed an issue where search bar does not shows on presenting `MapmyIndiaAutocompleteViewController`. |
 | `0.3.3` | 14 Oct, 2020 | Xcode 12 compatibility. |
 | `0.3.2` | 24 Sep, 2020 | Fixed some minor bugs. |
