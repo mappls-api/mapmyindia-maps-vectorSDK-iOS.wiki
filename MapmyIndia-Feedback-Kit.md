@@ -14,6 +14,7 @@ If you don’t want to implement own logic and use sample from MapmyIndia Jump t
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.0.2` | 10 Dec, 2020 | Xcode 12.2 compatibility. |
 | `1.0.1` | 14 Oct, 2020 | Xcode 12 compatibility. |
 | `1.0.0` | 05 June, 2020 | Initial release through CocoaPods. |
 

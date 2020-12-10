@@ -20,6 +20,7 @@ Run pod install or pod update (to update existing pods) command from the termina
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.0.4` | 10 Dec, 2020 | Xcode 12.2 compatibility. |
 | `1.0.3` | 14 Oct, 2020 | Xcode 12 compatibility. |
 | `1.0.2` | 13 Aug, 2020 | Structural changes have been made to publish SDK trhough cocoapods. |
 | `1.0.1` | 03 June, 2020 | Xcode 11.5 to Xcode 11.7 compatibility. |
