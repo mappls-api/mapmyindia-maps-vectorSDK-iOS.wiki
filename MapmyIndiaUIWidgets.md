@@ -47,6 +47,7 @@ On running `pod install` command it will automatically download and setup `Mapmy
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `0.3.6` | 08 Jan, 2021 | Feature of configuring appearance of attribution on Autocomplete is added. In PlacePicker on autocomplete, marker's location will set based on autocomplete and reverse geocoding will not be done. |
 | `0.3.5` | 03 Dec, 2020 | Xcode 12.2 compatibility. In PlacePicker control on searching a place, map will be centered on basis of eLoc based on updated version 5.7.15 of map SDK. |
 | `0.3.4` | 07 Nov, 2020 | Fixed an issue where search bar does not shows on presenting `MapmyIndiaAutocompleteViewController`. |
 | `0.3.3` | 14 Oct, 2020 | Xcode 12 compatibility. |
@@ -597,6 +598,51 @@ Initial location of place picker can be set by setting center of map but it will
 ```swift
 placePickerView.isInitializeWithCustomLocation = true
 placePickerView.mapView.setCenter(CLLocationCoordinate2DMake(28.612936, 77.229546), zoomLevel: 15, animated: false)
+```
+
+## [Autocomplete Attribution Appearance](#AutocompleteAttributionAppearance)
+
+### [MapmyIndiaAttributionsSettings](#MapmyIndiaAttributionsSettings)
+
+A class `MapmyIndiaAttributionsSettings` is exist which represents a set of settings that can be applied to autocomplete to control appearance (Content Length, Size, Horizontal Content Alignment and Vertical Placement) of attribution. Appearance of attribution on can be controlled by different properties of `MapmyIndiaAttributionsSettings`.
+
+#### Parameters:
+
+**attributionSize:**
+
+Size of attribution can be controlled by setting different values of this property. It is type of an enum `MapmyIndiaContentSize`. Which can be set to `small`, `medium` or `large`. By default it's value is `medium`.
+
+**attributionHorizontalContentAlignment:**
+
+Horizontal alignment of content of attribution can be controlled by setting different values of this property. It is type of an enum `MapmyIndiaHorizontalContentAlignment`. Which can be set to `left`, `center` or `right`. By default it's value is `center`.
+
+**attributionVerticalPlacement:**
+
+Placement (either before or after of autocomplete's results) of attribution can be controlled by setting different values of this property. It is type of an enum `MapmyIndiaVerticalPlacement`. Which can be set to `before` or `after`. By default it's value is `before`.
+
+
+A property `attributionSettings` of type `MapmyIndiaAttributionsSettings` is exists in each class `MapmyIndiaAutocompleteTableDataSource`, `MapmyIndiaAutocompleteViewController`, `MapmyIndiaAutocompleteResultsViewController` and `PlacePickerView` whose values can be set in different scenarios accordingly.
+
+Code snippet to configure appearance of attribution in `MapmyIndiaAutocompleteViewController` is below:
+
+```swift
+let vc = MapmyIndiaAutocompleteViewController()
+vc.attributionSettings.attributionSize = .small
+vc.attributionSettings.attributionHorizontalContentAlignment = .left
+vc.attributionSettings.attributionVerticalPlacement = .after
+```
+
+Code snippet to configure appearance of attribution of Autocomplete in `PlacePickerView` is below:
+
+```swift
+placePickerView = PlacePickerView(frame: self.view.bounds, parentViewController: self, mapView: mapView)
+
+let attributionSettings = MapmyIndiaAttributionsSettings()
+attributionSettings.attributionSize = .small
+attributionSettings.attributionHorizontalContentAlignment = .left
+attributionSettings.attributionVerticalPlacement = .after
+        
+placePickerView.autocompleteAttributionSettings = attributionSettings
 ```
 
 ## Author
