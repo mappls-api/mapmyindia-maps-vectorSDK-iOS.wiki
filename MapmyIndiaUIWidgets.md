@@ -600,7 +600,7 @@ placePickerView.isInitializeWithCustomLocation = true
 placePickerView.mapView.setCenter(CLLocationCoordinate2DMake(28.612936, 77.229546), zoomLevel: 15, animated: false)
 ```
 
-## [Autocomplete Attribution Appearance](#AutocompleteAttributionAppearance)
+## [Autocomplete Attribution Appearance](#Autocomplete-Attribution-Appearance)
 
 ### [MapmyIndiaAttributionsSettings](#MapmyIndiaAttributionsSettings)
 
