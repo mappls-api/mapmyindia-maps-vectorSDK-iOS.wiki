@@ -56,6 +56,9 @@ A method `showELocs:` is available to achieve this. Below is code snipped to dem
 let eLocs = ["mmi000", "7gbcyf", "5MEQEL", "k595cm"]
 self.mapView.showElocs(eLocs, animated: false, completionHandler: nil)
 ```
+## [Distance Between Locations Using eLocs](#Distance-Between-Locations-Using-eLocs)
+
+Code snipet for getting distance between different locations using eLocs is below. For more information please see [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit#Distance-Using-eLocs).
 
 **For any queries and support, please contact:**
 

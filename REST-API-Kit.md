@@ -19,6 +19,7 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.4.14` | 08 Jan, 2021 | In Nearby refLocation can be set an eLoc. In Distance Matrix locations can be set either eLoc or comma seperated coordinate(In format longitude, latitude). |
 | `1.4.13` | 03 Dec, 2020 | Xcode 12.2 compatibility. `MapmyIndiaPlaceDetailManager` is renamed to `MapmyIndiaPlaceDetailLegacyManager`. New `MapmyIndiaPlaceDetailManager` created. In request of Nearby `pod` parameter added and in response `hourOfOperation` is added. |
 | `1.4.12` | 26 Nov, 2020 | Bug is fixed where app was crashing while using MapmyIndiaUIWidgets module, in caller of feedback API. Code improved for refreshing access token. |
 | `1.4.11` | 09 Nov, 2020 | Access token will be refreshed internally, On getting token expiry error while using any API wrapper. |
@@ -767,8 +768,8 @@ Class used for driving distance is `MapmyIndiaDrivingDistanceMatrixManager`. Cre
 
 To perform this operation use `MapmyIndiaDrivingDistanceMatrixOptions` class to pass center location and points parameters.
 
-To use API **Distance Matrix with traffic** to get duration inclusive of traffic for a distance between locations use parameter `withTraffic` as described below:
-- `withTraffic`: To get distance with traffic pass its value to true, default value is false.
+To use API **Distance Matrix with traffic** to get duration inclusive of traffic for a distance between locations use parameter `resourceIdentifier` as described below:
+- `resourceIdentifier`: This property should be set to `MapmyIndiaDistanceMatrixResourceIdentifierDefault`, `MapmyIndiaDistanceMatrixResourceIdentifierETA` or `MapmyIndiaDistanceMatrixResourceIdentifierTraffic`. The default value of this property is `MapmyIndiaDistanceMatrixResourceIdentifierDefault`.
 
 ### Request Parameters
 
@@ -776,6 +777,10 @@ Additionally you can pass some other parameters to get filtered/specific results
 
 1.  **routeType:**  It is type of enum `DistanceRouteType`.
 2.  **region:**  It is type of enum `MMIRegionTypeIdentifier`. It is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
+3. **resourceIdentifier**: This property should be set to `MapmyIndiaDistanceMatrixResourceIdentifierDefault`, `MapmyIndiaDistanceMatrixResourceIdentifierETA` or `MapmyIndiaDistanceMatrixResourceIdentifierTraffic`. The default value of this property is `MapmyIndiaDistanceMatrixResourceIdentifierDefault`.
+4. **profileIdentifier**: This property should be set to `MapmyIndiaDirectionsProfileIdentifierDriving`, `MapmyIndiaDirectionsProfileIdentifierTrucking`, `MapmyIndiaDirectionsProfileIdentifierCycling`, or `MapmyIndiaDirectionsProfileIdentifierWalking`. The default value of this property is `MapmyIndiaDirectionsProfileIdentifierDriving`, which specifies driving directions.
+5. **sourceIndexes**: It is an array of int which specifie index of  the source locations
+6. **destinationIndexes**: It is an array of int which specifie index of  the destinations locations.
 
 **Note**: If you are using **Distance Matrix with traffic** `routeType` and `region` values are not considered. Traffic is only available in India and only optimal route calculation is allowed with traffic.
 
@@ -794,7 +799,7 @@ In response either you will receive an error or an object of  `MapmyIndiaDriving
 
 ### Code Samples
 
-#### Objective C
+**Objective C**
 ```objectivec
 MapmyIndiaDrivingDistanceMatrixManager *distanceMatrixManager = [MapmyIndiaDrivingDistanceMatrixManager sharedManager];
 MapmyIndiaDrivingDistanceMatrixOptions *distanceMatrixOptionsETA = [[MapmyIndiaDrivingDistanceMatrixOptions alloc] initWithCenter:[[CLLocation alloc] initWithLatitude: 28.543014 longitude:77.242342] points:[NSArray arrayWithObjects: [[CLLocation alloc] initWithLatitude:28.520638 longitude:77.201959], [[CLLocation alloc] initWithLatitude:28.511810 longitude: 77.252773], nil]];
@@ -818,11 +823,12 @@ MapmyIndiaDrivingDistanceMatrixOptions *distanceMatrixOptionsETA = [[MapmyIndiaD
     }];
 
 ```
-#### Swift
+**Swift**
 ```swift
 let distanceMatrixManager = MapmyIndiaDrivingDistanceMatrixManager.shared
 let distanceMatrixOptionsETA = MapmyIndiaDrivingDistanceMatrixOptions(center: CLLocation(latitude: 28.543014, longitude: 77.242342), points: [CLLocation(latitude: 28.520638, longitude: 77.201959), CLLocation(latitude: 28.511810, longitude: 77.252773)])
-        distanceMatrixOptionsETA.withTraffic = true
+		distanceMatrixOptions.profileIdentifier = .driving
+        distanceMatrixOptions.resourceIdentifier = .eta
         distanceMatrixManager.getResult(distanceMatrixOptionsETA) { (result, error) in
             if let error = error {
                 NSLog("%@", error)
@@ -839,8 +845,39 @@ let distanceMatrixOptionsETA = MapmyIndiaDrivingDistanceMatrixOptions(center: CL
         }
 ```
 
-For more details visit our [online documentation]().
+### [Distance Using eLocs](#Distance-Using-eLocs)
 
+**Code snipet for getting distance between different locations using eLocs is below.**
+
+```swift
+	let distanceMatrixManager = MapmyIndiaDrivingDistanceMatrixManager.shared
+    et distanceMatrixOptions = MapmyIndiaDrivingDistanceMatrixOptions(locations: ["JIHGS1", "17ZUL7", "77.242342,28.543014", "17ZUL7"], withRegion: .india)
+	distanceMatrixOptions.profileIdentifier = .driving
+    if isETA {
+        distanceMatrixOptions.resourceIdentifier = .eta
+    }
+    distanceMatrixOptions.sourceIndexes = [0,1]
+    distanceMatrixOptions.destinationIndexes = [2,3]
+    distanceMatrixManager.getResult(distanceMatrixOptions) { (result, error) in
+        if let error = error {
+            NSLog("%@", error)
+        } else if let result = result, let results = result.results, let durations = results.durationsAPI?[0], let distances = results.distancesAPI?[0] {
+			let pointCount = distanceMatrixOptions.locations?.count ?? -1
+			for i in 0..<pointCount {
+				if i < durations.count && i < distances.count {
+					let duration = durations[i].intValue
+					let distance = distances[i].intValue
+					print("Driving Distance Matrix\(isETA ? " ETA" : "") \(i): duration: \(duration) distance: \(distance)")
+				}
+			} else {
+				print("No results")
+			}
+  	   }
+	}
+
+```
+
+For more details visit our [online documentation]().
 
 ## [Geocoding API - Legacy](#Geocoding-API---Legacy)
 
