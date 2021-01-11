@@ -60,6 +60,10 @@ self.mapView.showElocs(eLocs, animated: false, completionHandler: nil)
 
 Code snipet for getting distance between different locations using eLocs is below. For more information please see [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit#Distance-Using-eLocs).
 
+## [Directions Between Locations Using eLocs](#Directions-Between-Locations-Using-eLocs)
+
+Directions between different locations can be get using eLocs. For more information please see [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit#Routing-API) and [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit#Directions-Using-eLocs).
+
 **For any queries and support, please contact:**
 
 ![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 

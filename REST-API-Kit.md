@@ -705,7 +705,17 @@ let options = RouteOptions(waypoints: [
 - Use `Directions` singleton class from `Directions` framework to get available routes.
 - You can plot polylines on map for available routes by using Map framework. 
 
+### [Directions Using eLocs](#Directions-Using-eLocs)
 
+An object of Waypoint can be created using coordinate as well as [eLoc](#https://www.mapmyindia.com/eloc/) (unique identifier of place).
+
+```swift
+Waypoint(coordinate: CLLocationCoordinate2D(latitude: 28.551078, longitude: 77.268968), name: "MapmyIndia")
+
+or
+
+Waypoint(eLoc: "MMI000", name: "MapmyIndia")
+```
 
 ### Code Samples
 
