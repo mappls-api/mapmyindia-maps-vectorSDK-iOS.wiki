@@ -206,7 +206,7 @@ mapView.userTrackingMode = .followWithCourse
 
 The Map object should implement the methods of the `MapmyIndiaMapViewDelegate` protocol corresponding to the events you wish it to receive. This delegate can also be used to detect map overlays selection. Delegate handles gesture events, tap on annotation (marker) and map center coordinates.
 
-#### Map Position Changes Events
+### [Map Position Changes Events](#Map-Position-Changes-Events)
 ```
 -(BOOL)mapView:(MGLMapView *)mapView shouldChangeFromCamera:(MGLMapCamera*)oldCamera toCamera:(MGLMapCamera *)newCamera;
 -(BOOL)mapView:(MGLMapView *)mapView shouldChangeFromCamera:(MGLMapCamera*)oldCamera toCamera:(MGLMapCamera *)newCamera reason:(MGLCameraChangeReason)reason;
@@ -217,17 +217,122 @@ The Map object should implement the methods of the `MapmyIndiaMapViewDelegate` p
 -(void)mapView:(MGLMapView *)mapView regionDidChangeAnimated:(BOOL)animated;`
 -(void)mapView:(MGLMapView *)mapView regionDidChangeWithReason:(MGLCameraChangeReason)reason animated:(BOOL)animated;
 ```
-#### Loading the Map Events
+### [Loading the Map Events](#Loading-the-Map-Events)
+
+#### [-mapViewWillStartLoadingMap:]()
+Tells the delegate that the map view will begin to load.
+
+This method is called whenever the map view starts loading, including when a new style has been set and the map must reload.
+
+**Objective-C**
+```objectivec
+- (void)mapViewWillStartLoadingMap:(nonnull MGLMapView *)mapView;  
 ```
--(void)mapViewWillStartLoadingMap:(MGLMapView *)mapView;
--(void)mapViewDidFinishLoadingMap:(MGLMapView *)mapView;
--(void)mapViewDidFailLoadingMap:(MGLMapView *)mapView withError:(NSError*)error;
--(void)mapViewWillStartRenderingMap:(MGLMapView *)mapView;
--(void)mapViewWillStartRenderingFrame:(MGLMapView *)mapView;
--(void)mapViewDidFinishRenderingFrame:(MGLMapView *)mapView fullyRendered:(BOOL)fullyRendered;
--(void)mapView:(MGLMapView *)mapView didFinishLoadingStyle:(MGLStyle*)style;
+
+**Swift**
+```swift
+optional func mapViewWillStartLoadingMap(_ mapView: MGLMapView)
 ```
-#### Tracking User Location Events
+
+#### [-mapViewDidFinishLoadingMap:]()
+
+Tells the delegate that the map view has finished loading.
+
+This method is called whenever the map view finishes loading, either after the initial load or after a style change has forced a reload.
+
+**Objective-C**
+```objectivec
+- (void)mapViewDidFinishLoadingMap:(nonnull MGLMapView *)mapView;
+```
+
+**Swift**
+```swift
+optional func mapViewDidFinishLoadingMap(_ mapView: MGLMapView)
+```
+
+#### [-mapViewDidFailLoadingMap:withError:]()
+
+Tells the delegate that the map view was unable to load data needed for displaying the map.
+
+This method may be called for a variety of reasons, including a network connection failure or a failure to fetch the style from the server. You can use the given error message to notify the user that map data is unavailable.
+
+**Objective-C**
+```objectivec
+- (void)mapViewDidFailLoadingMap:(nonnull MGLMapView *)mapView
+                       withError:(nonnull NSError *)error;
+```
+
+**Swift**
+```swift
+optional func mapViewDidFailLoadingMap(_ mapView: MGLMapView, withError error: Error)
+```
+
+#### [-mapViewWillStartRenderingFrame:]()
+
+Tells the delegate that the map view is about to redraw.
+
+This method is called any time the map view needs to redraw due to a change in the viewpoint or style property transition. This method may be called very frequently. Therefore, your implementation of this method should be as lightweight as possible to avoid affecting performance.
+
+**Objective-C**
+```objectivec
+- (void)mapViewWillStartRenderingFrame:(nonnull MGLMapView *)mapView;
+```
+
+**Swift**
+```swift
+optional func mapViewWillStartRenderingFrame(_ mapView: MGLMapView)
+```
+
+#### [-mapViewDidFinishRenderingFrame:fullyRendered:]()
+
+Tells the delegate that the map view has just redrawn.
+
+This method is called any time the map view needs to redraw due to a change in the viewpoint or style property transition. This method may be called very frequently. Therefore, your implementation of this method should be as lightweight as possible to avoid affecting performance.
+
+**Objective-C**
+```objectivec
+- (void)mapViewDidFinishRenderingFrame:(nonnull MGLMapView *)mapView
+                         fullyRendered:(BOOL)fullyRendered;
+```
+
+**Swift**
+```swift
+optional func mapViewDidFinishRenderingFrame(_ mapView: MGLMapView, fullyRendered: Bool)
+```
+
+#### [-mapViewDidBecomeIdle:]()
+
+Tells the delegate that the map view is entering an idle state, and no more drawing will be necessary until new data is loaded or there is some interaction with the map.
+
+**Objective-C**
+```objectivec
+- (void)mapViewDidBecomeIdle:(nonnull MGLMapView *)mapView;
+```
+
+**Swift**
+```swift
+optional func mapViewDidBecomeIdle(_ mapView: MGLMapView)
+```
+
+#### [-mapView:didFinishLoadingStyle:]()
+
+Tells the delegate that the map has just finished loading a style.
+
+This method is called during the initialization of the map view and after any subsequent loading of a new style.
+
+**Objective-C**
+```objectivec
+- (void)mapView:(nonnull MGLMapView *)mapView
+    didFinishLoadingStyle:(nonnull MGLStyle *)style;
+```
+
+**Swift**
+```swift
+optional func mapView(_ mapView: MGLMapView, didFinishLoading style: MGLStyle)
+```
+
+### [Tracking User Location Events](#Tracking-User-Location-Events)
+
 ```
 -(void)mapViewWillStartLocatingUser:(MGLMapView *)mapView;
 -(void)mapViewDidStopLocatingUser:(MGLMapView *)mapView;
@@ -235,7 +340,9 @@ The Map object should implement the methods of the `MapmyIndiaMapViewDelegate` p
 -(void)mapView:(MGLMapView *)mapView didFailToLocateUserWithError:(NSError*)error;
 -(void)mapView:(MGLMapView *)mapView didChangeUserTrackingMode:(MGLUserTrackingMode)mode animated:(BOOL)animated;
 ```
-#### Appearance of Annotations Events
+
+### [Appearance of Annotations Events](#Appearance-of-Annotations-Events)
+
 ```
 -(nullable MGLAnnotationImage *)mapView:(MGLMapView *)mapView imageForAnnotation:(id <MGLAnnotation>)annotation;
 -(CGFloat)mapView:(MGLMapView *)mapView alphaForShapeAnnotation:(MGLShape*)annotation;
@@ -243,19 +350,24 @@ The Map object should implement the methods of the `MapmyIndiaMapViewDelegate` p
 -(UIColor *)mapView:(MGLMapView *)mapView fillColorForPolygonAnnotation:(MGLPolygon *)annotation;
 -(CGFloat)mapView:(MGLMapView *)mapView lineWidthForPolylineAnnotation:(MGLPolyline *)annotation;
 ```
-#### Annotation Views Events
+
+### [Annotation Views Events](#Annotation-Views-Events)
+
 ```
 -(nullable MGLAnnotationView *)mapView:(MGLMapView *)mapView viewForAnnotation:(id <MGLAnnotation>)annotation;
 -(void)mapView:(MGLMapView *)mapView didAddAnnotationViews: (NS_ARRAY_OF(MGLAnnotationView *) *)annotationViews;
 ```
-#### Selecting Annotations Events
+
+### [Selecting Annotations Events](#Selecting-Annotations-Events)
 ```
 -(void)mapView:(MGLMapView *)mapView didSelectAnnotation:(id <MGLAnnotation>)annotation;
 -(void)mapView:(MGLMapView *)mapView didDeselectAnnotation:(id <MGLAnnotation>)annotation;
 -(void)mapView:(MGLMapView *)mapView didSelectAnnotationView: (MGLAnnotationView *)annotationView;
 -(void)mapView:(MGLMapView *)mapView didDeselectAnnotationView: (MGLAnnotationView *)annotationView;
 ```
-#### Callout Views Events
+
+### [Callout Views Events](#Callout-Views-Events)
+
 ```
 -(BOOL)mapView:(MGLMapView *)mapView annotationCanShowCallout:(id <MGLAnnotation>)annotation;
 -(nullable id <MGLAnnotation>)mapView:(MGLMapView *)mapView calloutViewForAnnotation:(id <MGLAnnotation>)annotation;
