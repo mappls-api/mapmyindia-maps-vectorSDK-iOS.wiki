@@ -19,7 +19,7 @@ To install the MapmyIndiaDirectionsUI using CocoaPods:
 Create a Podfile with the following specification:
 
 ```
-pod 'MapmyIndiaDirectionsUI', '0.0.2'
+pod 'MapmyIndiaDirectionsUI', '0.0.3'
 ```
 
 Run `pod repo update && pod install` and open the resulting Xcode workspace.
@@ -40,6 +40,7 @@ Below are list of dependcies which are required to run this SDK:
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `0.0.3` | 28 jan, 2021 | Added support for xcode 12.2 and eLoc Strategy. |
 | `0.0.2` | 26 Oct, 2020 | Initial version. |
 
 ## [Usage](#Usage)
@@ -62,21 +63,94 @@ Also you can pass fixed locations and launch instnace of `MapmyIndiaDirectionsVi
 
 ```swift
 var locationModels = [MapmyIndiaDirectionsLocation]()
-let locationModel = MapmyIndiaDirectionsLocation(location: CLLocation(latitude: 28.5354, longitude: 77.2639), displayName: "Govindpuri", displayAddress: "", locationType: .suggestion)
+let source = MapmyIndiaDirectionsLocation(location: "77.2639,28.5354", displayName: "Govindpuri", displayAddress: "", locationType: .suggestion)
         
-let locationModel1 = MapmyIndiaDirectionsLocation(location: CLLocation(latitude: 26.5887, longitude: 85.5013), displayName: "Sitamarhi", displayAddress: "", locationType: .suggestion)
+let viaPoint = MapmyIndiaDirectionsLocation(location: "12269L", displayName: "Sitamarhi", displayAddress: "", locationType: .suggestion)
         
-self.locationModels.append(locationModel)
-self.locationModels.append(locationModel1)
+let destination = MapmyIndiaDirectionsLocation(location: "1T182A", displayName: "Majorganj", displayAddress: "", locationType: .suggestion)
+        
+self.locationModels.append(source)
+self.locationModels.append(viaPoint)
+self.locationModels.append(destination)
 let directionVC = MapmyIndiaDirectionsViewController(for: self.locationModels)
-        
+directionVC.profileIdentifier = .driving
+directionVC.attributationOptions = [.congestionLevel]
+directionVC.resourceIdentifier = .routeETA
 self.navigationController?.pushViewController(directionVC, animated: false)
 ```
+#### [Configuration](#Configuration)
+
+Here are the properties use to configure `MapmyIndiaDirectionsViewController` route.
+
+##### [Profile Identifier](Profile-Identifier)
+It is instance of enum DirectionsProfileIdentifier which can accepts values driving, walking, biking, trucking. By default its value is driving.
+
+##### [Resource Identifier](Resource-Identifier) 
+It is instance of enum DirectionsResourceIdentifier which can accepts values routeAdv, routeETA. By default its value is routeAdv.
+
+Note: To use RouteETA ‘resourceIdentifier’ should be routeETA and ‘profileIdentifier’ should be driving. In response of RouteETA a unique identifier to that request will be received which can be get using parameter routeIdentifier of object Route.
+
+##### [AttributeOptions](AttributeOptions)
+AttributeOptions for the route. Any combination of `AttributeOptions` can be specified.
+By default, no attribute options are specified.
+
+##### [IncludesAlternativeRoutes](IncludesAlternativeRoutes)
+ A Boolean value indicating whether alternative routes should be included in the response.
+The default value of this property is `true`.
+
+
 
 `MapmyIndiaDirectionsViewController` is created using several UI components whose appearance can be changed according to user requirements. Some of them are listed as below:
 
 - `MapmyIndiaDirectionsTopBannerView`
 - `MapmyIndiaDirectionsBottomBannerView`
+
+### [MapmyIndiaDirectionsViewControllerDelegates](#MapmyIndiaDirectionsViewControllerDelegates)
+
+It is a protocol class which will be used for callback methods as shown below:
+
+### Call Back Handler
+
+```swift
+/// This meathod will be called when back button is clicked in `TopBannerView`
+1. didRequestForGoBack(for view: MapmyIndiaDirectionsTopBannerView)
+
+```
+
+```swift
+/// The meathod will be called when  add viapoint button will clicked in `TopBannerView`.
+2. didRequestForAddViapoint(_ sender: UIButton,for isEditMode: Bool)
+
+```
+
+```swift
+/// The meathod will be called when  Directions button will clicked in `BottomBannerView`.
+3. didRequestDirections()
+
+```
+
+```swift
+//The meathod will be called when  start button will clicked in `BottomBannerView`.
+4. didRequestForStartNavigation(for index: Int)
+
+```
+
+### [MapmyIndiaDirectionsTopBannerView](#MapmyIndiaDirectionsTopBannerView)
+
+ `MapmyIndiaDirectionsTopBannerView` is type of UIView which show the source, destination and viapoint locations at the top of `MapmyIndiaDirectionsViewController`
+
+This class accepts array of `MapmyIndiaDirectionsLocation` from which it set value of source, destination and viapoint.
+
+
+### [MapmyIndiaDirectionsBottomBannerView](#MapmyIndiaDirectionsBottomBannerView)
+
+ `MapmyIndiaDirectionsBottomBannerView` is class of type UIView, it used for showing the route information i.e ArivalTime, DistanceRemening, TimeRemening.
+
+ To use this class it takes  we need to call a function `updateBottomBanner` which accepts three parameters i.e route, selectedRoute, locationModel.
+
+-  **route:** It  is an array of the Routes which is required to update bottom banner view.
+ - **selectedRoute:** If you have multiple routes then it will give the selected route in `Integer`
+ - **locationModel:** LocationModel is an array of the type  `MapmyIndiaDirectionsLocation`  which is required to manage bottom banner view.
 
 <br/><br/>For any queries and support, please contact: 
 
