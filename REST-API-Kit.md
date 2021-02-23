@@ -19,6 +19,7 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.4.15` | 18 Feb, 2021 |To show/hide authorisation fail overlay view, a property `isHiddenAuthorizationFailOverlay` is added in shared class `MapmyIndiaAccountManager`. In nearby API wrapper, for value of filter a property `logicalOperator` of enum `MapmyIndiaLogicalOperator` type  is added. |
 | `1.4.14` | 08 Jan, 2021 | In Nearby refLocation can be set an eLoc. In Distance Matrix locations can be set either eLoc or comma seperated coordinate(In format longitude, latitude). |
 | `1.4.13` | 03 Dec, 2020 | Xcode 12.2 compatibility. `MapmyIndiaPlaceDetailManager` is renamed to `MapmyIndiaPlaceDetailLegacyManager`. New `MapmyIndiaPlaceDetailManager` created. In request of Nearby `pod` parameter added and in response `hourOfOperation` is added. |
 | `1.4.12` | 26 Nov, 2020 | Bug is fixed where app was crashing while using MapmyIndiaUIWidgets module, in caller of feedback API. Code improved for refreshing access token. |
@@ -328,19 +329,37 @@ To perform nearby search use `MapmyIndiaNearbyAtlasOptions` class to pass keywor
 
 `MMIRegionTypeIdentifier` is used to validate and get result for different countries. Currently five countries are supported including India which are Sri Lanka, India, Bhutan, Bangladesh, Nepal.
 
-Additionally you can also set location and zoom in object of `MapmyIndiaNearbyAtlasOptions`.
+*Additionally you can also set location and zoom in object of `MapmyIndiaNearbyAtlasOptions` location coordinate can be set  in comma seprated format i.e `("latitue", "longitue")` or location can be eLoc (placeId) i.e `("MMI000")`*
+
 
 ### Request Parameters
+1. **refLocation** A location provides the location around which the search will be performed it can be coordinte (latitude, longitude) or eLoc in `String` format.
 
 1.  **page:**  provides number of the page to provide results from.
+
 2.  **sort:**  provides configured sorting operations for the client on cloud. Below are the available sorts:
 		-  dist:asc & dist:desc - will sort data in order of distance from the passed location (default).
 		-  name:asc & name:desc - will sort the data on alphabetically bases.
+
 3.  **radius (integer):**  provides the range of distance to search over (default: 1000, min: 500, max: 10000).
+
+3. **sortBy:** It is used to sort results based on value provided. It can accept object of `MapmyIndiaSortBy` or `MapmyIndiaSortByWithOrder`
+
+3. **searchBy:** It is used to search places based on preference provided. It is of enum type `MMISearchByType`  its value can be either `.importance` or `.distance`
+
+3. **filters:**   On basis of this only specific type of response returned. it is of type `MapmyIndiaNearbySearchFilter` and its  properties are 
+	- filterKey :- 
+	- filterValues :- 
+	- logicalOperator :-
+
 4.  **bounds (x1,y1;x2,y2):**  Allows the developer to send in map bounds to provide a nearby search of the geobounds. where x1,y1 are the latitude and langitude.
+
 5.	**isRichData:** It is of type `Bool`. It allows some additional information to receive in `richInfo` parameter of response.
+
 6.	**shouldExplain:** It is of type `Bool`.
+
 7.	**userName:** It is of type `String`. On basis of value of this some specific results bounded to a user.
+
 8.  **pod**: It takes place type which helps in restricting the results to certain chosen type  
     Below mentioned are the codes for the pod -
     -   Sublocality
@@ -406,10 +425,10 @@ clientId:MapmyIndiaAccountManager.atlasClientId
 clientSecret:MapmyIndiaAccountManager.atlasClientSecret
 grantType:MapmyIndiaAccountManager.atlasGrantType];
 
-MapmyIndiaNearbyAtlasOptions *nearByOptions =
-[[MapmyIndiaNearbyAtlasOptions alloc] initWithQuery:@"Shoes" location:
-[[CLLocation alloc] initWithLatitude:28.543014 longitude:77.242342]
-withRegion:MMIRegionTypeIdentifierDefault];
+NSString *refLocation = @"28.550667, 77.268959";
+
+MapmyIndiaNearbyAtlasOptions *nearByOptions = [[MapmyIndiaNearbyAtlasOptions alloc] initWithQuery:self.searchBar.text location:refLocation withRegion:MMIRegionTypeIdentifierIndia];
+
 [nearByManager getNearBySuggestionsWithOptions:nearByOptions
 completionHandler:^(NSArray<MapmyIndiaAtlasSuggestion *> * _Nullable
 suggestions, NSError * _Nullable error) {
@@ -434,9 +453,43 @@ MapmyIndiaAccountManager.atlasClientId(), clientSecret:
 MapmyIndiaAccountManager.atlasClientSecret(), grantType:
 MapmyIndiaAccountManager.atlasGrantType())
 
-let nearByOptions = MapmyIndiaNearbyAtlasOptions(query: "Shoes",
-location: CLLocation(latitude: 28.543014, longitude: 77.242342),
-withRegion: .india)
+ var refLocations: String!	
+ refLocations = "28.543014, 77.242342" 
+ let filter = MapmyIndiaNearbyKeyValueFilter(filterKey: "brandId", filterValues: ["B420","B316"])
+ let sortBy = MapmyIndiaSortByDistanceWithOrder(orderBy: .ascending)
+ //or
+ // let sortBy = MapmyIndiaSortBy(sortBy: .distance)
+ let nearByOptions = MapmyIndiaNearbyAtlasOptions(query:"EV Charging" , location: refLocations, withRegion: .india)
+nearByOptions.filters = [filter]
+nearByOptions.sortBy = sortBy
+nearByOptions.searchBy = .importance
+nearByManager.getNearBySuggestions(nearByOptions) { (suggestions,
+error) in
+		if let error = error {
+			NSLog("%@", error)
+		} else if let suggestions = suggestions, !suggestions.isEmpty {
+			print("Near by: \(suggestions[0].latitude ?? 0),\
+			(suggestions[0].longitude ?? 0)")
+			self.resultsLabel.text = suggestions[0].placeAddress
+		} else {
+			self.resultsLabel.text = "No results"
+		}
+	}
+```
+
+ ### [NearBy using Eloc](#NearBy-using-Eloc)
+ *Code snipet for getting nearby location using eLocs is below.*
+
+ ```swift
+let nearByManager = MapmyIndiaNearByManager.shared
+//Or
+let nearByManager = MapmyIndiaNearByManager(restKey:
+MapmyIndiaAccountManager.restAPIKey(), clientId:
+MapmyIndiaAccountManager.atlasClientId(), clientSecret:
+MapmyIndiaAccountManager.atlasClientSecret(), grantType:
+MapmyIndiaAccountManager.atlasGrantType())
+let nearByOptions = MapmyIndiaNearbyAtlasOptions(query:"Shoes" , location: "MMI000", withRegion: .india)
+
 nearByManager.getNearBySuggestions(nearByOptions) { (suggestions,
 error) in
 		if let error = error {
@@ -680,8 +733,9 @@ Use `Directions` to get route between locations. You can use it either by creati
 
 To perform this operation use object of `RouteOptions` class as request to pass source location and destination locations and other parameters.
 
-To use **Route with traffic based ETA** feature, use `profileIdentifier` parameter of object of ‘**RouteOptions**’ and set its value to `automobileWithTraffic` to get route with durations(inclusive of traffic). Parameter `profileIdentifier` is described below:
-- `profileIdentifier`: It is instance of enum `DirectionsProfileIdentifier` which can accept values `automobile`, `automobileWithTraffic`. By default its value is `automobile`.
+To use **Route with traffic based ETA** feature, to get duration inclusive of traffic for a distance between locations use parameter resourceIdentifier as described below:
+
+- `resourceIdentifier`: This property should be set to `MapmyIndiaDistanceMatrixResourceIdentifierDefault`, `MapmyIndiaDistanceMatrixResourceIdentifierETA` or `MapmyIndiaDistanceMatrixResourceIdentifierTraffic`. The default value of this property is `MapmyIndiaDistanceMatrixResourceIdentifierDefault`.
 
 ### Request Parameters
 

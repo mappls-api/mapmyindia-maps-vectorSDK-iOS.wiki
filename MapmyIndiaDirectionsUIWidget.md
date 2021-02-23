@@ -40,7 +40,8 @@ Below are list of dependcies which are required to run this SDK:
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
-| `0.0.3` | 28 jan, 2021 | Added support for xcode 12.2 and eLoc Strategy. |
+| `0.0.4` | 11 Feb, 2021 | Added current location button and UI improvements. And added some new properties |
+| `0.0.3` | 28 Jan, 2021 | Added support for xcode 12.2 and eLoc Strategy. |
 | `0.0.2` | 26 Oct, 2020 | Initial version. |
 
 ## [Usage](#Usage)
@@ -99,6 +100,26 @@ By default, no attribute options are specified.
 The default value of this property is `true`.
 
 
+##### [autocompleteViewController](autocompleteViewController)
+MapmyIndiaAutocompleteViewController provides an interface that displays a table of autocomplete predictions that updates as the user enters text. Place selections made by the user are returned to the app via the `MapmyIndiaAutocompleteViewControllerResultsDelegate`.
+
+
+##### [autocompleteAttributionSetting](autocompleteAttributionSetting)
+AutocompleteAttributionSetting allow to change the appearance of the logo in `MapmyIndiaAutocompleteViewController`
+
+##### [autocompleteFilter](autocompleteFilter)
+This property represents a set of restrictions that may be applied to autocomplete requests. This allows customization of autocomplete suggestions to only those places that are of interest.
+
+##### [routeShapeResolution](routeShapeResolution)
+ A `routeShapeResolution` indicates the level of detail in a route’s shape, or whether the shape is present at all its default value is `.full`
+
+##### [includesSteps](includesSteps)
+A Boolean value indicating whether `MBRouteStep` objects should be included in the response. its default value is `true`.
+
+##### [isShowStartNavigation](isShowStartNavigation)
+To show the Start Navigation button if the origin is current location.
+<br><br>
+
 
 `MapmyIndiaDirectionsViewController` is created using several UI components whose appearance can be changed according to user requirements. Some of them are listed as below:
 
@@ -131,7 +152,7 @@ It is a protocol class which will be used for callback methods as shown below:
 
 ```swift
 //The meathod will be called when  start button will clicked in `BottomBannerView`.
-4. didRequestForStartNavigation(for index: Int)
+4. didRequestForStartNavigation(for routes: [Route], locations: [MapmyIndiaDirectionsLocation], selectedRouteIndex: Int, error: NSError)
 
 ```
 

@@ -62,6 +62,8 @@ On running `pod install` command it will automatically download and setup `Mapmy
 
 ## [Autocomplete](#Autocomplete)
 
+<img src = "https://mmi-api-team.s3.amazonaws.com/moveSDK/ios/resources/MapmyIndiaUIWidgets/Autocomplete/defaultAutocompleteVC.gif" width = "300" style="margin-left: 50px;" />
+
 The autocomplete service in the SDK for iOS returns place predictions in response to user search queries. As the user types, the autocomplete service returns suggestions for places such as businesses, addresses and points of interest.
 
 You can add autocomplete to your app in the following ways:
@@ -415,6 +417,9 @@ Currently supported countries are Sri-Lanka, India, Bhutan, Bangladesh, Nepal. D
 
 ## [Place Picker View](#Place-Picker-View)
 
+<img src="https://mmi-api-team.s3.amazonaws.com/moveSDK/ios/resources/MapmyIndiaUIWidgets/PlacePicker/place%20picker.gif" width = "300"  style="margin-left: 50px;" /><br><br>
+
+
 The Place Picker View is a UIView component that allows a user to pick a Place using an interactive map.
 
 Users can select a location which from center of map after succesfully reverse geocoding that location.
@@ -605,6 +610,9 @@ placePickerView.mapView.setCenter(CLLocationCoordinate2DMake(28.612936, 77.22954
 ### [MapmyIndiaAttributionsSettings](#MapmyIndiaAttributionsSettings)
 
 A class `MapmyIndiaAttributionsSettings` is exist which represents a set of settings that can be applied to autocomplete to control appearance (Content Length, Size, Horizontal Content Alignment and Vertical Placement) of attribution. Appearance of attribution on can be controlled by different properties of `MapmyIndiaAttributionsSettings`.
+
+<img src="https://mmi-api-team.s3.amazonaws.com/moveSDK/ios/resources/MapmyIndiaUIWidgets/Autocomplete/attributionHorizontalContentAlignment.gif" width = "300"  style="margin-left: 30px; margin-right: 30px" align = "right" /><br>
+
 
 #### Parameters:
 
