@@ -347,10 +347,11 @@ To perform nearby search use `MapmyIndiaNearbyAtlasOptions` class to pass keywor
 
 3. **searchBy:** It is used to search places based on preference provided. It is of enum type `MMISearchByType`  its value can be either `.importance` or `.distance`
 
-3. **filters:**   On basis of this only specific type of response returned. it is of type `MapmyIndiaNearbySearchFilter` and its  properties are 
-	- filterKey :- 
-	- filterValues :- 
-	- logicalOperator :-
+3. **filters:**   On basis of this only specific type of response returned. it can of type `MapmyIndiaNearbySearchFilter`.
+MapmyIndiaNearbySearchFilter have following properties.
+	- filterKey :- It takes  value for `key`  to filter result.
+	- filterValues :- It takes an array of different query values.
+	- logicalOperator :- `logicalOperator` of enum `MapmyIndiaLogicalOperator`  its default value is `and`.
 
 4.  **bounds (x1,y1;x2,y2):**  Allows the developer to send in map bounds to provide a nearby search of the geobounds. where x1,y1 are the latitude and langitude.
 
