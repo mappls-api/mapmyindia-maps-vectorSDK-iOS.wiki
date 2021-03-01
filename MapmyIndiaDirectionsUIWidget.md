@@ -40,7 +40,7 @@ Below are list of dependcies which are required to run this SDK:
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
-| `0.0.4` | 11 Feb, 2021 | Added current location button and UI improvements. And added some new properties |
+| `0.0.4` | 01 March, 2021 | Added current location button and UI improvements. And added some new properties |
 | `0.0.3` | 28 Jan, 2021 | Added support for xcode 12.2 and eLoc Strategy. |
 | `0.0.2` | 26 Oct, 2020 | Initial version. |
 
