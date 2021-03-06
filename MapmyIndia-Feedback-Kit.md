@@ -14,6 +14,7 @@ If you don’t want to implement own logic and use sample from MapmyIndia Jump t
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.0.3` | 25 Feb Dec, 2021 | improvments |
 | `1.0.2` | 10 Dec, 2020 | Xcode 12.2 compatibility. |
 | `1.0.1` | 14 Oct, 2020 | Xcode 12 compatibility. |
 | `1.0.0` | 05 June, 2020 | Initial release through CocoaPods. |
@@ -52,27 +53,31 @@ Steps to add feedback module into application project:
 ## [Get Report Categories](#Get-Report-Categories)
 
 Categories for reporting can be fetched using getReportCategories method of MapmyIndiaFeedbackKit class by using shared instance.
-In response you will receive an error or an array of MapmyIndiaReportCategories. Yo will find below useful properties in reportCategories object :
+In response you will receive an error or an array of MapmyIndiaReportCategories. Yo will find below useful properties in reportCategories object which is an array of  `ParentCategories`:
 
-- reportId: Unique Identifier.
-- reportName: The name of category to display .
-- parentId: Parent Id for report category.
-- created: Timestamp .
+- *ParentCategories*
+
+- *ChildCategories*
+
+- *SubChildCategories*
 
 ##### Swift
 
 ```swift
-MapmyIndiaFeedbackKit.shared.getReportCategories { (reportCategories, error) in
+MapmyIndiaFeedbackKit.shared.getReportCategories { (reportCategories, error)  in
     if let error = error {
         print(error.localizedDescription)
+        self.dismiss(animated: true, completion: nil)
     } else {
-        let categories = reportCategories ?? [MapmyIndiaReportCategories]()
+        let categories = reportCategories ?? [ParentCategories]()
         if categories.count > 0 {
-            print(categories)
+            self.allReportCategories = categories
+            print(self.allReportCategories.first?.id)
+            self.currentStep = 1
         } else {
             print("No report categories found")
+            self.dismiss(animated: true, completion: nil)
         }
-    }
 }
 ```
 
@@ -82,17 +87,50 @@ To submit feedback on MapmyIndia server you can use `saveUserData` function of `
 
 `saveUserData` function will accept an object of `MapmyIndiaSaveUserDataOptions` class.
 
-To create instance of MapmyIndiaSaveUserDataOptions user must provide coordinate, parent category, child category, feedback text and Module Id(Optional)
+To create instance of MapmyIndiaSaveUserDataOptions user provide following parameters.
 
-In response of submit feedback either you will receive an error or an result object of type MapmyIndiaUserDataInfo. You will find below useful properties in result object :
+### [Mandatory Parameters](#Mandatory-Parameters)
+1. location(String) : It can be either eLoc (The 6-digit alphanumeric code for any location) or coordinate (latitude, longitude) in `string` format.
+1. parentCategory(Integer) : Parent category of the report. 
+1. childCategory (Integer) : Child category of the report. 
 
-- dataCount: Count in how much list it exists.
-- name: The name of item.
-- exist: Integer value which tells is result exist on server.
-- id: Unique Identifier.
-- listId: Id of list in which it exists.
-- time: Timestamp.
-- url: URL for reported item
+### [Optional Parameters](#Optional-Parameters)
+1. placeName(string) : Name of the place where the event is taking place. It should be derived on the basis of eloc and coordinates.
+2. desription(String) : A description about your event. Min length 10 characters and Max length 250 characters.
+3. subChildCategory(Integer)(Internal) : Sub Child category of the report. 
+4. flag(Integer) : If navroute is active then 1 else 0. 
+5. speed(Integer) : User's speed in kilometers. 
+6. alt(Integer) : Altitude of the user’s location, in meters. 
+7. quality(Integer) : Quality of user's location. 
+8. bearing(Integer) : Bearing of the user’s location, in degrees. 
+9. accuracy(Integer) : Accuracy of user's location. 
+10. utc(Long) : Date time in unix timestamp format. 
+11. expiry(Long) : Date time in unix timestamp format to set expiry for the report. 
+12. zeroId(String) : to be used only incase of NAVIMAPS . 
+13. pushEvent(Boolean)(internal) : to be used only when traffic events are to be pushed back to the traffic event editor. Allowed values: a) true 
+b) false 
+14. appVersion(String) : Version of the app 
+15. osVersionoptional(String) : Version of the os 
+16. deviceName(String) : Name of the device 
+
+
+
+##### Swift
+
+```swift
+let saveOptions = MapmyIndiaSaveUserDataOptions(location: "MMI000", parentCategory: parentCategory.id ?? 0, childCategory: childCategory.id ?? 0, description: "This is descriptions", subChildCategory: self.selectedSubChildCategories?.id, accuracy: 3)
+
+MapmyIndiaSaveUserDataAPIManager.shared.saveUserData(saveOptions, { (isSucess, error) in
+
+    if let error = error {
+        print(error.localizedDescription)
+    } else if isSucess {
+        print("feedback submited successfully")
+        self.dismiss(animated: true, completion: nil)
+    } else {
+        print("No results")
+    }
+})
 
 ##### Swift
 
