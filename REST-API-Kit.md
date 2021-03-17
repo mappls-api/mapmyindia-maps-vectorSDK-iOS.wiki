@@ -353,6 +353,11 @@ MapmyIndiaNearbySearchFilter have following properties.
 	- filterValues :- It takes an array of different query values.
 	- logicalOperator :- `logicalOperator` of enum `MapmyIndiaLogicalOperator`  its default value is `and`.
 
+
+	``` swift 
+	let filter = MapmyIndiaNearbyKeyValueFilter(filterKey: "brandId", filterValues: [String,String])
+	```
+
 4.  **bounds (x1,y1;x2,y2):**  Allows the developer to send in map bounds to provide a nearby search of the geobounds. where x1,y1 are the latitude and langitude.
 
 5.	**isRichData:** It is of type `Bool`. It allows some additional information to receive in `richInfo` parameter of response.
@@ -456,7 +461,7 @@ MapmyIndiaAccountManager.atlasGrantType())
 
  var refLocations: String!	
  refLocations = "28.543014, 77.242342" 
- let filter = MapmyIndiaNearbyKeyValueFilter(filterKey: "brandId", filterValues: ["B420","B316"])
+ let filter = MapmyIndiaNearbyKeyValueFilter(filterKey: "brandId", filterValues: [String,String])
  let sortBy = MapmyIndiaSortByDistanceWithOrder(orderBy: .ascending)
  //or
  // let sortBy = MapmyIndiaSortBy(sortBy: .distance)
