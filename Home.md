@@ -331,6 +331,19 @@ This method is called during the initialization of the map view and after any su
 optional func mapView(_ mapView: MGLMapView, didFinishLoading style: MGLStyle)
 ```
 
+
+### [SDK Error Codes](#SDK-Error-Codes)
+
+Map will fail with following error codes
+
+- MAPS_SDK_KEY_MISSING=1; //when map sdk key is not passed
+- REST_API_KEY_MISSING=2; //when rest api key is not passed
+- ATLAS_CLIENT_ID_MISSING=3; //when atlas client id is not passed
+- ATLAS_CLIENT_SECRET_MISSING=4; //when atlas client secret is not passed
+- ATLAS_GRANT_TYPE_MISSING=5; //* //when atlas grant type is not passed
+- AUTHENTICATION_FAILED=7; //when map fails to authenticate itself with MapmyIndia server
+- UNKNOWN=8; // when map loading failed due to unknown error
+
 ### [Tracking User Location Events](#Tracking-User-Location-Events)
 
 ```
