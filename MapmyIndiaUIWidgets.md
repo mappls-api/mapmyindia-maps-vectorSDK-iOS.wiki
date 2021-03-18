@@ -417,8 +417,9 @@ Currently supported countries are Sri-Lanka, India, Bhutan, Bangladesh, Nepal. D
 
 ## [Place Picker View](#Place-Picker-View)
 
-<img src="https://mmi-api-team.s3.amazonaws.com/moveSDK/ios/resources/MapmyIndiaUIWidgets/PlacePicker/placepicker.gif" width = "300"  style="margin-left: 50px;" /><br><br>
+<!-- <img src="https://mmi-api-team.s3.amazonaws.com/moveSDK/ios/resources/MapmyIndiaUIWidgets/PlacePicker/placepicker.gif" width = "300"  style="margin-left: 50px;" /><br><br> -->
 
+<img src="https://mmi-api-team.s3.amazonaws.com/moveSDK/ios/resources/MapmyIndiaUIWidgets/PlacePicker/placepicker.gif" width = "300"  style="margin-left: 30px; margin-right: 30px" align = "right" /><br>
 
 The Place Picker View is a UIView component that allows a user to pick a Place using an interactive map.
 
