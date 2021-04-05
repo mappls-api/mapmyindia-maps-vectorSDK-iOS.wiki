@@ -47,6 +47,7 @@ On running `pod install` command it will automatically download and setup `Mapmy
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `0.3.7` | 12 March, 2021 | Fixed a crash while launching in ipad.|
 | `0.3.6` | 08 Jan, 2021 | Feature of configuring appearance of attribution on Autocomplete is added. In PlacePicker on autocomplete, marker's location will set based on autocomplete and reverse geocoding will not be done. |
 | `0.3.5` | 03 Dec, 2020 | Xcode 12.2 compatibility. In PlacePicker control on searching a place, map will be centered on basis of eLoc based on updated version 5.7.15 of map SDK. |
 | `0.3.4` | 07 Nov, 2020 | Fixed an issue where search bar does not shows on presenting `MapmyIndiaAutocompleteViewController`. |
