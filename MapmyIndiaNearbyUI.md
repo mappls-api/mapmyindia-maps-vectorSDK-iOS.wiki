@@ -63,7 +63,7 @@ let nearbyUI = MapmyIndiaNearbyCategoriesViewController()
 self.navigationController?.pushViewController(nearbyUI, animated: false)
 ```
 Thats all' you are now ready with the MapmyIndiaNearbyUI plugin within your app.
-
+![](https://mmi-api-team.s3.amazonaws.com/moveSDK/ios/resources/MapmyIndiaNearbyUI/MapmyIndiaNearbyUI.gif)
 ### [MapmyIndiaNearbyCategoriesViewControllerDelegate](#MapmyIndiaNearbyCategoriesViewControllerDelegate)
 
 It is a protocol class that will be used for callback methods as shown below:
