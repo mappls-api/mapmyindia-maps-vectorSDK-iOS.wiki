@@ -4,7 +4,7 @@
 
 ## [Introduction](#Introduction)
 
-The MapmyIndiaNearbyUI makes it easy to integrate plugin/widget with your iOS application. The Nearby Search plugin  provided as a means to enable radially search for Nearby Places on MapmyIndia Maps.
+The MapmyIndiaNearbyUI makes it easy to integrate a plugin/widget with your iOS application. The Nearby Search plugin  provided as a means to enable radially search for Nearby Places on MapmyIndia Maps.
 
 The plugin offers the following basic functionalities:
 
@@ -20,7 +20,7 @@ The plugin offers the following basic functionalities:
 ## Step 1 :-  [Installation](#Installation)
 
 
-This plugin can be installed using CocoaPods. It is available with name `MapmyIndiaNearbyUI`.
+This plugin can be installed using CocoaPods. It is available with the name `MapmyIndiaNearbyUI`.
 
 ### [Using CocoaPods](#Using-CocoaPods)
 
@@ -36,7 +36,7 @@ Run `pod repo update && pod install` and open the resulting Xcode workspace.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
-| `0.1.0` | 5 Apr, 2021 | Initial version release with a NearbyUI widget.|
+| `0.1.0` | 5 Apr 2021 | Initial version release with a NearbyUI widget.|
 
 <br>
 
@@ -62,23 +62,23 @@ Below are list of dependcies which are required to run this SDK:
 let nearbyUI = MapmyIndiaNearbyCategoriesViewController()
 self.navigationController?.pushViewController(nearbyUI, animated: false)
 ```
-Thats all' you are now ready with the MapmyIndiaNearbyUI plugin with in your app.
+Thats all' you are now ready with the MapmyIndiaNearbyUI plugin within your app.
 
 ### [MapmyIndiaNearbyCategoriesViewControllerDelegate](#MapmyIndiaNearbyCategoriesViewControllerDelegate)
 
-It is a protocol class which will be used for callback methods as shown below:
+It is a protocol class that will be used for callback methods as shown below:
 
 
 ### Call Back Handler
 ``` swift
-    /// A delegate meathod which will be called when nearby icon is taped on map . It will return nearby response for the taped icon.
+    /// A delegate method will be called when the nearby icon is taped on the map. It will return a nearby response for the taped icon.
     /// - Parameter place: A concrete subclass of `MapmyIndiaSuggestion` to represent suggestedLocations object in results of  requests.
    
     func didSelectNearbyIcon(place: MapmyIndiaAtlasSuggestion)
  ```
 
  ``` swift
-    /// A delegate meathod which will be called when nearby result in ListView is taped . It will return nearby response for the taped item.
+    /// A delegate method will be called when the nearby result in ListView is taped. It will return a nearby response for the taped item.
     /// - Parameter place: A concrete subclass of `MapmyIndiaSuggestion` to represent suggestedLocations object in results of  requests.
    
     func didSelectNearbySuggestionFromTable(place: MapmyIndiaAtlasSuggestion)
