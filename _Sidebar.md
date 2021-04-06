@@ -64,6 +64,14 @@
 	- [Usage](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaDirectionsUIWidget#Usage)
 		- [MapmyIndiaDirectionsViewController](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaDirectionsUIWidget#MapmyIndiaDirectionsViewController)
 
+- [MapmyIndia Nearby UI](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaMapmyIndiaNearbyUI)
+
+	- [Introduction](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaMapmyIndiaNearbyUI#Introduction)
+	- [Installation](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaMapmyIndiaNearbyUI#Installation)
+		- [Version History](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaMapmyIndiaNearbyUI#Version-History)
+	- [Launching with default configuration](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaMapmyIndiaNearbyUI#Launching-with-default-configuration)
+	- [MapmyIndiaNearbyCategoriesViewControllerDelegate](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaMapmyIndiaNearbyUI#MapmyIndiaNearbyCategoriesViewControllerDelegate)
+
 - [ELocation Strategy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaMaps-E-Location-Strategy)
 
 - [Troubleshooting](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/Troubleshooting)
