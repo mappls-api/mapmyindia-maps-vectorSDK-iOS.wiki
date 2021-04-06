@@ -103,6 +103,4 @@ It is a protocol class that will be used for callback methods as shown below:
     func didRequestNearbyResult(result : NearbyResult?, error: NSError?)
  ```
 
- ### [Need more information](#Need-more-information??) 
-
 For advance options [click here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaNearbyUIDetails)
