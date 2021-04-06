@@ -74,59 +74,41 @@ It contains following properties.
     
 - *titleFont:* It is the property of type `UIFont` used for setting the title font of title 
     
- 
  - *navigationImage:-* It is the property of type `UIImage` used for setting the image in navigationImageView
 
- 
  - *nextButtonTitle:* It is the property of type `String` used for set the Next button title
     
- 
  - *nextButtonTextFont:* It is the property of type `UIFont` used for set the Next button title  font
     
- 
  - *nextButtonTextColor:* It is the property of type `UIColor` used for set the Next button title  color
     
- 
  - *nextButtonBorderColor:* It is the property of type `UIColor` used for set the Next button border  color
     
- 
  - *nextButtonBorderWidth:* It is the property of type `CGFloat` used for set the Next button border  width
-    
  
  - *nextButtonCornerRadius:* It is the property of type `CGFloat` used for set the Next button corner radius
-    
  
  - *nextButtonBackgroundColor:* It is the property of type `UIColor` used for set the Next button background color
-    
  
  - *locationDetailsViewBackground:* It is the property of type `UIColor` used for set the locationDetailsView background color
-    
  
  - *locationDetailsViewCornerRadius:* It is the property of type `CGFloat` used for set the locationDetailsView corner radius 
     
- 
  - *locationDetailsViewShadowColor*: It is the property of type `UIColor` used for set the locationDetailsView shadow color 
  
  - *locationDetailsViewShadowOpacity:* It is the property of type `Float` used for set the locationDetailsView shadow opacity 
     
- 
  - *locationDetailsViewShadowOffset:* It is the property of type `CGSize` used for set the locationDetailsView shadow offset 
     
- 
  - *locationDetailsViewShadowRadius:* It is the property of type `CGFloat` used for set the locationDetailsView shadow radius 
     
- 
  - *locationDetailsInfoLabelText*: It is the property of type `String` used for set the locationDetailsInfoLabel text 
     
- 
  - *locationDetailsInfoLabelTextColor:* It is the property of type `UIColor` used for set the locationDetailsInfoLabel text   color
     
- 
  - *locationDetailsInfoLabelTextFont*: It is the property of type `UIFont` used for set the locationDetailsInfoLabel text  font
     
- 
  - *locationDetailsFormatedAddressLabelTextColor:* It is the property of type `UIColor` used for set the locationDetailsFormatedAddressLabel text color
-    
  
  - *locationDetailsFormatedAddressLabelTextFont:* It is the property of type `UIFont` used for set the locationDetailsFormatedAddressLabel text font.
 
@@ -158,46 +140,56 @@ Its contains following properies
 
 - *refLocationIcon:* An Icon image of type `UIImage` for the refLocation set by user which will be in the center of the map.
 
-- *refLocationCircleColor:* A property for filling color in circle.
+- *refLocationCircleColor:* A property for filling color in circle.  of type `UIColor`
+
 - *circleAlpha:*
-- *paginationNextButtonImage:* A property  for paginationContainerViewBackground color
 
-- *paginationNextButtonbackgroundcolor:* A property  for pagination previous button image 
+- *paginationNextButtonImage:* A property  for pagination next button image  of type `UIImage`
 
-- *nearbyFilterViewContainerBackgroundColor:* A property  for pagination previous button background 
+- *paginationNextButtonbackgroundcolor:* A property  for pagination next button background of type `UIColor`
 
-- *nearbyFilterCellBorderWidth:* A property for pagination next button image
+- *paginationContainerViewBackgroundColor:* A property  for paginationContainerViewBackground color of type `UIColor`.
 
-- *nearbyFilterCellBorderColor:*  A property  for pagination next button background
+- *paginationPreviousButtonImage:* A property  for pagination previous button image  of type `UIImage`.
 
-- *nearbyFilterCellCornerRadius:* A property  for FilterViewContainer background color
+- *paginationPreviousButtonbackgroundcolor:* A property  for pagination previous button background of type `UIColor`.
 
-- *segmentedControlSelectedSegmentIndex:* A property  for nearbyFilterCell border width 
+- *nearbyFilterViewContainerBackgroundColor:* A property  for FilterViewContainer background color of type `UIColor`
 
-- *segmentedControlBackgroundColor:* A property  for nearbyFilterCell border color
+- *nearbyFilterCellBorderWidth:*  A property  for nearbyFilterCell border width  of type `CGFloat`
 
-- *segmentedControlBorderColor:* A property  for nearbyFilterCell corner radius
+- *nearbyFilterCellBorderColor:*  A property  for nearbyFilterCell border color  of type `UIColor`
 
-- *segmentedControlBorderWidth:* A property  for nearbySegmentedViewContainer background color
+- *nearbyFilterCellCornerRadius:* A property  for nearbyFilterCell corner radius   of type `CGFloat`
 
-- *segmentedControlSelectedSegmentTintColor:* A property  for segmentedControl SelectedSegmentIndex i.e which index should be selcted while opening the class 
+- *nearbySegmentedViewContainerBackgroundColor:* A property  for nearbySegmentedViewContainer background color of type `UIColor`.
 
-- *segmentedControlUnselectedforegroundColor:* A property  for segmentedControl background color
+- *segmentedControlSelectedSegmentIndex:* A property  for segmentedControl SelectedSegmentIndex i.e which index should be selcted while opening the class `MapmyIndiaNearbyMapsViewController`
 
-- *segmentedControlSelectedforegroundColor:* A property  for segmentedControl border color
+- *segmentedControlBackgroundColor:* A property  for segmentedControl background color of type `UIColor`
 
-- *segmentedControltTextFont:* A property  for segmentedControl border width 
+- *segmentedControlBorderColor:* A property  for segmentedControl border color of type `UIColor`
 
-- *tableCellBackgroundColor:* A property  for segmentedControl SelectedSegmentTintColor
+- *segmentedControlBorderWidth:*A property  for segmentedControl border width  of type `CGFloat`
 
-- *tableCellSeparatorColor:* A property  for segmentedControl unselected segment text color
-- *placeNameTextColor:*
-- *placeAddressTextColor:*
-- *distanceTextColor:*
-- *paginationContainerViewBackgroundColor:*
-- *paginationPreviousButtonImage:*
-- *paginationPreviousButtonbackgroundcolor:*
-- *nearbySegmentedViewContainerBackgroundColor:*
+- *segmentedControlSelectedSegmentTintColor:* A property  for segmentedControl SelectedSegmentTintColor i.e which index should be selcted while opening the class   of type `UIColor`
+
+- *segmentedControlUnselectedforegroundColor:* A property  for segmentedControl unselected segment text color of type `UIColor`
+
+- *segmentedControlSelectedforegroundColor:* A property  for segmentedControl selected segment text color  of type `UIColor`
+
+- *segmentedControltTextFont:*  A property  for segmentedControl  segment text font  of type `UIFont`
+
+- *tableCellBackgroundColor:* A property  for segmentedControl SelectedSegmentTintColor   of type `UIColor`
+
+- *tableCellSeparatorColor:* A property  for segmentedControl unselected segment text color of type `UIColor`
+
+- *placeNameTextColor:* The color of result name text in nearby  results of type `UIColor`
+
+- *placeAddressTextColor:* The color result address in nearby  results of type `UIColor`
+
+- *distanceTextColor:* The color of the distance in nearby results of type `UIColor`.
+
 
 ### [MapmyIndiaNearbyFilterConfiguration](#MapmyIndiaNearbyFilterConfiguration)
 

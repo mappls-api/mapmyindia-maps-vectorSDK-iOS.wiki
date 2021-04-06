@@ -96,7 +96,7 @@ It is a protocol class which will be used for callback methods as shown below:
 
  ``` swift   
     /// A delegate which will give the result of nearby for the given refLocation.
-    /// - Parameters:ßß
+    /// - Parameters:
     ///   - result: It is the result of nearby api which is of type `NearbyResult`
     ///   - error: It is a error of type `NSError`. This will show error if  nearby api will be failed.
 
@@ -105,4 +105,4 @@ It is a protocol class which will be used for callback methods as shown below:
 
  ### [Need more information](#Need-more-information??) 
 
-For advance options [click here](#https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/#MapmyIndiaNearbyUIDetails)
+For advance options [click here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaNearbyUIDetails)
