@@ -2,7 +2,7 @@
 
 # MapmyIndiaNearbyUI for iOS
 
-For installation / basic information  [click here](#)
+For installation / basic information  [click here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaNearbyUI)
 
 ## [Optional Configurations](#Optional-Configurations)
 
