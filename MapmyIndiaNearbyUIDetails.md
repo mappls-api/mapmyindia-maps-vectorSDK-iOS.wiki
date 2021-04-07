@@ -1,36 +1,10 @@
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
-# MapmyIndiaNearbyUI for iOS
+# MapmyIndia Nearby Search Widget - Advanced Details for iOS
 
 For installation / basic information  [click here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaNearbyUI)
 
 ## [Optional Configurations](#Optional-Configurations)
-
-#### [Property of MapmyIndiaNearbyCategoriesViewController](#Property-of-MapmyIndiaNearbyCategoriesViewController)
-
- - **mapmyIndiaNearbyCategories:** - An array of an object of type `MapmyIndiaNearbyCategories` which will help to make your own custom categories to show on `MapmyIndiaNearbyCategoriesViewController`.
-
-It can be used as follows.
-``` swift
-    var  mapmyIndiaNearbyCategories = [MapmyIndiaNearbyCategories]()
-
-    let  selectedImage = UIImage(named: "placePickerMarker")?.withRenderingMode(.alwaysTemplate)
-    let categoriesImage = UIImage(named: "Coffee")
-
-    let coffeeCategory = MapmyIndiaNearbyCategories(title: "Coffee", selectedBackgroundColor: selectedColor, unselectedBackgroundColor: .white, selectedImage: selectedImage ?? UIImage(), unselectedImage: selectedImage ?? UIImage(), unselectedTextColor: .black, selectedTextColor: .white, isSelected: true, categoryKeywords: ["FODCOF"], mapNearbyCategoryIcon: categoriesImage)
-
-    mapmyIndiaNearbyCategories.append(coffeeCategory)
-
-    nearbyUI.mapmyIndiaNearbyCategories = mapmyIndiaNearbyCategories
-
-```
-
- - **mapmyIndiaNearbyCategoryConfiguration:-** A object of type `MapmyIndiaNearbyCategoryConfiguration` which will be required to set the UI Configuration of `MapmyIndiaNearbyCategoriesViewController` 
-
- - **mapmyIndiaNearbyConfiguration:-** A object of type [MapmyIndiaNearbyConfiguration](#MapmyIndiaNearbyConfiguration) which will be required in `MapmyIndiaNearbyMapViewController` to  configure the UI components and nearby request parametes.
- 
-
-- **delegate:-** A delegate object of type `MapmyIndiaNearbyCategoriesViewControllerDelegate` to provide different callbacks as per different actions of MapmyIndiaNearbyUI.
 
 #### [MapmyIndiaNearbyCategories](#MapmyIndiaNearbyCategories)
 
