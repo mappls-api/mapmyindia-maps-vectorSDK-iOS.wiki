@@ -1,26 +1,29 @@
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
-# MapmyIndiaNearbyUI for iOS
+# MapmyIndia Nearby Search Widget for iOS
 
 ## [Introduction](#Introduction)
 
-The MapmyIndiaNearbyUI makes it easy to integrate a plugin/widget with your iOS application. The Nearby Search plugin  provided as a means to enable radially search for Nearby Places on MapmyIndia Maps.
+The MapmyIndiaNearbyUI makes it easy to integrate a widget with your iOS application. The Nearby Search widget provided as a means to enable radially search for Nearby Places on MapmyIndia Maps.
 
-The plugin offers the following basic functionalities:
+The widget offers the following basic functionalities:
 
 - Ability to search for nearby places directly with MapmyIndia Maps visual interface.
 
 - A single method to initiate nearby search across all categories of places available on MapmyIndia.
 
-- Ability to get information from MapmyIndia Place Search plugin through a callback
+- Ability to get information from MapmyIndia Nearby Search widget through a callback.
 
+## [Widget Preview](#Widget)
+
+![](https://mmi-api-team.s3.amazonaws.com/moveSDK/ios/resources/MapmyIndiaNearbyUI/MapmyIndiaNearbyUI.gif)
 
 <br> This can be done by following simple steps.
 
 ## Step 1 :-  [Installation](#Installation)
 
 
-This plugin can be installed using CocoaPods. It is available with the name `MapmyIndiaNearbyUI`.
+This widget can be installed using CocoaPods. It is available with the name `MapmyIndiaNearbyUI`.
 
 ### [Using CocoaPods](#Using-CocoaPods)
 
@@ -32,19 +35,13 @@ pod 'MapmyIndiaNearbyUI', '0.1.0'
 
 Run `pod repo update && pod install` and open the resulting Xcode workspace.
 
-### [Version History](#Version-History)
-
-| Version | Dated | Description |
-| :---- | :---- | :---- |
-| `0.1.0` | 5 Apr 2021 | Initial version release with a NearbyUI widget.|
-
 <br>
 
 #### [Dependencies](#Dependencies)
 
 This library depends upon several MapmyIndia's own libraries. All dependent libraries will be automatically installed using CocoaPods.
 
-Below are list of dependcies which are required to run this SDK:
+Below are list of dependencies which are required to run this SDK:
 
 - [MapmyIndiaAPIKit](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit)
 - [MapmyIndiaMaps](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki)
@@ -62,14 +59,51 @@ Below are list of dependcies which are required to run this SDK:
 let nearbyUI = MapmyIndiaNearbyCategoriesViewController()
 self.navigationController?.pushViewController(nearbyUI, animated: false)
 ```
-Thats all' you are now ready with the MapmyIndiaNearbyUI plugin within your app.
-![](https://mmi-api-team.s3.amazonaws.com/moveSDK/ios/resources/MapmyIndiaNearbyUI/MapmyIndiaNearbyUI.gif)
+Thats all ! you are now ready with the MapmyIndiaNearbyUI widget within your app.
+
+To enhance further and making UI as per your own requirements, refer to the section below:
+
+#### [Property of MapmyIndiaNearbyCategoriesViewController](#Property-of-MapmyIndiaNearbyCategoriesViewController)
+
+ - **mapmyIndiaNearbyCategories:** - An array of an object of type `MapmyIndiaNearbyCategories` which will help to make your own custom categories to show on `MapmyIndiaNearbyCategoriesViewController`.
+
+It can be used as follows.
+``` swift
+    var  mapmyIndiaNearbyCategories = [MapmyIndiaNearbyCategories]()
+
+    let  selectedImage = UIImage(named: "placePickerMarker")?.withRenderingMode(.alwaysTemplate)
+    let categoriesImage = UIImage(named: "Coffee")
+
+    let coffeeCategory = MapmyIndiaNearbyCategories(title: "Coffee", selectedBackgroundColor: selectedColor, unselectedBackgroundColor: .white, selectedImage: selectedImage ?? UIImage(), unselectedImage: selectedImage ?? UIImage(), unselectedTextColor: .black, selectedTextColor: .white, isSelected: true, categoryKeywords: ["FODCOF"], mapNearbyCategoryIcon: categoriesImage)
+
+    mapmyIndiaNearbyCategories.append(coffeeCategory)
+
+    nearbyUI.mapmyIndiaNearbyCategories = mapmyIndiaNearbyCategories
+
+```
+
+ - **mapmyIndiaNearbyCategoryConfiguration:-** A object of type `MapmyIndiaNearbyCategoryConfiguration` which will be required to set the UI Configuration of `MapmyIndiaNearbyCategoriesViewController` 
+
+ - **mapmyIndiaNearbyConfiguration:-** A object of type [MapmyIndiaNearbyConfiguration](#MapmyIndiaNearbyConfiguration) which will be required in `MapmyIndiaNearbyMapViewController` to  configure the UI components and nearby request parametes.
+ 
+
+- **delegate:-** A delegate object of type `MapmyIndiaNearbyCategoriesViewControllerDelegate` to provide different callbacks as per different actions of MapmyIndiaNearbyUI.
+
 ### [MapmyIndiaNearbyCategoriesViewControllerDelegate](#MapmyIndiaNearbyCategoriesViewControllerDelegate)
 
 It is a protocol class that will be used for callback methods as shown below:
 
+#### Call Back Handler
+``` swift
+    /// A delegate method which will be called when the user click next button in `MapmyIndiaNearbyCategoriesViewController` class
+    /// - Parameters:
+    ///   - refLocation: It is location selected from place picker  or your current location or location provided by used as refLocation.
+    ///   - selectedCategories: It is the array of `MapmyIndiaNearbyCategories` items selected from the categories
+    ///   - error: This will show an error message in case of any failure in `MapmyIndiaNearbyCategoriesViewController` class on next button clicked.
+   
+    func didNextButtonClicked(refLocation: String?, selectedCategories: [MapmyIndiaNearbyCategories]?, error: String? )
+ ```
 
-### Call Back Handler
 ``` swift
     /// A delegate method will be called when the nearby icon is taped on the map. It will return a nearby response for the taped icon.
     /// - Parameter place: A concrete subclass of `MapmyIndiaSuggestion` to represent suggestedLocations object in results of  requests.
@@ -78,28 +112,8 @@ It is a protocol class that will be used for callback methods as shown below:
  ```
 
  ``` swift
-    /// A delegate method will be called when the nearby result in ListView is taped. It will return a nearby response for the taped item.
+    /// A delegate method will be called when the nearby result in ListView is tapped. It will return a nearby response for the tapped item.
     /// - Parameter place: A concrete subclass of `MapmyIndiaSuggestion` to represent suggestedLocations object in results of  requests.
    
     func didSelectNearbySuggestionFromTable(place: MapmyIndiaAtlasSuggestion)
  ```
-
-``` swift
-    /// A delegate meathod which will be called when  click next button in `MapmyIndiaNearbyCategoriesViewController` class
-    /// - Parameters:
-    ///   - refLocation: It is location selected from place picker  or your current location or location provied by usedr as refLocation.
-    ///   - selectedCategories: It is the array of `MapmyIndiaNearbyCategories` items selected from the categories
-    ///   - error: This will show an error message in case of any failer in `MapmyIndiaNearbyCategoriesViewController` class on next button clicked.
-   
-    func didNextButtonClicked(refLocation: String?, selectedCategories: [MapmyIndiaNearbyCategories]?, error: String? )
- ```
-
- ``` swift   
-    /// A delegate which will give the result of nearby for the given refLocation.
-    /// - Parameters:
-    ///   - result: It is the result of nearby api which is of type `NearbyResult`
-    ///   - error: It is a error of type `NSError`. This will show error if  nearby api will be failed.
-
-    func didRequestNearbyResult(result : NearbyResult?, error: NSError?)
- ```
-
