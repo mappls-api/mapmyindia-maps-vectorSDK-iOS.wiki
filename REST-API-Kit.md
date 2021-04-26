@@ -19,6 +19,8 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.4.17` | 23 Apr, 2021 | Enabled support of multiple quries in class `MapmyIndiaAtlasOptions`. Bug Fixed and Changes the response type from `MapmyIndiaSuggestion`  to `NearbyResult`|
+| `1.4.16` | 17 Mar, 2021| Added support for xcode 12.4|
 | `1.4.15` | 18 Feb, 2021 |To show/hide authorisation fail overlay view, a property `isHiddenAuthorizationFailOverlay` is added in shared class `MapmyIndiaAccountManager`. In nearby API wrapper, for value of filter a property `logicalOperator` of enum `MapmyIndiaLogicalOperator` type  is added. |
 | `1.4.14` | 08 Jan, 2021 | In Nearby refLocation can be set an eLoc. In Distance Matrix locations can be set either eLoc or comma seperated coordinate(In format longitude, latitude). |
 | `1.4.13` | 03 Dec, 2020 | Xcode 12.2 compatibility. `MapmyIndiaPlaceDetailManager` is renamed to `MapmyIndiaPlaceDetailLegacyManager`. New `MapmyIndiaPlaceDetailManager` created. In request of Nearby `pod` parameter added and in response `hourOfOperation` is added. |
@@ -435,19 +437,22 @@ NSString *refLocation = @"28.550667, 77.268959";
 
 MapmyIndiaNearbyAtlasOptions *nearByOptions = [[MapmyIndiaNearbyAtlasOptions alloc] initWithQuery:self.searchBar.text location:refLocation withRegion:MMIRegionTypeIdentifierIndia];
 
-[nearByManager getNearBySuggestionsWithOptions:nearByOptions
-completionHandler:^(NSArray<MapmyIndiaAtlasSuggestion *> * _Nullable
-suggestions, NSError * _Nullable error) {
-		if (error) {
-			NSLog(@"%@", error);
-		} else if (suggestions.count > 0) {
-			NSLog(@"Nearby %@%@",
-			suggestions[0].latitude,suggestions[0].longitude);
-			self.resultsLabel.text = suggestions[0].placeAddress;
-		} else {
-			self.resultsLabel.text = @"No results";
-		}
-	}];
+	[nearByManager getNearBySuggestionsWithOptions:nearByOptions
+        completionHandler:^(MapmyIndiaNearbyResult * _Nullable
+         result, NSError * _Nullable error) {
+        	if (error) {
+                    NSLog(@"%@", error);
+                } else if (result.suggestions.count > 0) {
+                    NSLog(@"Nearby %@%@",
+                          result.suggestions[0].latitude,result.suggestions[0].longitude);
+                    [self.searchSuggestions removeAllObjects];
+                    self.searchSuggestions = [NSMutableArray arrayWithArray:result.suggestions];
+                    self.tableViewAutoSuggest.hidden = NO;
+                    [self.tableViewAutoSuggest reloadData];
+                } else {
+                    
+                }
+            }];
 ```
 #### Swift
 ```swift
@@ -469,11 +474,11 @@ MapmyIndiaAccountManager.atlasGrantType())
 nearByOptions.filters = [filter]
 nearByOptions.sortBy = sortBy
 nearByOptions.searchBy = .importance
-nearByManager.getNearBySuggestions(nearByOptions) { (suggestions,
+nearByManager.getNearBySuggestions(nearByOptions) { (result,
 error) in
 		if let error = error {
 			NSLog("%@", error)
-		} else if let suggestions = suggestions, !suggestions.isEmpty {
+		} else if let suggestions = result.suggestions, !suggestions.isEmpty {
 			print("Near by: \(suggestions[0].latitude ?? 0),\
 			(suggestions[0].longitude ?? 0)")
 			self.resultsLabel.text = suggestions[0].placeAddress
@@ -496,11 +501,11 @@ MapmyIndiaAccountManager.atlasClientSecret(), grantType:
 MapmyIndiaAccountManager.atlasGrantType())
 let nearByOptions = MapmyIndiaNearbyAtlasOptions(query:"Shoes" , location: "MMI000", withRegion: .india)
 
-nearByManager.getNearBySuggestions(nearByOptions) { (suggestions,
+nearByManager.getNearBySuggestions(nearByOptions) { (result,
 error) in
 		if let error = error {
 			NSLog("%@", error)
-		} else if let suggestions = suggestions, !suggestions.isEmpty {
+		} else if let suggestions = result.suggestions, !suggestions.isEmpty {
 			print("Near by: \(suggestions[0].latitude ?? 0),\
 			(suggestions[0].longitude ?? 0)")
 			self.resultsLabel.text = suggestions[0].placeAddress
