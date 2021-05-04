@@ -10,6 +10,7 @@ MapmyIndiaDirectionsUI SDK provides the UI components to quickly integrate Mapmy
 2. It allows to use origin and destinations in MapmyIndia's digital address (semicolon separated) eLoc or WGS 84 geographical coordinates both.
 3.  The ability to set the vehicle profile like driving, and biking.
 4. Easily set the resource for traffic and ETA information.
+
 For details, please contact apisupport@mapmyindia.com.
 
 ## [Installation](#Installation)
