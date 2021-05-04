@@ -6,8 +6,6 @@
 
 MapmyIndiaDirectionsUI SDK provides the UI components to quickly integrate MapmyIndiaDirections framework in iOS application.
 
-This plugin SDK is available with beta version and under development.
-
 ## [Installation](#Installation)
 
 This plugin can be installed using CocoaPods. It is available with name `MapmyIndiaDirectionsUI`.
