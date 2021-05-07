@@ -72,6 +72,8 @@
 	- [Launching with default configuration](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaNearbyUI#Launching-with-default-configuration)
 	- [MapmyIndiaNearbyCategoriesViewControllerDelegate](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaNearbyUI#MapmyIndiaNearbyCategoriesViewControllerDelegate)
 
+- [MapmyIndia GeofenceUI Plugin](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaGeofenceUI-Plugin)
+
 - [ELocation Strategy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/MapmyIndiaMaps-E-Location-Strategy)
 
 - [Troubleshooting](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/Troubleshooting)
