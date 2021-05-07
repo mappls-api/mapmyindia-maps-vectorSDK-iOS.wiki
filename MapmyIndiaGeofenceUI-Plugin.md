@@ -159,7 +159,7 @@ This highly customizable plugin offers a wide range of properties can be edited 
     ```swift
     geofenceView.sliderMaxTrackColor = .blue
     ```
-16. **Circle Slider ThumbTint Color :** To  change CircleSlider ThumbTintColor by using this property. By default color is set white.
+16. **Circle Slider ThumbTint Color :** To  change CircleSlider ThumbTintColor by using this property. Defaults to white.
 
     ```swift
     geofenceView.sliderThumbTintColor = .blue
