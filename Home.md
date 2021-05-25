@@ -164,29 +164,6 @@ To set Center of map reference code is below:
 mapView.centerCoordinate = CLLocationCoordinate2DMake(28.551438, 77.265119)
 ```
 
-### [Set MapmyIndiaMaps style](#Set-MapmyIndiaMaps-style)
-
-MapmyIndia offers a range of preset styles to render the map. User has to retrieve a list of styles for a specific account.
-
-This api would help in rendering specific style as well as facilitate the switching of style themes.
-
-From the below reference code it would become quite clear that user has  to specify style names and not URLs to use them.
-
-#### Objective C
-
-```objectivec
-[self.mapView setMapmyIndiaMapsStyle:@"Style Name"];
-```
-
-#### Swift
-
-```swift
-  mapView.setMapmyIndiaMapsStyle("style Name")
-```
-
-A default style is set for all account users to start with.
-To know more about available styles, kindly contact  apisupport@mapmyindia.com
-
 ## [Map Features](#Map-Features)
 
 ### Current Location
@@ -229,35 +206,6 @@ mapView.userTrackingMode = .followWithCourse
 
 The Map object should implement the methods of the `MapmyIndiaMapViewDelegate` protocol corresponding to the events you wish it to receive. This delegate can also be used to detect map overlays selection. Delegate handles gesture events, tap on annotation (marker) and map center coordinates.
 
-
-### [MapmyIndiaMaps Style Events](#MapmyIndiaMaps-Style-Events)
-
- #### [didSetMapmyIndiaMapStyle](#) 
- 
- Tells the delegate that the style set by user is valid or not
- 
-**Objective-C**
-```
--(void)didSetMapmyIndiaMapsStyle:(MapmyIndiaMapView *)mapView isSuccess:(BOOL)isSuccess withError:(nullable NSError *)error;
-```
-**Swift**
-```
-func didSetMapmyIndiaMapsStyle(_ mapView: MapmyIndiaMapView, isSuccess: Bool, withError error: Error?)
-```
-
- #### [didLoadedMapmyIndiaMapsStyles](#) 
-  This is the callback to show the list of available mapmyIndiaMaps style.
-
-**Objective-C**
-```
-- (void)didLoadedMapmyIndiaMapsStyles:(MapmyIndiaMapView *)mapView styles:(NSArray<MapmyIndiaMapStyle *> *)styles withError:(nullable NSError *)error;
-
-```
-**Swift**
-
-```
-func didLoadedMapmyIndiaMapsStyles(_ mapView: MapmyIndiaMapView, styles: [MapmyIndiaMapStyle], withError error: Error?)
-```
 
 ### [Map Position Changes Events](#Map-Position-Changes-Events)
 ```
