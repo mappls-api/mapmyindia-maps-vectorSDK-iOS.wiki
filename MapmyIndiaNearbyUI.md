@@ -35,6 +35,13 @@ pod 'MapmyIndiaNearbyUI', '0.1.0'
 
 Run `pod repo update && pod install` and open the resulting Xcode workspace.
 
+### [Version History](#Version-History)
+
+| Version | Dated | Description | 
+| :---- | :---- | :---- |
+| `0.1.1` | 8 Jun 2021 | Code optimization and added some UIConfiguration. | 
+| `0.1.0` | 5 Apr 2021 | Initial version release with a NearbyUI widget. |
+
 <br>
 
 #### [Dependencies](#Dependencies)
