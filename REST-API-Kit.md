@@ -747,7 +747,7 @@ To perform this operation use object of `RouteOptions` class as request to pass 
 
 To use **Route with traffic based ETA** feature, to get duration inclusive of traffic for a distance between locations use parameter resourceIdentifier as described below:
 
-- `resourceIdentifier`: This property should be set to `MapmyIndiaDistanceMatrixResourceIdentifierDefault`, `MapmyIndiaDistanceMatrixResourceIdentifierETA` or `MapmyIndiaDistanceMatrixResourceIdentifierTraffic`. The default value of this property is `MapmyIndiaDistanceMatrixResourceIdentifierDefault`.
+- `resourceIdentifier`: This property should be set to `MBDirectionsResourceIdentifierRouteAdv`, `MBDirectionsResourceIdentifierRouteETA` or `MBDirectionsResourceIdentifierRouteTraffic`. The default value of this property is `MBDirectionsResourceIdentifierRouteETA`.
 
 ### Request Parameters
 
