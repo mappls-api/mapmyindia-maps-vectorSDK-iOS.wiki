@@ -13,7 +13,7 @@
 	* [Map Camera](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Map-Camera)
 	* [Miscellaneous](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Miscellaneous)
 		* [Cluster Based Authentication](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Cluster-Based-Authentication)
-
+- [Set Country Regions](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/Set-Regions)
 - [Set MapmyIndiaMap Style](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/Set-MapmyIndia-style)
 
 - [REST API Kit](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit)
