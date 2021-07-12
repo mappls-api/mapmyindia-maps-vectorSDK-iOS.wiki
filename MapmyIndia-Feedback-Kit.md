@@ -131,21 +131,6 @@ MapmyIndiaSaveUserDataAPIManager.shared.saveUserData(saveOptions, { (isSucess, e
         print("No results")
     }
 })
-
-##### Swift
-
-```swift
-let saveOptions = MapmyIndiaSaveUserDataOptions(coordinate: location.coordinate, parentCategory: parentCategory, childCategory: childCategory, description: self.inputTextField.text ?? "", moduleId: self.moduleId)
-
-MapmyIndiaSaveUserDataAPIManager.shared.saveUserData(saveOptions, { (savedDataInfo, error) in
-    if let error = error {
-        print(error.localizedDescription)
-    } else if let result = savedDataInfo {
-        print("Feedback submitted: \(result.url ?? "")")
-    } else {
-        print("No results")
-    }
-})
 ```
 
 # [MapmyIndia Feedback UI Kit](#MapmyIndia-Feedback-UI-Kit)
