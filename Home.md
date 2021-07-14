@@ -4,7 +4,18 @@
 
 **Welcome to the mapmyindia-maps-vectorSDK-iOS wiki!**
 
+Explore the largest directory of APIs & SDKs for maps, routes and search.
+
+Our APIs, SDKs, and live updating map data available for [238 nations](https://github.com/MapmyIndia/mapmyindia-rest-api/blob/master/docs/countryISO.md) give developers tools to build better mapping, navigation, and search experiences across platforms.
+
 In this section you will find documentation for :-
+
+- REST APIs module is a custom module for developers to consume our RESTful APIs within their applications, easily, and without having to develop such 
+  functionality from scratch.
+- Detailed information related to how to integrate MapmyIndia Widgets.
+- Detailed information about integration of Vector iOS Map.
+
+
 # [REST API Kit](#REST-API-Kit)
 
 Rest API Kit is a iOS wrapper library on MapmyIndia's offered Rest APIs. For more detail go to [MapmyIndia's Rest APIs](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit).
