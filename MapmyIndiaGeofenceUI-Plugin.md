@@ -35,19 +35,19 @@ To integrate Geofence SDK, it is important to pass an object of **MapmyIndiaMapV
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
-| `0.9.4` | 15 Oct, 2020 | Added support for xcode 12.5|
-| `0.9.4` | 15 Oct, 2020 | Added support for xcode 12.5|
-| `0.9.4` | 15 Oct, 2020 | Added support for xcode 12.5|
-| `0.9.4` | 15 Oct, 2020 | Added support for xcode 12.5|
-| `0.9.3` | 09 Sep, 2020| Added support for xcode 12.5|
-| `0.9.2` | 12 Aug, 2020 | Added support for xcode 12.5|
-| `0.9.1` | 29 July, 2020 | Added support for xcode 12.5|
-| `0.9.0` | 20 July, 2020 | Added support for xcode 12.5|
-| `0.8.1` | 30 May, 2021 | Added support for xcode 12.5|
-| `0.8.0` | 30 May, 2021 | Added support for xcode 12.5|
-| `0.7.0` | 01 March, 2021 | Added current location button and UI improvements. And added some new properties |
-| `0.6.0` | 28 Jan, 2021 | Added support for xcode 12.2 and eLoc Strategy. |
-| `0.5.0` | 24 June, 2020 | Initial version. |
+| `0.9.7` | 28 jan, 2021 | Added support for xcode 12.5. |
+| `0.9.6` | 28 jan, 2021 | Added Marker anchor point property. |
+| `0.9.5` | 10 Dec, 2020 | Added support for Xcode 12.2.|
+| `0.9.4` | 15 Oct, 2020 | Added support for Xcode 12|
+| `0.9.3` | 09 Sep, 2020 | Code improvement|
+| `0.9.2` | 12 Aug, 2020 | polygonCreationMode property is added as functionality of creating polygon by tapping on map.|
+| `0.9.1` | 29 July, 2020 | Bug fixes. |
+| `0.9.0` | 20 July, 2020 |Code optimizations.|
+| `0.8.1` | 30 May, 2021 | Added support for xcode 11.5. |
+| `0.8.0` | 04 July, 2020 | Added some new property |
+| `0.7.0` | 28 June, 2020 | Added getPolygonCenterCoordinate Mehtod |
+| `0.6.0` | 25 June, 2020 | Imporvements |
+| `0.5.0` | 24 June, 2020 | Bug fixes |
 
 ## Step 2 :-  [Add MapmyIndiaGeofenceUI Framework](#Add-MapmyIndiaGeofenceUI-Framework)
 After successful pod initialization, user must add MapmyIndiaGeofenceUI framework present in dependencies folder of your project. Make sure this framework should be added in your embedded content also. 
