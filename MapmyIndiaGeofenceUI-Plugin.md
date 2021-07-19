@@ -31,6 +31,24 @@ To integrate Geofence SDK, it is important to pass an object of **MapmyIndiaMapV
     - `pod install`
     - `open your xcworkspace`
 
+### [Version History](#Version-History)
+
+| Version | Dated | Description |
+| :---- | :---- | :---- |
+| `0.9.4` | 15 Oct, 2020 | Added support for xcode 12.5|
+| `0.9.4` | 15 Oct, 2020 | Added support for xcode 12.5|
+| `0.9.4` | 15 Oct, 2020 | Added support for xcode 12.5|
+| `0.9.4` | 15 Oct, 2020 | Added support for xcode 12.5|
+| `0.9.3` | 09 Sep, 2020| Added support for xcode 12.5|
+| `0.9.2` | 12 Aug, 2020 | Added support for xcode 12.5|
+| `0.9.1` | 29 July, 2020 | Added support for xcode 12.5|
+| `0.9.0` | 20 July, 2020 | Added support for xcode 12.5|
+| `0.8.1` | 30 May, 2021 | Added support for xcode 12.5|
+| `0.8.0` | 30 May, 2021 | Added support for xcode 12.5|
+| `0.7.0` | 01 March, 2021 | Added current location button and UI improvements. And added some new properties |
+| `0.6.0` | 28 Jan, 2021 | Added support for xcode 12.2 and eLoc Strategy. |
+| `0.5.0` | 24 June, 2020 | Initial version. |
+
 ## Step 2 :-  [Add MapmyIndiaGeofenceUI Framework](#Add-MapmyIndiaGeofenceUI-Framework)
 After successful pod initialization, user must add MapmyIndiaGeofenceUI framework present in dependencies folder of your project. Make sure this framework should be added in your embedded content also. 
 
