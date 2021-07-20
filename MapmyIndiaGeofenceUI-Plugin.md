@@ -1,4 +1,4 @@
-![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
+## ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # MapmyIndiaGeofenceUI Plugin for iOS
 
 ## [Introduction](#Introduction)
@@ -398,6 +398,18 @@ Below code refers one  Class function and another as global property to get the 
     let location = MapmyIndiaGeofenceView.centerCoordinateOf(coordinates: polygonPints, mapView: geofenceView.mapView)
     print(location)
     ```
+
+42. **Rectangle Polygon:**
+
+To draw a rectangle-shaped polygon, mode must be set to polygon, polygonCreationMode property must be set to be tap, isPolygonDrawingEnabled property must be set to false and isRectangleShapeSelected must be set to true. See below code snippet 
+
+    ```swift
+    geofenceView.polygonCreationMode = .tap
+    geofenceView.setMode(mode: .polygon)
+    geofenceView.isPolygonDrawingEnabled = false
+    geofenceView.isRectangleShapeSelected = true
+    ```
+
 # Sample App
 
 In the Sample **Version 0.5.0**, we have added some more functionalities like:
