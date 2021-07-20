@@ -404,10 +404,12 @@ Below code refers one  Class function and another as global property to get the 
 To draw a rectangle-shaped polygon, mode must be set to polygon, polygonCreationMode property must be set to be tap, isPolygonDrawingEnabled property must be set to false and isRectangleShapeSelected must be set to true. See below code snippet 
 
     ```swift
+
     geofenceView.polygonCreationMode = .tap
     geofenceView.setMode(mode: .polygon)
     geofenceView.isPolygonDrawingEnabled = false
     geofenceView.isRectangleShapeSelected = true
+
     ```
 
 # Sample App
