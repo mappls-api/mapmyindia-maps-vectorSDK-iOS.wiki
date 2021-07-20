@@ -15,8 +15,7 @@ To integrate Geofence SDK, it is important to pass an object of **MapmyIndiaMapV
 1. To start with,  MapmyIndiaAPIKit and MapmyIndiaMaps frameworks are required to be added in your project. These are available on Cocoapods and it can be accessed by using below pod commands.
 
     ```cocoapods
-    pod 'MapmyIndiaAPIKit'
-    pod 'MapmyIndiaMaps'
+    pod 'MapmyIndiaGeofenceUI'
     ```
 
     **Note:** MapmyIndia's SDK keys will required to initialize MapmyIndiaMaps SDK. 
@@ -45,18 +44,8 @@ To integrate Geofence SDK, it is important to pass an object of **MapmyIndiaMapV
 | `0.9.0` | 20 July, 2020 |Code optimizations.|
 | `0.8.1` | 30 May, 2021 | Added support for xcode 11.5. |
 | `0.8.0` | 04 July, 2020 | Added some new property |
-| `0.7.0` | 28 June, 2020 | Added getPolygonCenterCoordinate Mehtod |
-| `0.6.0` | 25 June, 2020 | Imporvements |
-| `0.5.0` | 24 June, 2020 | Bug fixes |
 
-## Step 2 :-  [Add MapmyIndiaGeofenceUI Framework](#Add-MapmyIndiaGeofenceUI-Framework)
-After successful pod initialization, user must add MapmyIndiaGeofenceUI framework present in dependencies folder of your project. Make sure this framework should be added in your embedded content also. 
-
-To do so: 
-- Drag and drop the MapmyIndiaGeofenceUI.framework to your project. It must be added in "Frameworks,libraries and Embedded content" Section. 
-- Enable the option "Embed & Sign".
-
-## Step 3 :-  [Adding Credentials](#Adding-Credentials)
+## Step 2 :-  [Adding Credentials](#Adding-Credentials)
 
 To add your MapmyIndia Map API keys to your AppDelegate, write import statements as shown below.
 
@@ -376,7 +365,7 @@ For adding custom marker on geofence view, we have created one class in sample `
 
      To Check this, Refer to the code below after creating Polygon Click marker button:
 
-   ``` swift
+    ```swift
     // Use this class to test marker on map.
     let annotation = CustomGeofenceAnnotation()
     annotation.title = ""
@@ -386,7 +375,6 @@ For adding custom marker on geofence view, we have created one class in sample `
     } 
     geofenceView.mapView.addAnnotation(annotation)
     ```
-
 
 41. **Polygon Center as Coordinate :** 
 We have added property and method to get polygon center as Coordinates.
@@ -400,7 +388,6 @@ Below code refers one  Class function and another as global property to get the 
     ```
 
 42. **Rectangle Polygon:**
-
 To draw a rectangle-shaped polygon, mode must be set to polygon, polygonCreationMode property must be set to be tap, isPolygonDrawingEnabled property must be set to false and isRectangleShapeSelected must be set to true. See below code snippet 
 
     ```swift
