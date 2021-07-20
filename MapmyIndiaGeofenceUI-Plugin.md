@@ -376,7 +376,7 @@ For adding custom marker on geofence view, we have created one class in sample `
 
      To Check this, Refer to the code below after creating Polygon Click marker button:
 
-    ```swift
+   ``` swift
     // Use this class to test marker on map.
     let annotation = CustomGeofenceAnnotation()
     annotation.title = ""
@@ -404,12 +404,10 @@ Below code refers one  Class function and another as global property to get the 
 To draw a rectangle-shaped polygon, mode must be set to polygon, polygonCreationMode property must be set to be tap, isPolygonDrawingEnabled property must be set to false and isRectangleShapeSelected must be set to true. See below code snippet 
 
     ```swift
-
     geofenceView.polygonCreationMode = .tap
     geofenceView.setMode(mode: .polygon)
     geofenceView.isPolygonDrawingEnabled = false
     geofenceView.isRectangleShapeSelected = true
-
     ```
 
 # Sample App
