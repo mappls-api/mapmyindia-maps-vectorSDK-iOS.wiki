@@ -19,8 +19,9 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
-| `1.4.18` | 30 Apr, 2021 | Added support for xcode 12.5 |
-| `1.4.17` | 23 Apr, 2021 | Enabled support of multiple quries in class `MapmyIndiaAtlasOptions`. Bug Fixed and Changes the response type from `MapmyIndiaSuggestion`  to `NearbyResult`|
+| `1.4.19` | 22 July 2021 | Added `hyperLocal` parameter and added additional enum values in `MMIRegionTypeIdentifier` to set default region. |
+| `1.4.18` | 30 Apr, 2021 | Added support for Xcode 12.5 |
+| `1.4.17` | 23 Apr, 2021 | Enabled support of multiple queries in class `MapmyIndiaAtlasOptions`. Bug Fixed and Changes the response type from `MapmyIndiaSuggestion`  to `NearbyResult`|
 | `1.4.16` | 17 Mar, 2021| Added support for xcode 12.4|
 | `1.4.15` | 18 Feb, 2021 |To show/hide authorisation fail overlay view, a property `isHiddenAuthorizationFailOverlay` is added in shared class `MapmyIndiaAccountManager`. In nearby API wrapper, for value of filter a property `logicalOperator` of enum `MapmyIndiaLogicalOperator` type  is added. |
 | `1.4.14` | 08 Jan, 2021 | In Nearby refLocation can be set an eLoc. In Distance Matrix locations can be set either eLoc or comma seperated coordinate(In format longitude, latitude). |
@@ -106,10 +107,10 @@ Additionally you can also set location and restriction filters in object of `Map
     -   District
     -   State
     -   Subsublocality
-5.  **filter**: this helps you restrict the result either by mentioning a bounded area or to certain eLoc. Below mentioned are the both types whose instance can be set to this parameter -
+5.  **filter**: This helps you restrict the result either by mentioning a bounded area or to certain eLoc. Below mentioned are both types whose instance can be set to this parameter -
     -   (a) `MapmyIndiaElocFilter`: to filter results on basis of eLoc
     -   (b) `MapmyIndiaBoundsFilter`: to filter results on basis of geo bound.
-
+6. **hyperLocal**: This parameter lets the search give results that are hyper-localized to the reference location passed in the location parameter. This means that nearby results are given a higher ranking than results far from the reference location. Highly prominent results will still appear in the search results, however they will be lower in the list of results. This parameter will work ONLY in conjunction with the location parameter.
 ### Response Parameters
 
 In response of auto suggest search either you will receive an error or an array of `MapmyIndiaAtlasSuggestion`, Where `MapmyIndiaAtlasSuggestion` is derived from `MapmyIndiaSuggestion` class. Yo will find below useful properties in suggestion object :
