@@ -1,6 +1,6 @@
 # MapmyIndiaGeoanalytics Plugin for iOS
 
-## [Introduction](#Introduction):
+## [Introduction](#Introduction)
 
 `MapmyIndiaGeoanalytics` is a plugin over MapmyIndia's `GeoAnalytics APIs`. Geoanalytics APIs gives the users the power to display, style, and edit the data which is archived in MapmyIndia’s Database and overlay it on the user created maps.
 
