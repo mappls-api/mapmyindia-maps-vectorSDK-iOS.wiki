@@ -12,6 +12,36 @@
 
 This plugin gets the layer specified which is stored in MapmyIndia’s Database and gives a WMS layer as an output with any filters or styles specified by the user. 
 
+## [Installation](#Installation)
+
+
+This plugin can be installed using CocoaPods. It is available with the name `MapmyIndiaGeoanalytics`.
+
+### [Using CocoaPods](#Using-CocoaPods)
+
+Create a Podfile with the following specification:
+
+```
+pod 'MapmyIndiaGeoanalytics', '0.1.0'
+```
+
+Run `pod repo update && pod install` and open the resulting Xcode workspace.
+
+### [Version History](#Version-History)
+
+| Version | Dated | Description | 
+| :---- | :---- | :---- |
+| `0.1.0` | 3 Apr 2021 | Initial version release with a MapmyIndia geoanalytics. |
+
+#### [Dependencies](#Dependencies)
+
+This library depends upon several MapmyIndia's own libraries. All dependent libraries will be automatically installed using CocoaPods.
+
+Below are list of dependencies which are required to run this SDK:
+
+- [MapmyIndiaAPIKit](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki/REST-API-Kit)
+- [MapmyIndiaMaps](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki)
+
 ## [Precap](#Precap)
 
 ### [Geoanalytics Layer Types](#Geoanalytics-Layer-Types)
