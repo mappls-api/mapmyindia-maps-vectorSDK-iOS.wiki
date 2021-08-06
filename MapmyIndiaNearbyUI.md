@@ -39,7 +39,8 @@ Run `pod repo update && pod install` and open the resulting Xcode workspace.
 
 | Version | Dated | Description | 
 | :---- | :---- | :---- |
-| `0.1.2` | 21 July 2021 | Added support for Xcode 12.5. |
+POI-Along-The-Route-API
+| `0.1.3` | 06 Aug 2021 | Code optimization fixed a crash. |
 | `0.1.1` | 8 Jun 2021 | Code optimization and added some UIConfiguration. | 
 | `0.1.0` | 5 Apr 2021 | Initial version release with a NearbyUI widget. |
 
