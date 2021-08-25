@@ -19,6 +19,7 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.4.20` | 25 Aug 2021 | Nearby report API wrapper added and AtlasGrantType is optional to set by user|
 | `1.4.19` | 22 July 2021 | Added `hyperLocal` parameter and added additional enum values in `MMIRegionTypeIdentifier` to set default region. |
 | `1.4.18` | 30 Apr, 2021 | Added support for Xcode 12.5 |
 | `1.4.17` | 23 Apr, 2021 | Enabled support of multiple queries in class `MapmyIndiaAtlasOptions`. Bug Fixed and Changes the response type from `MapmyIndiaSuggestion`  to `NearbyResult`|
@@ -1387,6 +1388,65 @@ poiAlongTheRouteOptions.buffer = 300;
         }
     }
 }];
+```
+
+<br/>
+
+## [Nearby Reports API](#Nearby-Reports-API)
+
+Nearby Reports enables the user to get required reports related to traffic, safety, community issues etc on the basis of input bound.
+
+Class used to get list of Nearby Reports API is `MapmyIndidiaNearbyReportManager`. Create an object of this class using MapmyIndia API Keys or alternatively use shared instance of `MapmyIndidiaNearbyReportManager` class.
+
+**Note:** To use shared SDK must be initilized by setting MapmyIndia API Acesss Keys using class `MapmyIndiaAccountManager` of framework `MapmyIndiaAPIKit`. For more information please see [here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS/wiki#Setup-your-Project).
+
+### Request Parameters
+
+`MapmyindiaNearbyReportOptions` is request class which will be used to pass all required and optional parameters. So it will be require to create an instance of `MapmyindiaNearbyReportOptions` and pass that instance to `getNearbyReportResult` function of `MapmyIndidiaNearbyReportManager`.
+
+#### Mandatory Parameters:
+1.  **bound:** This parameter takes bound. It is of type `MapmyIndiaRectangularRegion` which is s a rectangular bounding box for a geographic region. whic contains following parameters
+	a. bottomRight :- Coordinate at the bottomRight corner which is of type `CLLocationCoordinate2D`
+	b. topLeft:- Coordinate at the northeast corner which is of type `CLLocationCoordinate2D`
+
+### Response Parameters:
+
+In callback of `getPOIsAlongTheRoute` function it will either return an error object of type 'NSError' or an array of type `MapmyIndiaNearbyReportResponse`. Below is list of parameters of `MapmyIndiaNearbyReportResponse`:
+
+- **`id`(String)**: Id of the report.
+- **`latitude`(Double):** Latitude of the report.
+- **`longitude`(Double):** Longitude of the report.
+- **`category`(String):** Report category
+- **`createdOn`(Int):** Timestamp when event created
+
+
+**Swift**
+
+```swift
+let mapmyIndiaNearbyReportManager = MapmyIndiaNearbyReportManager.shared
+let topleft = CLLocationCoordinate2D(latitude: 28.0, longitude: 78.32)
+let bottomRight = CLLocationCoordinate2D(latitude: 34.0, longitude: 78.32)
+
+let bound = MapmyIndiaRectangularRegion(topLeft: topleft, bottomRight: bottomRight)
+let option = MapmyindiaNearbyReportOptions(bound: bound)
+mapmyIndiaNearbyReportManager.getNearbyReportResult(option) { (response, error) in
+	if let error = error {
+		print("error: \(error.localizedDescription)")
+		self.alertView(message: error.localizedDescription)
+	} else {
+		if let res: MapmyIndiaNearbyReportResponse = response, let totalItem = res.pagination?.totalItems {
+			if let reports = res.reports {
+				for i in reports {
+					if let lat = i.latitude, let long = i.longitude {
+						let coordinate = CLLocationCoordinate2D(latitude: lat, longitude: long)
+						print("Reported Coordinate: \(coordinate)")
+					}
+				}
+			}
+			print("Total item : \(totalItem)")
+		}
+	}
+}
 ```
 
 <br/>
