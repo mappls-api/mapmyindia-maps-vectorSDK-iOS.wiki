@@ -19,7 +19,7 @@ Powered with India's most comprehensive and robust mapping functionalities.
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
-| `1.4.21` | 08 Sep 2021 | Improvements and bug fixes.|
+| `1.4.21` | 08 Sep 2021 | Improvement and bug fixes.|
 | `1.4.20` | 25 Aug 2021 | Nearby report API wrapper added and AtlasGrantType is optional to set by user|
 | `1.4.19` | 22 July 2021 | Added `hyperLocal` parameter and added additional enum values in `MMIRegionTypeIdentifier` to set default region. |
 | `1.4.18` | 30 Apr, 2021 | Added support for Xcode 12.5 |
