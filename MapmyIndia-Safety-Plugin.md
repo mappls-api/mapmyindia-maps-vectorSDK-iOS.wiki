@@ -20,6 +20,7 @@ Run pod install or pod update (to update existing pods) command from the termina
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.0.6` | 29 Sep, 2021 |Added support for Xcode 13. |
 | `1.0.5` | 01 May, 2021 | Xcode 12.5 compatibility. |
 | `1.0.4` | 10 Dec, 2020 | Xcode 12.2 compatibility. |
 | `1.0.3` | 14 Oct, 2020 | Xcode 12 compatibility. |

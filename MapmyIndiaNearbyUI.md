@@ -39,6 +39,7 @@ Run `pod repo update && pod install` and open the resulting Xcode workspace.
 
 | Version | Dated | Description | 
 | :---- | :---- | :---- |
+| `0.1.4` | 28 Sep 2021 | Add support for xcode 13. |
 | `0.1.3` | 06 Aug 2021 | Code optimization fixed a crash. |
 | `0.1.1` | 8 Jun 2021 | Code optimization and added some UIConfiguration. | 
 | `0.1.0` | 5 Apr 2021 | Initial version release with a NearbyUI widget. |

@@ -47,6 +47,7 @@ On running `pod install` command it will automatically download and setup `Mapmy
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `0.3.9` | 28 Sep, 2021 | Added support for xcode 13.|
 | `0.3.8` | 30 Apr, 2021 | Added support for xcode 12.5. A parameter `eLoc` added in response of Autosuggest  on launching Autocomplete View Controller  from PlacePicker. A feature is added to show history in Autocomplete control which were previously chosen by user. An option of choosing `Current Location` is added in Autocomplete control. This can be hide based on configuration. A delegate function `didRequestForCurrentLocation` will be called on click on `Current Location`. |
 | `0.3.7` | 12 March, 2021 | Fixed a crash while launching in ipad.|
 | `0.3.6` | 08 Jan, 2021 | Feature of configuring appearance of attribution on Autocomplete is added. In PlacePicker on autocomplete, marker's location will set based on autocomplete and reverse geocoding will not be done. |
